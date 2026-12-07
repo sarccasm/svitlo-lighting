@@ -10,8 +10,324 @@ const catalog = {
     { id: 'decor', title: 'Декоративне світло', image: 'products/butterfly-light.webp' },
     { id: 'table', title: 'Настільні лампи', image: 'products/ig-DY2rr6El0ME.webp' },
     { id: 'outdoor', title: 'Вуличне освітлення', image: 'products/ig-DWRap0gly4k.webp' },
+    { id: 'portable', title: 'Ліхтарі', image: 'products/ig-DQuNwUTjPNT.webp' },
   ],
   products: [
+    {
+      "category": "chandelier",
+      "title": "Мінімалістичний стельовий LED-світильник",
+      "image": "products/ig-DR48U1BjLKl.webp",
+      "alt": "Мінімалістичний стельовий LED-світильник",
+      "description": "Метал і акрил, висота 8 см. Білий або чорний корпус, три температури світла.",
+      "variants": [
+        {
+          "label": "Ø 40 см · 80 Вт",
+          "price": 2650
+        },
+        {
+          "label": "Ø 50 см · 100 Вт",
+          "price": 3530
+        }
+      ],
+      "post": "DR48U1BjLKl",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "garland",
+      "title": "Гірлянда «Роса-мішура» з пультом",
+      "image": "products/ig-DR0Hx0WjKZz.webp",
+      "alt": "Гірлянда «Роса-мішура» з пультом",
+      "description": "Мережева версія, 8 режимів. Тепле або холодне біле світло, зелений або сріблястий провід.",
+      "variants": [
+        {
+          "label": "20 м",
+          "price": 950
+        },
+        {
+          "label": "30 м",
+          "price": 1100
+        },
+        {
+          "label": "50 м · 1500 вогників",
+          "price": 1550
+        },
+        {
+          "label": "100 м · 3000 вогників",
+          "price": 2570
+        }
+      ],
+      "post": "DR0Hx0WjKZz",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Низька LED-люстра Ø 50 см із трьома режимами",
+      "image": "products/ig-DRkZnb5DF32.webp",
+      "alt": "Низька LED-люстра Ø 50 см із трьома режимами",
+      "description": "Метал і акрил, висота 9 см. Потужність 100 Вт у нейтральному режимі, температури 3000, 4000 і 6000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4700
+        }
+      ],
+      "post": "DRkZnb5DF32",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра Ø 50 см, 55 Вт",
+      "image": "products/ig-DRH99gbjIs5.webp",
+      "alt": "LED-люстра Ø 50 см, 55 Вт",
+      "description": "Діаметр 50 см, потужність 55 Вт. Пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4250
+        }
+      ],
+      "post": "DRH99gbjIs5",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра з двома кільцями 110 Вт",
+      "image": "products/ig-DRH0dAADMU3.webp",
+      "alt": "LED-люстра з двома кільцями 110 Вт",
+      "description": "Два плафони Ø 60 і 40 см, висота 55–110 см. 6050 лм, IP20, три температури та пульт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7250
+        }
+      ],
+      "post": "DRH0dAADMU3",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Вузьке скляне LED-бра 30 або 40 см",
+      "image": "products/ig-DRHzRJ2DKmM.webp",
+      "alt": "Вузьке скляне LED-бра 30 або 40 см",
+      "description": "Метал і скло, хром або золото. Ширина 7 см, відступ 12 см, три температури світла.",
+      "variants": [
+        {
+          "label": "30 см",
+          "price": 1500
+        },
+        {
+          "label": "40 см",
+          "price": 1850
+        }
+      ],
+      "post": "DRHzRJ2DKmM",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторний ліхтар Veron",
+      "image": "products/ig-DQuNwUTjPNT.webp",
+      "alt": "Акумуляторний ліхтар Veron",
+      "description": "За дописом працює 4–6 годин, шнур для заряджання в комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 450
+        }
+      ],
+      "post": "DQuNwUTjPNT",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Настінний або стельовий LED-світильник",
+      "image": "products/ig-DQmcyHZDCF7.webp",
+      "alt": "Настінний або стельовий LED-світильник",
+      "description": "Метал і скло, хром або золото. Ширина 15 см, три температури світла.",
+      "variants": [
+        {
+          "label": "30 см · 40 Вт",
+          "price": 1500
+        },
+        {
+          "label": "40 см · 50 Вт",
+          "price": 1850
+        }
+      ],
+      "post": "DQmcyHZDCF7",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "garland",
+      "title": "Гірлянда-штора «Роса-мішура» на 1000 вогників",
+      "image": "products/ig-DQfS17SjALC.webp",
+      "alt": "Гірлянда-штора «Роса-мішура» на 1000 вогників",
+      "description": "Розмір 3 × 3 м, тепле біле світло, вісім режимів.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1250
+        }
+      ],
+      "post": "DQfS17SjALC",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Хромована люстра Ø 50–80 см",
+      "image": "products/ig-DQbjAtLDMq3.webp",
+      "alt": "Хромована люстра Ø 50–80 см",
+      "description": "Хромоване оздоблення, три діаметри за дописом магазину.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 5380
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 6850
+        },
+        {
+          "label": "Ø 80 см",
+          "price": 9850
+        }
+      ],
+      "post": "DQbjAtLDMq3",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Кульки» на 4, 6 або 8 плафонів",
+      "image": "products/ig-DQbimwEjFQW.webp",
+      "alt": "Люстра «Кульки» на 4, 6 або 8 плафонів",
+      "description": "Три версії з кулястими плафонами.",
+      "variants": [
+        {
+          "label": "4 плафони",
+          "price": 2150
+        },
+        {
+          "label": "6 плафонів",
+          "price": 2750
+        },
+        {
+          "label": "8 плафонів",
+          "price": 3550
+        }
+      ],
+      "post": "DQbimwEjFQW",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота люстра зі склом під E14",
+      "image": "products/ig-DQYv7nzDO2U.webp",
+      "alt": "Золота люстра зі склом під E14",
+      "description": "Метал і скло. Для Ø 50 см зазначені 9 ламп E14 та висота 45–90 см.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 5850
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 7450
+        }
+      ],
+      "post": "DQYv7nzDO2U",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Колекція золотих люстр із регульованою висотою",
+      "image": "products/ig-DQTwerGjLNe.webp",
+      "alt": "Колекція золотих люстр із регульованою висотою",
+      "description": "Дві круглі люстри й видовжена модель 80 × 30 см. Золоте оздоблення.",
+      "variants": [
+        {
+          "label": "Кругла Ø 50 см",
+          "price": 3450
+        },
+        {
+          "label": "Кругла Ø 60 см",
+          "price": 4250
+        },
+        {
+          "label": "Видовжена 80 × 30 см",
+          "price": 6450
+        }
+      ],
+      "post": "DQTwerGjLNe",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Скляна підвісна LED-люстра 150 Вт",
+      "image": "products/ig-DQMwn3oDDZP.webp",
+      "alt": "Скляна підвісна LED-люстра 150 Вт",
+      "description": "Метал і скло, хром або золото. Ø 60 см, регульована висота 35–120 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7350
+        }
+      ],
+      "post": "DQMwn3oDDZP",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота люстра з LED і патронами E14",
+      "image": "products/ig-DQKNgl-jEBU.webp",
+      "alt": "Золота люстра з LED і патронами E14",
+      "description": "Метал і скло, висота 40–100 см. Три температури світла, потужність і кількість ламп залежать від діаметра.",
+      "variants": [
+        {
+          "label": "Ø 50 см · LED 50 Вт + 5 × E14",
+          "price": 6955
+        },
+        {
+          "label": "Ø 80 см · LED 80 Вт + 8 × E14",
+          "price": 12050
+        }
+      ],
+      "post": "DQKNgl-jEBU",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Гліцинія» Ø 50 або 60 см",
+      "image": "products/ig-DQ7crPRjI8u.webp",
+      "alt": "Люстра «Гліцинія» Ø 50 або 60 см",
+      "description": "Дві версії «Гліцинії», показані в цьому дописі.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 4250
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 5700
+        }
+      ],
+      "post": "DQ7crPRjI8u",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Хромована накладна LED-люстра Ø 50 см",
+      "image": "products/ig-DQ1Bu5sjO_t.webp",
+      "alt": "Хромована накладна LED-люстра Ø 50 см",
+      "description": "Метал і скло. Потужність 140 Вт, висота 15 см, монтаж на планку.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5200
+        }
+      ],
+      "post": "DQ1Bu5sjO_t",
+      "illustrativePhoto": false
+    },
     {
       "category": "chandelier",
       "title": "Скляна люстра «Хвилі» 120 см",
