@@ -12,6 +12,290 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "Колекція з рельєфним прозорим склом",
+      "image": "products/ribbed-glass-series.webp",
+      "alt": "Колекція з рельєфним прозорим склом",
+      "description": "Підвісні люстри та бра з рельєфним склом. У дописі вказані сатинове золото й матовий чорний.",
+      "variants": [
+        {
+          "label": "Люстра Ø 40 см",
+          "price": 10010
+        },
+        {
+          "label": "Люстра Ø 60 см",
+          "price": 17070
+        },
+        {
+          "label": "Бра",
+          "price": 3310
+        }
+      ],
+      "post": "Dem5jqJl_8Z",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Колекція люстр із кришталем і золотистими деталями",
+      "image": "products/crystal-series-40-60.webp",
+      "alt": "Колекція люстр із кришталем і золотистими деталями",
+      "description": "Три розміри кришталевої люстри та бра з тієї самої колекції.",
+      "variants": [
+        {
+          "label": "Люстра Ø 40 см",
+          "price": 8550
+        },
+        {
+          "label": "Люстра Ø 50 см",
+          "price": 11430
+        },
+        {
+          "label": "Люстра Ø 60 см",
+          "price": 13770
+        },
+        {
+          "label": "Бра",
+          "price": 3100
+        }
+      ],
+      "post": "DekZPqPF8__",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстри з ограненим склом",
+      "image": "products/faceted-led-series.webp",
+      "alt": "LED-люстри з ограненим склом",
+      "description": "Кругла й видовжена моделі в золотому або хромованому кольорі. Видовжена має 52 Вт і три температури світла: 3200, 4100 та 6500 К.",
+      "variants": [
+        {
+          "label": "Кругла Ø 50 см",
+          "price": 8190
+        },
+        {
+          "label": "Кругла Ø 60 см",
+          "price": 9900
+        },
+        {
+          "label": "Видовжена 100 см",
+          "price": 8370
+        }
+      ],
+      "post": "DehvaYul4eB",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кругла люстра MARY",
+      "image": "products/mary-50.webp",
+      "alt": "Кругла люстра MARY",
+      "description": "Прозоре фактурне скло й метал із золотим оздобленням. Діаметр 50 см, висота 35–100 см, 5 патронів E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 16200
+        }
+      ],
+      "post": "DefQ_arF-z6",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з 15 матовими кулями",
+      "image": "products/matte-globes-15.webp",
+      "alt": "Люстра з 15 матовими кулями",
+      "description": "Металевий корпус, скляні плафони різного діаметра. Люстра Ø 80 см, висота 45–115 см, 15 патронів G9.",
+      "variants": [
+        {
+          "label": "",
+          "price": 10710
+        }
+      ],
+      "post": "DeearBdlypg",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Срібляста люстра з каскадом кришталю",
+      "image": "products/silver-crystal-cascade.webp",
+      "alt": "Срібляста люстра з каскадом кришталю",
+      "description": "Метал і кришталь, біле та сріблясте оздоблення. Ø 50 см, висота 55–67 см, 9 ламп.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7500
+        }
+      ],
+      "post": "Ded_iDAl2Zg",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна люстра Lumiart Atelier AGATHA",
+      "image": "products/agatha.webp",
+      "alt": "Підвісна люстра Lumiart Atelier AGATHA",
+      "description": "Латунна основа золотистого кольору, кришталеві краплі кольору шампанського й димчастого відтінку. Патрон G9.",
+      "variants": [
+        {
+          "label": "Ø 46 см",
+          "price": 15480
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 22780
+        }
+      ],
+      "post": "DebfGcmlx9O",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра Lumiart Atelier із фактурним склом",
+      "image": "products/lumiart-55.webp",
+      "alt": "Люстра Lumiart Atelier із фактурним склом",
+      "description": "Фактурне скло й оздоблення золотого відтінку. Діаметр 55 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 15980
+        }
+      ],
+      "post": "DeXZETdDHZo",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра Lumiart Atelier KAREN Ø 35 см",
+      "image": "products/karen-35.webp",
+      "alt": "Люстра Lumiart Atelier KAREN Ø 35 см",
+      "description": "Латунна основа золотого кольору, скло кольору шампанського й димчастого відтінку. Патрон E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 8900
+        }
+      ],
+      "post": "DeXDwJ1DKpH",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева стельова люстра 76–96 Вт",
+      "image": "products/crystal-ceiling-76-96.webp",
+      "alt": "Кришталева стельова люстра 76–96 Вт",
+      "description": "Стельова люстра в золотому або хромованому оздобленні. Для версії Ø 40 см у дописі зазначена висота 13 см.",
+      "variants": [
+        {
+          "label": "Ø 40 см · 76 Вт",
+          "price": 3800
+        },
+        {
+          "label": "Ø 50 см · 96 Вт",
+          "price": 5250
+        }
+      ],
+      "post": "DeJRAZEDHv3",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Кульки» на чорному кільці",
+      "image": "products/black-ring-globes.webp",
+      "alt": "Люстра «Кульки» на чорному кільці",
+      "description": "Чорний метал і скляні плафони у білому або хромованому кольорі. Діаметр кільця 40 см, 12 патронів G4. Лампи купуються окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 10500
+        }
+      ],
+      "post": "DeCC0pSjLC3",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Пристельова кришталева люстра з пультом",
+      "image": "products/ceiling-crystal-remote.webp",
+      "alt": "Пристельова кришталева люстра з пультом",
+      "description": "Метал і кришталь, оздоблення під хром або золото. Висота 12 см, пульт у комплекті.",
+      "variants": [
+        {
+          "label": "Ø 40 см · 100 Вт",
+          "price": 4250
+        },
+        {
+          "label": "Ø 50 см · 140 Вт",
+          "price": 5650
+        },
+        {
+          "label": "Ø 60 см · 160 Вт",
+          "price": 7300
+        }
+      ],
+      "post": "DeAPALcjAdj",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "pendant",
+      "title": "Кришталевий підвіс зі сферою Ø 15 см",
+      "image": "products/crystal-globe-pendant.webp",
+      "alt": "Кришталевий підвіс зі сферою Ø 15 см",
+      "description": "Метал і кришталь. Золоте або хромоване оздоблення, регульована висота, патрон G9.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2050
+        }
+      ],
+      "post": "DeAFeZ_jEwh",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з трьома кришталевими сферами",
+      "image": "products/three-crystal-globes.webp",
+      "alt": "Люстра з трьома кришталевими сферами",
+      "description": "Три кулі Ø 15 см, метал і кришталь. Золоте або хромоване оздоблення, регульована висота, патрони G9.",
+      "variants": [
+        {
+          "label": "",
+          "price": 6250
+        }
+      ],
+      "post": "Dd_ZpWVDAM-",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Овальна люстра 97 см із пультом",
+      "image": "products/oval-remote-97.webp",
+      "alt": "Овальна люстра 97 см із пультом",
+      "description": "80 Вт, розміри 97 × 36 см, висота 139 см. Золоте або хромоване оздоблення, три режими світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 9480
+        }
+      ],
+      "post": "Dd8eVR5DB-7",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра Ø 60 см із золотою основою",
+      "image": "products/gold-crystal-60.webp",
+      "alt": "Кришталева люстра Ø 60 см із золотою основою",
+      "description": "Люстра з металу й кришталю. Основа золотого кольору, діаметр 60 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7250
+        }
+      ],
+      "post": "Dd67492DMAB",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
       "title": "Люстра Lumiart Atelier KAREN",
       "image": "products/karen-45.webp",
       "alt": "Люстра Lumiart Atelier KAREN",
