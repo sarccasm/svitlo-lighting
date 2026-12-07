@@ -12,6 +12,223 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "Люстра Lumiart Atelier KAREN",
+      "image": "products/karen-45.webp",
+      "alt": "Люстра Lumiart Atelier KAREN",
+      "description": "Каскад зі скла кольору шампанського та димчастого скла. Латунна основа з гальванічним покриттям, Ø 45 см, патрон E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 18500
+        }
+      ],
+      "post": "Df_-pd2DAnX",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "wall",
+      "title": "Бра з натурального каменю",
+      "image": "products/stone-wall-35.webp",
+      "alt": "Бра з натурального каменю",
+      "description": "Камінь із мармуровим візерунком і золотисті деталі. Тепле світло, висота 35 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4950
+        }
+      ],
+      "post": "DfuOcNvjCns",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра із золотим обідком",
+      "image": "products/led-gold-rim.webp",
+      "alt": "LED-люстра із золотим обідком",
+      "description": "Метал і акрил. Три режими світла, пульт у комплекті.",
+      "variants": [
+        {
+          "label": "Ø 40 см · 80 Вт",
+          "price": 3250
+        },
+        {
+          "label": "Ø 50 см · 100 Вт",
+          "price": 4000
+        },
+        {
+          "label": "Ø 60 см · 120 Вт",
+          "price": 5250
+        }
+      ],
+      "post": "DftsB1_DKC-",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "pendant",
+      "title": "LED-підвіс із прозорого акрилу",
+      "image": "products/clear-led-pendant.webp",
+      "alt": "LED-підвіс із прозорого акрилу",
+      "description": "Золотистий метал і прозорий акрил. Нейтральне світло, 3,6 Вт. Розмір підвісу 29 × 13 см, максимальна висота 122 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1360
+        }
+      ],
+      "post": "DfE903ol57L",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Каскадна LED-люстра з акриловими пір’їнками",
+      "image": "products/clear-led-cascade.webp",
+      "alt": "Каскадна LED-люстра з акриловими пір’їнками",
+      "description": "Прозорі акрилові розсіювачі й золотистий метал. Нейтральне світло, 27 Вт. Максимальна висота 152 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7600
+        }
+      ],
+      "post": "DfE3SvXlw9j",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Скляна колекція люстр і бра",
+      "image": "products/gold-glass-ensemble.webp",
+      "alt": "Скляна колекція люстр і бра",
+      "description": "Метал і скло, основа золотого кольору. У дописі наведено ціни двох люстр і бра з колекції.",
+      "variants": [
+        {
+          "label": "Люстра Ø 50 см · 6 ламп",
+          "price": 5760
+        },
+        {
+          "label": "Люстра Ø 60 см · 8 ламп",
+          "price": 7280
+        },
+        {
+          "label": "Бра",
+          "price": 2640
+        }
+      ],
+      "post": "DfCX_6Kl-J4",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра зі склом на золотистій основі",
+      "image": "products/gold-glass-50-80.webp",
+      "alt": "Люстра зі склом на золотистій основі",
+      "description": "Металева основа, скляний декор, висота 50 см за дописом. Є три діаметри й бра з колекції.",
+      "variants": [
+        {
+          "label": "Люстра Ø 50 см",
+          "price": 6640
+        },
+        {
+          "label": "Люстра Ø 60 см",
+          "price": 9920
+        },
+        {
+          "label": "Люстра Ø 80 см",
+          "price": 14800
+        },
+        {
+          "label": "Бра",
+          "price": 2240
+        }
+      ],
+      "post": "De6ksuYlyt7",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з рожевим фактурним склом",
+      "image": "products/pink-glass-e14.webp",
+      "alt": "Люстра з рожевим фактурним склом",
+      "description": "Метал і фактурне скло, Ø 56 см. Висота 75–115 см, 12 патронів E14. Лампи купуються окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 16500
+        }
+      ],
+      "post": "De3wljPFz1W",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Колекція Lumiart Atelier TERESA",
+      "image": "products/teresa.webp",
+      "alt": "Колекція Lumiart Atelier TERESA",
+      "description": "Металевий багатоярусний декор із золотистим оздобленням. У колекції три форми люстри під E14 та бра.",
+      "variants": [
+        {
+          "label": "Пристельова",
+          "price": 26190
+        },
+        {
+          "label": "Підвісна",
+          "price": 30420
+        },
+        {
+          "label": "Овальна",
+          "price": 30730
+        },
+        {
+          "label": "Бра",
+          "price": 4680
+        }
+      ],
+      "post": "DezuMzaF3CA",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Дитяча люстра «Місяць і планети»",
+      "image": "products/moon-planets.webp",
+      "alt": "Дитяча люстра «Місяць і планети»",
+      "description": "Метал і акрил, 125 Вт, ширина 50 см, висота 7 см. Пульт із димером, режими 3000, 4000 та 6000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3200
+        }
+      ],
+      "post": "DeuiqS9F9Xa",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева колекція «Золото й алебастр»",
+      "image": "products/alabaster-crystal.webp",
+      "alt": "Кришталева колекція «Золото й алебастр»",
+      "description": "Овальна люстра з регульованою висотою, дві круглі моделі та бра. У дописі вказано оздоблення «золото, алебастр».",
+      "variants": [
+        {
+          "label": "Овальна 100 см · 12 ламп",
+          "price": 12950
+        },
+        {
+          "label": "Кругла Ø 60 см · 15 ламп",
+          "price": 11150
+        },
+        {
+          "label": "Кругла Ø 80 см · 20 ламп",
+          "price": 19800
+        },
+        {
+          "label": "Бра",
+          "price": 3020
+        }
+      ],
+      "post": "Deq8wIFl60G",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
       "title": "LED-люстра з чорним обідком",
       "image": "products/led-black-rim.webp",
       "alt": "LED-люстра з чорним обідком",
@@ -408,7 +625,7 @@ const catalog = {
       "title": "Бра «Ведмедик»",
       "image": "products/bear-wall.webp",
       "alt": "Бра «Ведмедик»",
-      "description": "Настінний світильник зі скляним плафоном і патроном G9. У дописі показано рожевий і білий варіанти.",
+      "description": "Скляний плафон і патрон G9. Висота 47 см, ширина 14 см, відступ від стіни 16 см. Рожевий або білий варіант.",
       "variants": [
         {
           "label": "",
