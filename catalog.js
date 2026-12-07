@@ -11,6 +11,146 @@ const catalog = {
   ],
   products: [
     {
+      "category": "wall",
+      "title": "Бра з трьома режимами світла",
+      "image": "products/wall-30-40.webp",
+      "alt": "Бра з трьома режимами світла",
+      "description": "Настінний світильник у двох розмірах. У дописі для моделі висотою 40 см зазначено три режими світла.",
+      "variants": [
+        {
+          "label": "30 см",
+          "price": 3100
+        },
+        {
+          "label": "40 см",
+          "price": 4100
+        }
+      ],
+      "post": "DfjqTP7DCyr",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "wall",
+      "title": "Кришталеве бра з пір’їнками",
+      "image": "products/feather-wall.webp",
+      "alt": "Кришталеве бра з пір’їнками",
+      "description": "Шість кришталевих пір’їнок і деталі золотого кольору. Висота 70 см, потужність 38 Вт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5900
+        }
+      ],
+      "post": "DfrTO2zjPM9",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Овальна кришталева люстра 85 см",
+      "image": "products/oval-gold-85.webp",
+      "alt": "Овальна кришталева люстра 85 см",
+      "description": "Метал і кришталь, оздоблення золотого кольору. Розмір 85 × 30 см, 10 ламп.",
+      "variants": [
+        {
+          "label": "",
+          "price": 12800
+        }
+      ],
+      "post": "DfotTgEjIIZ",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра на 11 ламп E14",
+      "image": "products/crystal-e14-11.webp",
+      "alt": "Кришталева люстра на 11 ламп E14",
+      "description": "Метал, кришталь і основа золотого кольору. Діаметр 60 см, висота 40–73 см, кріплення на гак.",
+      "variants": [
+        {
+          "label": "",
+          "price": 10500
+        }
+      ],
+      "post": "Dfm6nWljIrO",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Лінійна люстра з кришталем K9",
+      "image": "products/linear-k9-100.webp",
+      "alt": "Лінійна люстра з кришталем K9",
+      "description": "Довжина 100 см. Декор із кришталю K9. Основа доступна в золотому або хромованому оздобленні.",
+      "variants": [
+        {
+          "label": "",
+          "price": 31680
+        }
+      ],
+      "post": "DfmrHCwDBJo",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра K9 під лампи E14",
+      "image": "products/round-k9.webp",
+      "alt": "Кришталева люстра K9 під лампи E14",
+      "description": "Кришталь K9 і метал, оздоблення під хром або золото. У дописі вказані патрони E14 та кріплення на планку.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 14000
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 21760
+        },
+        {
+          "label": "Ø 80 см",
+          "price": 32560
+        }
+      ],
+      "post": "DfmfpjrjO3S",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Лінійна LED-люстра зі скляними намистинами",
+      "image": "products/beaded-led-100.webp",
+      "alt": "Лінійна LED-люстра зі скляними намистинами",
+      "description": "Метал золотого кольору та скляні намистини. Довжина 100 см, потужність 72 Вт. Три режими, пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7650
+        }
+      ],
+      "post": "DfkpTTgDGUi",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра з кільцями",
+      "image": "products/crystal-rings-collection.webp",
+      "alt": "Кришталева люстра з кільцями",
+      "description": "Кришталева серія з одним кільцем діаметром 60 або 80 см та версією з двома кільцями 80 і 50 см.",
+      "variants": [
+        {
+          "label": "Одне кільце Ø 60 см",
+          "price": 12850
+        },
+        {
+          "label": "Одне кільце Ø 80 см",
+          "price": 14780
+        },
+        {
+          "label": "Два кільця Ø 80 / 50 см",
+          "price": 17500
+        }
+      ],
+      "post": "DfjpojiDKKG",
+      "illustrativePhoto": true
+    },
+    {
       "category": "chandelier",
       "title": "LED-люстра на два кільця",
       "image": "products/double-ring.webp",
