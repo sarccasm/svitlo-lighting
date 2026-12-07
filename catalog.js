@@ -7,8 +7,109 @@ const catalog = {
     { id: 'floor', title: 'Торшери', image: 'floor.webp', alt: 'Торшер із плісированим абажуром біля крісла' },
     { id: 'spot', title: 'Точкові', image: 'products/crystal-spot.webp' },
     { id: 'garland', title: 'Гірлянди', image: 'products/pine-garland.webp' },
+    { id: 'decor', title: 'Декоративне світло', image: 'products/butterfly-light.webp' },
   ],
   products: [
+    {
+      "category": "chandelier",
+      "title": "LED-люстра на два кільця",
+      "image": "products/double-ring.webp",
+      "alt": "LED-люстра на два кільця",
+      "description": "Кільця Ø 80 і 50 см, загальна потужність 110 Вт. Висота підвісу 45–140 см. Три режими світла перемикаються вимикачем.",
+      "variants": [
+        {
+          "label": "",
+          "price": 11450
+        }
+      ],
+      "post": "DgqBkEJF937",
+      "sourceType": "p",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Пристельова люстра Ø 50 см",
+      "image": "products/ceiling-100.webp",
+      "alt": "Пристельова люстра Ø 50 см",
+      "description": "Пристельова модель діаметром 50 см і потужністю 100 Вт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4700
+        }
+      ],
+      "post": "DgVL6JIF0H9",
+      "sourceType": "p",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "decor",
+      "title": "Декоративний світильник «Метелик»",
+      "image": "products/butterfly-light.webp",
+      "alt": "Декоративний світильник «Метелик»",
+      "description": "Акриловий метелик із теплим світлом і живленням від мережі. Є модель із нерухомими крилами й модель із рухомими.",
+      "variants": [
+        {
+          "label": "Статичний · 23 × 40 см",
+          "price": 2250
+        },
+        {
+          "label": "Рухомі крила · 23 × 43 см",
+          "price": 2450
+        }
+      ],
+      "post": "DgUaamUzC4_",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Настінне бра 75 см",
+      "image": "products/wall-75.webp",
+      "alt": "Настінне бра 75 см",
+      "description": "Корпус із металу та скло. У дописі вказані два кольори: чорний і бронзовий.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1950
+        }
+      ],
+      "post": "DdHFFCzzyS4",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Бра «Ведмедик»",
+      "image": "products/bear-wall.webp",
+      "alt": "Бра «Ведмедик»",
+      "description": "Настінний світильник зі скляним плафоном і патроном G9. У дописі показано рожевий і білий варіанти.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2950
+        }
+      ],
+      "post": "Dc_CEYkzLp5",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота пристельова люстра 150 Вт",
+      "image": "products/gold-ceiling-150.webp",
+      "alt": "Золота пристельова люстра 150 Вт",
+      "description": "Метал і кришталь. Розмір 78 × 60 см, висота 22 см. Кріпиться на планку, режими перемикаються пультом.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7500
+        }
+      ],
+      "post": "Dc0YU0_z536",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
     {
       "category": "chandelier",
       "title": "Кришталева люстра 196 Вт",
