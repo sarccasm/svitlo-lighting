@@ -14,6 +14,274 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "Скляна люстра «Хвилі» 120 см",
+      "image": "products/ig-DTvcZ1CDJny.webp",
+      "alt": "Скляна люстра «Хвилі» 120 см",
+      "description": "Метал і скло, золото або хром. Висота регулюється, пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 8750
+        }
+      ],
+      "post": "DTvcZ1CDJny",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Акрилова підвісна люстра 120 Вт",
+      "image": "products/ig-DTpzCDUDOVC.webp",
+      "alt": "Акрилова підвісна люстра 120 Вт",
+      "description": "Метал і акрил, IP20. Ширина 50 см, висота 30–125 см. Чорне, біле або золоте оздоблення.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2250
+        }
+      ],
+      "post": "DTpzCDUDOVC",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Хромована стельова люстра з димером",
+      "image": "products/ig-DTbHKfUjJxe.webp",
+      "alt": "Хромована стельова люстра з димером",
+      "description": "Метал і скло, ширина 50 см, висота 15 см. Пульт-димер і три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4550
+        }
+      ],
+      "post": "DTbHKfUjJxe",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова люстра 78 × 60 см, 2 × 70 Вт",
+      "image": "products/ig-DTYJ-tBjK37.webp",
+      "alt": "Стельова люстра 78 × 60 см, 2 × 70 Вт",
+      "description": "Висота 22 см, метал і скло. Золото або хром, пульт для перемикання режимів.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7300
+        }
+      ],
+      "post": "DTYJ-tBjK37",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Мармурове бра з круглим плафоном Ø 25 см",
+      "image": "products/ig-DTVgF_qjFyZ.webp",
+      "alt": "Мармурове бра з круглим плафоном Ø 25 см",
+      "description": "Висота 30 см, потужність 5 Вт. Чорна або золота фурнітура.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2850
+        }
+      ],
+      "post": "DTVgF_qjFyZ",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра DENVER на п’ять плафонів",
+      "image": "products/ig-DTP4iiAjKwC.webp",
+      "alt": "Люстра DENVER на п’ять плафонів",
+      "description": "Модель під змінні лампи. Розміри 54 × 54 × 37 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2960
+        }
+      ],
+      "post": "DTP4iiAjKwC",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Підвісні світильники DENVER",
+      "image": "products/ig-DTP3npyjHvy.webp",
+      "alt": "Підвісні світильники DENVER",
+      "description": "Одинарний підвіс або композиція з трьох підвісів.",
+      "variants": [
+        {
+          "label": "Одинарний",
+          "price": 850
+        },
+        {
+          "label": "Три підвіси",
+          "price": 2100
+        }
+      ],
+      "post": "DTP3npyjHvy",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорно-золота колекція люстр і бра",
+      "image": "products/ig-DTDcWRXjAxo.webp",
+      "alt": "Чорно-золота колекція люстр і бра",
+      "description": "Кругла люстра на 9 ламп, видовжена на 8 ламп і бра в тому самому стилі.",
+      "variants": [
+        {
+          "label": "Кругла Ø 53 см · 9 ламп",
+          "price": 3350
+        },
+        {
+          "label": "Видовжена 80 × 30 см · 8 ламп",
+          "price": 4250
+        },
+        {
+          "label": "Бра",
+          "price": 1100
+        }
+      ],
+      "post": "DTDcWRXjAxo",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Біло-сіра LED-люстра «Місяць» 100 Вт",
+      "image": "products/ig-DS4yaCmjK-C.webp",
+      "alt": "Біло-сіра LED-люстра «Місяць» 100 Вт",
+      "description": "Метал і акрил, Ø 50 см, висота 7 см. Три температури світла, керування без пульта.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2015
+        }
+      ],
+      "post": "DS4yaCmjK-C",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Накладний LED-світильник Ardero з нічником",
+      "image": "products/ig-DS0SVOcDN3s.webp",
+      "alt": "Накладний LED-світильник Ardero з нічником",
+      "description": "Розмір 61 × 26 × 7,5 см. Метал і силікон, IP20. Пульт і режим нічника.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2290
+        }
+      ],
+      "post": "DS0SVOcDN3s",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Видовжена скляна люстра 78 см на вісім ламп",
+      "image": "products/ig-DSzv_S1DD_x.webp",
+      "alt": "Видовжена скляна люстра 78 см на вісім ламп",
+      "description": "Метал і скло, 78 × 28 см, висота 35–70 см. IP20, вісім патронів E14, лампи окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4250
+        }
+      ],
+      "post": "DSzv_S1DD_x",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра із золотистим каркасом",
+      "image": "products/ig-DSzq618DGsr.webp",
+      "alt": "Кришталева люстра із золотистим каркасом",
+      "description": "Металевий каркас і каскад прозорих кришталевих підвісок. Два діаметри.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 3750
+        },
+        {
+          "label": "Ø 55 см",
+          "price": 4200
+        }
+      ],
+      "post": "DSzq618DGsr",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Кришталеве бра 40 см, 30 Вт",
+      "image": "products/ig-DSzUIDpDKoe.webp",
+      "alt": "Кришталеве бра 40 см, 30 Вт",
+      "description": "Метал і скло, ширина 7,5 см. Температури 3400, 4100 і 6000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1850
+        }
+      ],
+      "post": "DSzUIDpDKoe",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Накладний LED-світильник Ardero MONICA",
+      "image": "products/ig-DSw0q9PDP9R.webp",
+      "alt": "Накладний LED-світильник Ardero MONICA",
+      "description": "Золотистий метал, силіконовий розсіювач, 75 Вт, 3550 лм, IP20. Регулювання від 3000 до 6000 К.",
+      "variants": [
+        {
+          "label": "Круглий",
+          "price": 2600
+        },
+        {
+          "label": "Квадратний",
+          "price": 2700
+        }
+      ],
+      "post": "DSw0q9PDP9R",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова LED-люстра 45 × 25 см, 60 Вт",
+      "image": "products/ig-DSVPwmuDLxI.webp",
+      "alt": "Стельова LED-люстра 45 × 25 см, 60 Вт",
+      "description": "Метал і скло, хром або золото. Висота 17 см, пульт для перемикання режимів.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4750
+        }
+      ],
+      "post": "DSVPwmuDLxI",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "garland",
+      "title": "Світлодіодна штора «Роса» USB",
+      "image": "products/ig-DSIaDxZDG42.webp",
+      "alt": "Світлодіодна штора «Роса» USB",
+      "description": "Гірлянда-штора з живленням USB. Розміри та кількість ліній за дописом магазину.",
+      "variants": [
+        {
+          "label": "3 × 2 м · 10 ліній",
+          "price": 500
+        },
+        {
+          "label": "3 × 3 м · 10 ліній",
+          "price": 550
+        },
+        {
+          "label": "3 × 3 м · 20 ліній",
+          "price": 850
+        }
+      ],
+      "post": "DSIaDxZDG42",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
       "title": "LED-люстра «Кільця» 84 Вт",
       "image": "products/ig-DUhvELxjFVl.webp",
       "alt": "LED-люстра «Кільця» 84 Вт",
