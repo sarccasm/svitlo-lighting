@@ -58,5 +58,202 @@ const catalog = {
       post: 'DgSGpj2iAEs',
       illustrativePhoto: true,
     },
+    {
+      "category": "chandelier",
+      "title": "Кругла кришталева люстра",
+      "image": "products/crystal-collection.webp",
+      "alt": "Кругла кришталева люстра",
+      "description": "Кришталь і метал, оздоблення під хром або золото. Для варіанта Ø 60 см заявлено 12 ламп E14 і висоту 45–90 см.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 7920
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 10350
+        },
+        {
+          "label": "Ø 80 см",
+          "price": 15360
+        }
+      ],
+      "post": "DfhPw5Al9BQ",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "wall",
+      "title": "Кришталеве LED-бра 50 см",
+      "image": "products/crystal-wall.webp",
+      "alt": "Кришталеве LED-бра 50 см",
+      "description": "Золотистий метал і прозорий кришталь. LED 29 Вт, три режими. Розміри 50,4 × 19,2 см, відступ від стіни 13,5 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3300
+        }
+      ],
+      "post": "DfcAP0wlxop",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Кришталева хвиля»",
+      "image": "products/crystal-wave.webp",
+      "alt": "Люстра «Кришталева хвиля»",
+      "description": "Довжина 100 см, потужність 58 Вт, основа золотого кольору. Висота підвісу регулюється. Три режими світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 9975
+        }
+      ],
+      "post": "Dfb3EPqF01Z",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна люстра Lumiart Atelier ERICA",
+      "image": "products/erica.webp",
+      "alt": "Підвісна люстра Lumiart Atelier ERICA",
+      "description": "Два яруси хвилястого рифленого скла на латунному корпусі. Прозоре або димчасте скло, діаметри 40 і 50 см.",
+      "variants": [
+        {
+          "label": "Ø 40 см · прозоре скло",
+          "price": 11160
+        },
+        {
+          "label": "Ø 40 см · димчасте скло",
+          "price": 11830
+        },
+        {
+          "label": "Ø 50 см · прозоре скло",
+          "price": 13430
+        },
+        {
+          "label": "Ø 50 см · димчасте скло",
+          "price": 14470
+        }
+      ],
+      "post": "DfaRbE4F-HA",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Бронзова люстра зі склом",
+      "image": "products/bronze-glass.webp",
+      "alt": "Бронзова люстра зі склом",
+      "description": "Метал і скло, Ø 80 см. Висота 75–115 см, 16 патронів E14. Кріплення на гак, лампи окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 15950
+        }
+      ],
+      "post": "DfZQs5fFzRN",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Овальна кришталева люстра 100 см",
+      "image": "products/oval-crystal.webp",
+      "alt": "Овальна кришталева люстра 100 см",
+      "description": "Основа з металу, кришталевий декор. Розміри 100 × 35 см, висота 45–100 см, 12 ламп E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 14100
+        }
+      ],
+      "post": "DfVSuzDF2-A",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з матовим склом",
+      "image": "products/matte-glass.webp",
+      "alt": "Люстра з матовим склом",
+      "description": "Скло з ефектом білого диму та основа кольору латуні. Висота регулюється. У дописі також є бра з цієї колекції.",
+      "variants": [
+        {
+          "label": "Люстра Ø 50 см",
+          "price": 7800
+        },
+        {
+          "label": "Люстра Ø 60 см",
+          "price": 9550
+        },
+        {
+          "label": "Бра з колекції",
+          "price": 3750
+        }
+      ],
+      "post": "DfUdbgFl0d5",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кругла люстра Lumiart Atelier QUINN",
+      "image": "products/quinn-round.webp",
+      "alt": "Кругла люстра Lumiart Atelier QUINN",
+      "description": "Хромована металева основа, кришталь. Діаметр 52 см, 6 ламп. У дописі також є бра з цієї колекції.",
+      "variants": [
+        {
+          "label": "Люстра Ø 52 см",
+          "price": 16400
+        },
+        {
+          "label": "Бра з колекції",
+          "price": 3430
+        }
+      ],
+      "post": "DfRgNxDF2dZ",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Пристельова кришталева люстра G9",
+      "image": "products/chrome-g9.webp",
+      "alt": "Пристельова кришталева люстра G9",
+      "description": "Хромований металевий каркас, кришталь, 5 патронів G9. Діаметр 42 см, висота 21 см, IP20.",
+      "variants": [
+        {
+          "label": "",
+          "price": 10500
+        }
+      ],
+      "post": "DfP-J4Ll-MM",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Лінійна люстра Lumiart Atelier QUINN",
+      "image": "products/quinn-linear.webp",
+      "alt": "Лінійна люстра Lumiart Atelier QUINN",
+      "description": "Метал, кришталь, хромоване оздоблення. Розміри 86 × 24 см, висота 146 см, 7 ламп.",
+      "variants": [
+        {
+          "label": "",
+          "price": 19840
+        }
+      ],
+      "post": "DfPgKohl0UK",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Мушлі»",
+      "image": "products/shells.webp",
+      "alt": "Люстра «Мушлі»",
+      "description": "Діаметр 60 см, каркас золотого кольору. Висота регулюється, 12 ламп із цоколем E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 9600
+        }
+      ],
+      "post": "DfKOgZ1l4AJ",
+      "illustrativePhoto": true
+    },
   ],
 };
