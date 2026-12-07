@@ -14,6 +14,369 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "LED-люстра «Кільця» 84 Вт",
+      "image": "products/ig-DUhvELxjFVl.webp",
+      "alt": "LED-люстра «Кільця» 84 Вт",
+      "description": "Три світлові кільця, 84 × 67 × 16 см, 4620 лм. Пульт і димер.",
+      "variants": [
+        {
+          "label": "Чорна",
+          "price": 2850
+        },
+        {
+          "label": "Золота",
+          "price": 3250
+        }
+      ],
+      "post": "DUhvELxjFVl",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Колекція кульових люстр і підвісів",
+      "image": "products/ig-DUfr7kTjDGo.webp",
+      "alt": "Колекція кульових люстр і підвісів",
+      "description": "Люстри з вісьмома або десятьма кулями та підвіс із тієї самої колекції.",
+      "variants": [
+        {
+          "label": "Люстра · 8 куль",
+          "price": 5600
+        },
+        {
+          "label": "Люстра · 10 куль",
+          "price": 6850
+        },
+        {
+          "label": "Підвіс",
+          "price": 850
+        }
+      ],
+      "post": "DUfr7kTjDGo",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра ARMANI 90 Вт",
+      "image": "products/ig-DUdtuX4jCXI.webp",
+      "alt": "LED-люстра ARMANI 90 Вт",
+      "description": "Світловий потік 6800 лм, температури 3000, 4000 і 5000 К, Ra ≥ 80.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2950
+        }
+      ],
+      "post": "DUdtuX4jCXI",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова LED-люстра на три або шість кілець",
+      "image": "products/ig-DUYm9wVjJwM.webp",
+      "alt": "Стельова LED-люстра на три або шість кілець",
+      "description": "Метал і акрил. Три кільця — 65 Вт і висота 9 см, шість — 135 Вт і висота 13 см.",
+      "variants": [
+        {
+          "label": "3 кільця · 65 Вт",
+          "price": 1200
+        },
+        {
+          "label": "6 кілець · 135 Вт",
+          "price": 2500
+        }
+      ],
+      "post": "DUYm9wVjJwM",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна «Хвиля» 120 см, 105 Вт",
+      "image": "products/ig-DUWddZpjEnu.webp",
+      "alt": "Підвісна «Хвиля» 120 см, 105 Вт",
+      "description": "Хром або золото, довжина 120 см, 105 Вт. Пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 6200
+        }
+      ],
+      "post": "DUWddZpjEnu",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Низька скляна люстра 50 см, 140 Вт",
+      "image": "products/ig-DUThSMojDqT.webp",
+      "alt": "Низька скляна люстра 50 см, 140 Вт",
+      "description": "Метал і скло, хромоване або золоте оздоблення. Висота 15 см, пульт і три режими.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5450
+        }
+      ],
+      "post": "DUThSMojDqT",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Кульбаба» під G9",
+      "image": "products/ig-DURCCwYjHF5.webp",
+      "alt": "Люстра «Кульбаба» під G9",
+      "description": "Золото або хром, IP20. Для версії 60 см зазначена висота 30–110 см.",
+      "variants": [
+        {
+          "label": "60 см",
+          "price": 6850
+        },
+        {
+          "label": "80 см",
+          "price": 9200
+        }
+      ],
+      "post": "DURCCwYjHF5",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельовий Smart-світильник DIOR",
+      "image": "products/ig-DUPtSXrjDGo.webp",
+      "alt": "Стельовий Smart-світильник DIOR",
+      "description": "Ø 50 см, 90 Вт, метал і алюміній. Біле або чорно-золоте оздоблення, пульт і три режими.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2700
+        }
+      ],
+      "post": "DUPtSXrjDGo",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Прямокутний накладний LED-світильник 80 Вт",
+      "image": "products/ig-DUOoyW5DJ4F.webp",
+      "alt": "Прямокутний накладний LED-світильник 80 Вт",
+      "description": "Фарбована сталь, алюміній і силіконовий розсіювач. 3000–5000 К, пульт, чорно-золотий або біло-золотий колір.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2800
+        }
+      ],
+      "post": "DUOoyW5DJ4F",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Бра 38 см із трьома режимами",
+      "image": "products/ig-DUKmKW5DAJB.webp",
+      "alt": "Бра 38 см із трьома режимами",
+      "description": "Хром, золото або чорний колір. Теплий, нейтральний і холодний режими.",
+      "variants": [
+        {
+          "label": "",
+          "price": 880
+        }
+      ],
+      "post": "DUKmKW5DAJB",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Скляна підвісна люстра з одним або двома кільцями",
+      "image": "products/ig-DUJrS75jJWZ.webp",
+      "alt": "Скляна підвісна люстра з одним або двома кільцями",
+      "description": "Метал і скло, хром або золото. Висота 45–120 см.",
+      "variants": [
+        {
+          "label": "Одне кільце Ø 60 см",
+          "price": 4360
+        },
+        {
+          "label": "Два кільця Ø 60 і 40 см",
+          "price": 6750
+        }
+      ],
+      "post": "DUJrS75jJWZ",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева LED-люстра «Хвиля» 110 см",
+      "image": "products/ig-DUJC5fyDBTg.webp",
+      "alt": "Кришталева LED-люстра «Хвиля» 110 см",
+      "description": "Розміри 110 × 32 см, регульована висота. 55 Вт, 3025 лм, хром або золото.",
+      "variants": [
+        {
+          "label": "",
+          "price": 6300
+        }
+      ],
+      "post": "DUJC5fyDBTg",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Колекція підвісів із трьома режимами світла",
+      "image": "products/ig-DUJAbX5DLvJ.webp",
+      "alt": "Колекція підвісів із трьома режимами світла",
+      "description": "Три форми підвісів у хромі або золоті. Висота регулюється.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1050
+        }
+      ],
+      "post": "DUJAbX5DLvJ",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорна лінійна люстра 100 см",
+      "image": "products/ig-DUEP8IzDAjS.webp",
+      "alt": "Чорна лінійна люстра 100 см",
+      "description": "Довжина 100 см, регульована висота. Тепле, нейтральне та холодне світло.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2600
+        }
+      ],
+      "post": "DUEP8IzDAjS",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна LED-люстра 65 см із пультом",
+      "image": "products/ig-DUEHZdHDEhU.webp",
+      "alt": "Підвісна LED-люстра 65 см із пультом",
+      "description": "Ширина 65 см, висота 95 см, 92 Вт, 5060 лм. Пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7200
+        }
+      ],
+      "post": "DUEHZdHDEhU",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з кришталевими кільцями 90 см",
+      "image": "products/ig-DUBYVYaDOwx.webp",
+      "alt": "Люстра з кришталевими кільцями 90 см",
+      "description": "Золотисті деталі, ширина 39 см, висота 125 см. LED 140 Вт, 7700 лм, пульт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 10150
+        }
+      ],
+      "post": "DUBYVYaDOwx",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра 50 або 60/40 см із пультом",
+      "image": "products/ig-DT-z0IXDFX_.webp",
+      "alt": "Кришталева люстра 50 або 60/40 см із пультом",
+      "description": "Метал і скло, хромоване або золоте оздоблення. Висота підвісу регулюється.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 4850
+        },
+        {
+          "label": "Кільця Ø 60 і 40 см",
+          "price": 8500
+        }
+      ],
+      "post": "DT-z0IXDFX_",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Багаторівнева кришталева люстра з димером",
+      "image": "products/ig-DT76-XNjK4c.webp",
+      "alt": "Багаторівнева кришталева люстра з димером",
+      "description": "Кільця в хромі, золоті або темному хромі. 70 Вт, розмір 60 × 40 × 20 см, висота 50–120 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5850
+        }
+      ],
+      "post": "DT76-XNjK4c",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова скляна люстра для невисоких стель",
+      "image": "products/ig-DT5Wd1gjEKF.webp",
+      "alt": "Стельова скляна люстра для невисоких стель",
+      "description": "Метал і скло, золото або хром. Пульт у комплекті, три діаметри.",
+      "variants": [
+        {
+          "label": "Ø 30 см · 2 × 40 Вт",
+          "price": 2500
+        },
+        {
+          "label": "Ø 40 см · 2 × 60 Вт",
+          "price": 3350
+        },
+        {
+          "label": "Ø 50 см · 2 × 80 Вт",
+          "price": 4250
+        }
+      ],
+      "post": "DT5Wd1gjEKF",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Лінійне бра 60 або 80 см",
+      "image": "products/ig-DT3FuSzjF1f.webp",
+      "alt": "Лінійне бра 60 або 80 см",
+      "description": "Нейтральне світло, чорне або золоте оздоблення.",
+      "variants": [
+        {
+          "label": "60 см · чорне",
+          "price": 750
+        },
+        {
+          "label": "60 см · золоте",
+          "price": 900
+        },
+        {
+          "label": "80 см · чорне",
+          "price": 900
+        },
+        {
+          "label": "80 см · золоте",
+          "price": 980
+        }
+      ],
+      "post": "DT3FuSzjF1f",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Кришталеве бра Ø 35 см",
+      "image": "products/ig-DT0dLuYDBho.webp",
+      "alt": "Кришталеве бра Ø 35 см",
+      "description": "Метал і скло, хром або золото. Нейтральне, тепле й холодне світло.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2650
+        }
+      ],
+      "post": "DT0dLuYDBho",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
       "title": "Скляна LED-люстра 50 або 60 см",
       "image": "products/ig-DVUV9rSFxNE.webp",
       "alt": "Скляна LED-люстра 50 або 60 см",
