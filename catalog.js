@@ -8,8 +8,399 @@ const catalog = {
     { id: 'spot', title: 'Точкові', image: 'products/crystal-spot.webp' },
     { id: 'garland', title: 'Гірлянди', image: 'products/pine-garland.webp' },
     { id: 'decor', title: 'Декоративне світло', image: 'products/butterfly-light.webp' },
+    { id: 'table', title: 'Настільні лампи', image: 'products/ig-DY2rr6El0ME.webp' },
   ],
   products: [
+    {
+      "category": "chandelier",
+      "title": "Стельова люстра на чотири лампи E27",
+      "image": "products/ig-DZxX2PZl2Vr.webp",
+      "alt": "Стельова люстра на чотири лампи E27",
+      "description": "Метал і скло, золотий або чорний корпус. Розмір 46 × 46 × 20 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1900
+        }
+      ],
+      "post": "DZxX2PZl2Vr",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з металу та скла",
+      "image": "products/ig-DZw-_Kdl_h8.webp",
+      "alt": "Люстра з металу та скла",
+      "description": "Модель з металу й скла у двох діаметрах.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 3500
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 4500
+        }
+      ],
+      "post": "DZw-_Kdl_h8",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова люстра Ø 40 см у золоті",
+      "image": "products/ig-DZnXZGjl414.webp",
+      "alt": "Стельова люстра Ø 40 см у золоті",
+      "description": "Метал і скло. Висота 15 см, потужність 2 × 50 Вт. Кріплення на планку 25 × 25 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4100
+        }
+      ],
+      "post": "DZnXZGjl414",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Колекція «Кришталевий дощ»",
+      "image": "products/ig-DZfnvQcl7G2.webp",
+      "alt": "Колекція «Кришталевий дощ»",
+      "description": "Кришталеві підвіски різної довжини, бронзове оздоблення. Дві люстри та окремий підвіс.",
+      "variants": [
+        {
+          "label": "Люстра Ø 50 см · 8 ламп",
+          "price": 4750
+        },
+        {
+          "label": "Люстра Ø 60 см · 10 ламп",
+          "price": 5530
+        },
+        {
+          "label": "Підвіс",
+          "price": 1500
+        }
+      ],
+      "post": "DZfnvQcl7G2",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра «Хвиля» 120 см",
+      "image": "products/ig-DZdDvsBF6UG.webp",
+      "alt": "LED-люстра «Хвиля» 120 см",
+      "description": "Метал та акрил, золотий колір, 80 Вт. Висота регулюється, три режими світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4950
+        }
+      ],
+      "post": "DZdDvsBF6UG",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Хвиляста люстра на 3 або 5 ламп",
+      "image": "products/ig-DZZqGcll-V_.webp",
+      "alt": "Хвиляста люстра на 3 або 5 ламп",
+      "description": "Метал і скло. Кольори за дописом — золото, хром і чорний.",
+      "variants": [
+        {
+          "label": "45 см · 3 лампи",
+          "price": 1150
+        },
+        {
+          "label": "66 см · 5 ламп",
+          "price": 1650
+        }
+      ],
+      "post": "DZZqGcll-V_",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра Ø 60 см у золотому кольорі",
+      "image": "products/ig-DZYE38gFynQ.webp",
+      "alt": "Люстра Ø 60 см у золотому кольорі",
+      "description": "Діаметр 60 см, оздоблення золотого кольору.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5450
+        }
+      ],
+      "post": "DZYE38gFynQ",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Підвісний світильник із фактурою під гіпс",
+      "image": "products/ig-DZXCGUml7fD.webp",
+      "alt": "Підвісний світильник із фактурою під гіпс",
+      "description": "Чорний, сірий, бежевий або білий. Три розміри за дописом магазину.",
+      "variants": [
+        {
+          "label": "40 см",
+          "price": 3250
+        },
+        {
+          "label": "50 см",
+          "price": 3950
+        },
+        {
+          "label": "60 см",
+          "price": 4550
+        }
+      ],
+      "post": "DZXCGUml7fD",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Лінійна люстра на 7 або 10 куль",
+      "image": "products/ig-DZSLtWdl3-J.webp",
+      "alt": "Лінійна люстра на 7 або 10 куль",
+      "description": "Метал і скло. Для моделі 120 см вказані 10 ламп G9 і максимальна висота 125 см.",
+      "variants": [
+        {
+          "label": "90 см · 7 куль",
+          "price": 3950
+        },
+        {
+          "label": "120 см · 10 куль",
+          "price": 5325
+        }
+      ],
+      "post": "DZSLtWdl3-J",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з вісьмома кулями",
+      "image": "products/ig-DZSJhHDlymi.webp",
+      "alt": "Люстра з вісьмома кулями",
+      "description": "Люстра з вісьмома кулястими плафонами.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2450
+        }
+      ],
+      "post": "DZSJhHDlymi",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота кришталева люстра 120 см",
+      "image": "products/ig-DZQSl9Dl4lS.webp",
+      "alt": "Золота кришталева люстра 120 см",
+      "description": "Кришталевий декор, оздоблення золотого кольору, розмір 120 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 13300
+        }
+      ],
+      "post": "DZQSl9Dl4lS",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Кришталева хмаринка»",
+      "image": "products/ig-DZNwnPIF5Lc.webp",
+      "alt": "Люстра «Кришталева хмаринка»",
+      "description": "Прозорий кришталь, асиметрична форма. Розмір 50 × 50 см, висота 25–105 см, 8 ламп G9.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7150
+        }
+      ],
+      "post": "DZNwnPIF5Lc",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра в хромі",
+      "image": "products/ig-DZNUbF4Fynh.webp",
+      "alt": "Кришталева люстра в хромі",
+      "description": "Кришталева люстра з хромованим оздобленням у двох діаметрах.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 7650
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 9250
+        }
+      ],
+      "post": "DZNUbF4Fynh",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Овальна люстра 100 см із пультом",
+      "image": "products/ig-DZLOdf9F3v_.webp",
+      "alt": "Овальна люстра 100 см із пультом",
+      "description": "Золотий колір, 80 Вт. Висота регулюється, три режими світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7700
+        }
+      ],
+      "post": "DZLOdf9F3v_",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з кришталевими підвісками Ø 60 або 80 см",
+      "image": "products/ig-DZKdWEFF50t.webp",
+      "alt": "Люстра з кришталевими підвісками Ø 60 або 80 см",
+      "description": "Оздоблення під хром або золото. Для Ø 80 см ціна залежить від оздоблення.",
+      "variants": [
+        {
+          "label": "Ø 60 см",
+          "price": 7910
+        },
+        {
+          "label": "Ø 80 см · хром",
+          "price": 12450
+        },
+        {
+          "label": "Ø 80 см · золото",
+          "price": 13450
+        }
+      ],
+      "post": "DZKdWEFF50t",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра Ø 60 см на 11 ламп E14",
+      "image": "products/ig-DZIny1HF1sQ.webp",
+      "alt": "Кришталева люстра Ø 60 см на 11 ламп E14",
+      "description": "Хром або золото, висота 50–115 см. Монтаж на стельовий гак.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7350
+        }
+      ],
+      "post": "DZIny1HF1sQ",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Видовжена люстра 120 см на 12 ламп",
+      "image": "products/ig-DZH1ycul4dG.webp",
+      "alt": "Видовжена люстра 120 см на 12 ламп",
+      "description": "Розміри 120 × 30 см, цоколі E14. Хром або золото, висота регулюється.",
+      "variants": [
+        {
+          "label": "",
+          "price": 8850
+        }
+      ],
+      "post": "DZH1ycul4dG",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Регульована підвісна люстра 50–80 см",
+      "image": "products/ig-DZH1U-AF6Ie.webp",
+      "alt": "Регульована підвісна люстра 50–80 см",
+      "description": "Три діаметри, хромоване або золоте оздоблення. Висота підвісу регулюється.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 4150
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 5550
+        },
+        {
+          "label": "Ø 80 см",
+          "price": 8500
+        }
+      ],
+      "post": "DZH1U-AF6Ie",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Гліцинія» з матовим склом",
+      "image": "products/ig-DZDpvSQlxcw.webp",
+      "alt": "Люстра «Гліцинія» з матовим склом",
+      "description": "У дописі показані стельове та підвісне виконання. Ціни наведені за діаметрами.",
+      "variants": [
+        {
+          "label": "Ø 40 см",
+          "price": 3400
+        },
+        {
+          "label": "Ø 50 см",
+          "price": 4100
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 5650
+        },
+        {
+          "label": "Ø 80 см",
+          "price": 8100
+        }
+      ],
+      "post": "DZDpvSQlxcw",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "wall",
+      "title": "LED-бра 16 Вт",
+      "image": "products/ig-DY9SRxcF4Pk.webp",
+      "alt": "LED-бра 16 Вт",
+      "description": "Світловий потік 1200 лм, IP20, температури 3000, 4200 і 6000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1250
+        }
+      ],
+      "post": "DY9SRxcF4Pk",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Дитяча люстра «Космос»",
+      "image": "products/ig-DY9Coq8F4Zj.webp",
+      "alt": "Дитяча люстра «Космос»",
+      "description": "Кругла акрилова модель Ø 50 см, висота 9 см, 160 Вт. Три режими світла, керування без пульта.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2990
+        }
+      ],
+      "post": "DY9Coq8F4Zj",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "table",
+      "title": "Настільна лампа «Гліцинія»",
+      "image": "products/ig-DY2rr6El0ME.webp",
+      "alt": "Настільна лампа «Гліцинія»",
+      "description": "Висота 60 см. У дописі вказані хром і золото.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4200
+        }
+      ],
+      "post": "DY2rr6El0ME",
+      "illustrativePhoto": false
+    },
     {
       "category": "chandelier",
       "title": "LED-люстра з одним скляним кільцем",
