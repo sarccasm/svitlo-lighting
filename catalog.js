@@ -12,6 +12,263 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "LED-люстра з двома силіконовими кільцями",
+      "image": "products/silicone-rings-122.webp",
+      "alt": "LED-люстра з двома силіконовими кільцями",
+      "description": "Кільця Ø 60 і 40 см, метал кольору латуні та силіконовий розсіювач. Потужність 122 Вт, максимальна висота 149 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 6050
+        }
+      ],
+      "post": "Dd4ZicqDIcm",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Бронзова люстра з алебастром",
+      "image": "products/bronze-alabaster-60.webp",
+      "alt": "Бронзова люстра з алебастром",
+      "description": "Метал і алебастр із мармуровим ефектом. Діаметр 60 см, 45 Вт. Тепле, нейтральне й холодне світло перемикаються вимикачем.",
+      "variants": [
+        {
+          "label": "",
+          "price": 9500
+        }
+      ],
+      "post": "Dd15P0WjHKD",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "wall",
+      "title": "Мармурове бра 25 см",
+      "image": "products/marble-wall-25.webp",
+      "alt": "Мармурове бра 25 см",
+      "description": "Плафон із мармуру з природними прожилками. Висота 25 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3100
+        }
+      ],
+      "post": "Dd1ekv5DNEq",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з натурального алебастру Ø 60 см",
+      "image": "products/natural-alabaster-60.webp",
+      "alt": "Люстра з натурального алебастру Ø 60 см",
+      "description": "Алебастрові елементи з природним візерунком і основа золотого кольору. Діаметр 60 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 10650
+        }
+      ],
+      "post": "Dd1ZiPwDLKc",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота люстра з кришталем K9 на 9 ламп",
+      "image": "products/gold-k9-nine.webp",
+      "alt": "Золота люстра з кришталем K9 на 9 ламп",
+      "description": "Метал і кришталь K9. Діаметр 50 см, висота 45–70 см, 9 патронів E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 6550
+        }
+      ],
+      "post": "Dd0yHp5jO3w",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота кришталева люстра Ø 50 або 60 см",
+      "image": "products/gold-crystal-50-60.webp",
+      "alt": "Золота кришталева люстра Ø 50 або 60 см",
+      "description": "Метал і кришталь, оздоблення золотого кольору. Для Ø 60 см вказано висоту 45–75 см і 11 ламп.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 5650
+        },
+        {
+          "label": "Ø 60 см · 11 ламп",
+          "price": 7850
+        }
+      ],
+      "post": "DdyDXJIjDdi",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева колекція із золотим обрамленням",
+      "image": "products/gold-cascade-series.webp",
+      "alt": "Кришталева колекція із золотим обрамленням",
+      "description": "Каскад кришталю та золотисте обрамлення. Дві круглі моделі й овальна люстра 80 × 35 см.",
+      "variants": [
+        {
+          "label": "Кругла Ø 60 см · 8 ламп",
+          "price": 9870
+        },
+        {
+          "label": "Овальна 80 × 35 см · 10 ламп",
+          "price": 9940
+        },
+        {
+          "label": "Кругла Ø 80 см",
+          "price": 14980
+        }
+      ],
+      "post": "DdmUE3zFxaE",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Низька кришталева люстра з трьома режимами",
+      "image": "products/low-crystal-70.webp",
+      "alt": "Низька кришталева люстра з трьома режимами",
+      "description": "Основа золотого кольору. Для версії Ø 60 см вказані 70 Вт і висота 12 см.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 7350
+        },
+        {
+          "label": "Ø 60 см · 70 Вт",
+          "price": 8820
+        }
+      ],
+      "post": "DdlYtaol7nQ",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Овальна кришталева люстра 75 Вт",
+      "image": "products/oval-crystal-led-75.webp",
+      "alt": "Овальна кришталева люстра 75 Вт",
+      "description": "Метал і кришталь, основа золотого кольору. Розміри 80 × 30 см, три режими світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 8950
+        }
+      ],
+      "post": "Ddjx3GGl6HU",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра зі вставками під мармур",
+      "image": "products/crystal-marble-look.webp",
+      "alt": "Кришталева люстра зі вставками під мармур",
+      "description": "Метал, кришталь і декоративні вставки з імітацією мармуру. Діаметр 63 см, висота 40–84 см, 15 ламп.",
+      "variants": [
+        {
+          "label": "",
+          "price": 11550
+        }
+      ],
+      "post": "DdhOxrdF-Hx",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорна люстра 120 см із шістьма кулями",
+      "image": "products/black-six-g9.webp",
+      "alt": "Чорна люстра 120 см із шістьма кулями",
+      "description": "Поздовжня модель довжиною 120 см із шістьма кулями та патронами G9.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4550
+        }
+      ],
+      "post": "DddxM8TF68y",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "pendant",
+      "title": "Скляний підвіс Ø 20 або 25 см",
+      "image": "products/glass-pendants-20-25.webp",
+      "alt": "Скляний підвіс Ø 20 або 25 см",
+      "description": "Підвісний світильник зі скла у двох діаметрах.",
+      "variants": [
+        {
+          "label": "Ø 20 см",
+          "price": 1980
+        },
+        {
+          "label": "Ø 25 см",
+          "price": 2700
+        }
+      ],
+      "post": "DdWqV5RF0uU",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "wall",
+      "title": "Бра з фактурним склом 40 см",
+      "image": "products/textured-glass-wall-40.webp",
+      "alt": "Бра з фактурним склом 40 см",
+      "description": "Прозоре фактурне скло. Висота 40 см, два варіанти оздоблення за прайсом у дописі.",
+      "variants": [
+        {
+          "label": "Чорний",
+          "price": 2550
+        },
+        {
+          "label": "Бронза",
+          "price": 3000
+        }
+      ],
+      "post": "DdTkR81F7fX",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра з переплетеними лініями",
+      "image": "products/woven-led-120.webp",
+      "alt": "LED-люстра з переплетеними лініями",
+      "description": "Розміри 72 × 42 см, потужність 120 Вт. Доступні білий і чорний кольори за дописом.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2750
+        }
+      ],
+      "post": "DdTOAp9F_ry",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Класична люстра з металу й кришталю",
+      "image": "products/classic-crystal-75.webp",
+      "alt": "Класична люстра з металу й кришталю",
+      "description": "Для моделі на 8 ламп вказано діаметр 75 см і регульовану висоту. У дописі також наведено ціну моделі на 10 ламп і бра.",
+      "variants": [
+        {
+          "label": "8 ламп · Ø 75 см",
+          "price": 9350
+        },
+        {
+          "label": "10 ламп",
+          "price": 11850
+        },
+        {
+          "label": "Бра",
+          "price": 2750
+        }
+      ],
+      "post": "DdJwh3Ul7Jo",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
       "title": "Колекція з рельєфним прозорим склом",
       "image": "products/ribbed-glass-series.webp",
       "alt": "Колекція з рельєфним прозорим склом",
