@@ -9,8 +9,289 @@ const catalog = {
     { id: 'garland', title: 'Гірлянди', image: 'products/pine-garland.webp' },
     { id: 'decor', title: 'Декоративне світло', image: 'products/butterfly-light.webp' },
     { id: 'table', title: 'Настільні лампи', image: 'products/ig-DY2rr6El0ME.webp' },
+    { id: 'outdoor', title: 'Вуличне освітлення', image: 'products/ig-DWRap0gly4k.webp' },
   ],
   products: [
+    {
+      "category": "chandelier",
+      "title": "Золота люстра з фактурним акрилом",
+      "image": "products/ig-DWZ0qXrl8O0.webp",
+      "alt": "Золота люстра з фактурним акрилом",
+      "description": "Ширина 50 см, висота 120 см, потужність 112 Вт. Пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2300
+        }
+      ],
+      "post": "DWZ0qXrl8O0",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з декором під пір’я",
+      "image": "products/ig-DWWmadwl1Yk.webp",
+      "alt": "Люстра з декором під пір’я",
+      "description": "Регульована висота 35–200 см, температури світла 3000, 4500 та 6000 К.",
+      "variants": [
+        {
+          "label": "50 см",
+          "price": 5250
+        },
+        {
+          "label": "Овальна 80 см",
+          "price": 7280
+        }
+      ],
+      "post": "DWWmadwl1Yk",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "outdoor",
+      "title": "Ландшафтний LED-світильник 60 см",
+      "image": "products/ig-DWRap0gly4k.webp",
+      "alt": "Ландшафтний LED-світильник 60 см",
+      "description": "Прямокутний чорний корпус з алюмінію. Розміри 108 × 108 × 600 мм, робоча температура від −25 до +45 °C.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1700
+        }
+      ],
+      "post": "DWRap0gly4k",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова люстра з двома кришталевими кільцями Ø 45 см",
+      "image": "products/ig-DWPZr2ul29P.webp",
+      "alt": "Стельова люстра з двома кришталевими кільцями Ø 45 см",
+      "description": "Метал і кришталь, прямокутна стельова основа. Варіанти оздоблення — золото або хром.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5150
+        }
+      ],
+      "post": "DWPZr2ul29P",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Мінімалістична стельова люстра в чорному або білому",
+      "image": "products/ig-DWMVRTFl3Fh.webp",
+      "alt": "Мінімалістична стельова люстра в чорному або білому",
+      "description": "Стельова модель із рівномірним світлом. Потужність залежить від діаметра.",
+      "variants": [
+        {
+          "label": "Ø 40 см · 80 Вт",
+          "price": 3150
+        },
+        {
+          "label": "Ø 46 см · 94 Вт",
+          "price": 4000
+        },
+        {
+          "label": "Ø 60 см · 120 Вт",
+          "price": 4950
+        }
+      ],
+      "post": "DWMVRTFl3Fh",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Кришталеве бра 10 Вт у золоті або хромі",
+      "image": "products/ig-DWLq6__iOrR.webp",
+      "alt": "Кришталеве бра 10 Вт у золоті або хромі",
+      "description": "Метал і скло, ширина 10 см. Температури світла 3400, 4100 і 6000 К. Розміри вказані за цінами в дописі.",
+      "variants": [
+        {
+          "label": "23 см",
+          "price": 1500
+        },
+        {
+          "label": "40 см",
+          "price": 2200
+        }
+      ],
+      "post": "DWLq6__iOrR",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Золоте скляне LED-бра 25 або 45 см",
+      "image": "products/ig-DWI7ZNWFzZG.webp",
+      "alt": "Золоте скляне LED-бра 25 або 45 см",
+      "description": "Метал золотого кольору, скло та LED-модуль.",
+      "variants": [
+        {
+          "label": "25 см",
+          "price": 1950
+        },
+        {
+          "label": "45 см",
+          "price": 2950
+        }
+      ],
+      "post": "DWI7ZNWFzZG",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Бра з прозорим склом у чорному або золоті",
+      "image": "products/ig-DV83i6elzP4.webp",
+      "alt": "Бра з прозорим склом у чорному або золоті",
+      "description": "Металевий корпус і прозоре скло. Основа чорна або золотистого кольору.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2150
+        }
+      ],
+      "post": "DV83i6elzP4",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Алюмінієва люстра зі склом і трьома режимами",
+      "image": "products/ig-DV0469jF6Xo.webp",
+      "alt": "Алюмінієва люстра зі склом і трьома режимами",
+      "description": "Алюміній та скло. Тепле, нейтральне й холодне світло, два діаметри.",
+      "variants": [
+        {
+          "label": "Ø 50 см · 95 Вт",
+          "price": 4280
+        },
+        {
+          "label": "Ø 60 см · 121 Вт",
+          "price": 4650
+        }
+      ],
+      "post": "DV0469jF6Xo",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна люстра з 25 димчастими плафонами",
+      "image": "products/ig-DVy113Wl-tr.webp",
+      "alt": "Підвісна люстра з 25 димчастими плафонами",
+      "description": "Сіра металева основа, графітове скло Ø 10 см і 25 патронів G9. Розмір 75 × 25 см, підвіс 30–140 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7810
+        }
+      ],
+      "post": "DVy113Wl-tr",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Видовжена золота люстра 80 × 35 см",
+      "image": "products/ig-DVt3fPel6L0.webp",
+      "alt": "Видовжена золота люстра 80 × 35 см",
+      "description": "Алюміній і скло, 112 Вт, максимальна висота 140 см. Три режими світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3850
+        }
+      ],
+      "post": "DVt3fPel6L0",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Колекція золотистих LED-люстр і бра",
+      "image": "products/ig-DVt223Cl5Xw.webp",
+      "alt": "Колекція золотистих LED-люстр і бра",
+      "description": "Дві люстри з регульованою висотою та бра висотою 58 см.",
+      "variants": [
+        {
+          "label": "Люстра Ø 50 см · 88 Вт",
+          "price": 3100
+        },
+        {
+          "label": "Люстра Ø 60 см · 112 Вт",
+          "price": 3750
+        },
+        {
+          "label": "Бра 58 см",
+          "price": 975
+        }
+      ],
+      "post": "DVt223Cl5Xw",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Дитяча LED-люстра Moon",
+      "image": "products/ig-DVrcGByF0bN.webp",
+      "alt": "Дитяча LED-люстра Moon",
+      "description": "Декор у формі місяця. Діаметр 50 см, потужність 100 Вт. Пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2450
+        }
+      ],
+      "post": "DVrcGByF0bN",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова LED-люстра у хромі або золоті",
+      "image": "products/ig-DVjivURF2xa.webp",
+      "alt": "Стельова LED-люстра у хромі або золоті",
+      "description": "Стельова модель у трьох діаметрах із хромованим або золотим оздобленням.",
+      "variants": [
+        {
+          "label": "40 см",
+          "price": 4250
+        },
+        {
+          "label": "50 см",
+          "price": 5200
+        },
+        {
+          "label": "60 см",
+          "price": 6700
+        }
+      ],
+      "post": "DVjivURF2xa",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра з переплетеними кільцями",
+      "image": "products/ig-DVbnOvwlxz2.webp",
+      "alt": "Кришталева люстра з переплетеними кільцями",
+      "description": "Розміри 115 × 35 см, висота 55–125 см. LED 85 Вт, світловий потік 4675 лм.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7800
+        }
+      ],
+      "post": "DVbnOvwlxz2",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Акриловий підвіс із плафоном 40 см",
+      "image": "products/ig-DVWMLd8lxYq.webp",
+      "alt": "Акриловий підвіс із плафоном 40 см",
+      "description": "Регульована висота, акриловий плафон 40 см. Тепле, нейтральне та холодне світло.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2100
+        }
+      ],
+      "post": "DVWMLd8lxYq",
+      "illustrativePhoto": false
+    },
     {
       "category": "chandelier",
       "title": "Золота підвісна люстра Ø 68 см",
