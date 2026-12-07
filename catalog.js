@@ -15,6 +15,270 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "Смарт-світильник DOMINO 90 Вт",
+      "image": "products/ig-DP8cgZ1jNK2.webp",
+      "alt": "Смарт-світильник DOMINO 90 Вт",
+      "description": "LED 90 Вт, світловий потік 4800 лм. Керування з пульта.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2850
+        }
+      ],
+      "post": "DP8cgZ1jNK2",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна люстра з двома кільцями 90 Вт",
+      "image": "products/ig-DPy-H30DI7r.webp",
+      "alt": "Підвісна люстра з двома кільцями 90 Вт",
+      "description": "Метал і акрил, кільця 60 і 40 см. Висота 40–110 см, три температури світла.",
+      "variants": [
+        {
+          "label": "Чорна",
+          "price": 2950
+        },
+        {
+          "label": "Золота",
+          "price": 3250
+        }
+      ],
+      "post": "DPy-H30DI7r",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Дзеркальна LED-люстра 140 Вт",
+      "image": "products/ig-DPrTysrjMlV.webp",
+      "alt": "Дзеркальна LED-люстра 140 Вт",
+      "description": "Метал і скло, оздоблення під хром. Діаметр 50 см, висота 15 см, пульт і три режими.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5005
+        }
+      ],
+      "post": "DPrTysrjMlV",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Смарт-світильник SPINER",
+      "image": "products/ig-DPjXILIDMEw.webp",
+      "alt": "Смарт-світильник SPINER",
+      "description": "100 Вт, 7000 лм, розміри 51 × 49 см, висота 5,5 см. Білий або чорний корпус, пульт, димер і три режими.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3750
+        }
+      ],
+      "post": "DPjXILIDMEw",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Дзеркальна люстра Ø 50 або 60 см",
+      "image": "products/ig-DPcAymYjFVy.webp",
+      "alt": "Дзеркальна люстра Ø 50 або 60 см",
+      "description": "Метал і скло, висота 14 см. Потужність залежить від діаметра.",
+      "variants": [
+        {
+          "label": "Ø 50 см · 90 Вт",
+          "price": 3950
+        },
+        {
+          "label": "Ø 60 см · 100 Вт",
+          "price": 5850
+        }
+      ],
+      "post": "DPcAymYjFVy",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна люстра Ø 73 см на 15 ламп E14",
+      "image": "products/ig-DPWwt3PDFZF.webp",
+      "alt": "Підвісна люстра Ø 73 см на 15 ламп E14",
+      "description": "Висота 95 см. Білий або чорний корпус у поєднанні із золотим чи хромованим оздобленням.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5350
+        }
+      ],
+      "post": "DPWwt3PDFZF",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Подовжений скляний LED-підвіс 15 Вт",
+      "image": "products/ig-DPTTaDMiLpX.webp",
+      "alt": "Подовжений скляний LED-підвіс 15 Вт",
+      "description": "Метал і скло. Плафон 40 см, ширина 8 см, повна висота 70–170 см. Три температури світла, IP20.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2200
+        }
+      ],
+      "post": "DPTTaDMiLpX",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Бра VIOLUX POINTER-P із поворотним спотом",
+      "image": "products/ig-DPObmNMDN7n.webp",
+      "alt": "Бра VIOLUX POINTER-P із поворотним спотом",
+      "description": "Алюмінієвий корпус, 4200 К. Спот 2 Вт і основне світло 6 Вт, сумарно 650 лм. Розміри 12 × 6 × 51 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 950
+        }
+      ],
+      "post": "DPObmNMDN7n",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Чорне бра з тонованим склом",
+      "image": "products/ig-DPLyUnwDDzI.webp",
+      "alt": "Чорне бра з тонованим склом",
+      "description": "Металевий корпус і скляний плафон, 14 × 10 × 29 см. Під змінну лампу до 15 Вт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 945
+        }
+      ],
+      "post": "DPLyUnwDDzI",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Лінійне бра в бронзі 60 або 80 см",
+      "image": "products/ig-DPLwjsXjN1q.webp",
+      "alt": "Лінійне бра в бронзі 60 або 80 см",
+      "description": "Метал, нейтральне світло 4100 К, IP20. Відступ від стіни 10 см.",
+      "variants": [
+        {
+          "label": "60 см · 6 Вт",
+          "price": 1500
+        },
+        {
+          "label": "80 см · 7 Вт",
+          "price": 1600
+        }
+      ],
+      "post": "DPLwjsXjN1q",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Чорний підвіс Ardero на 4 лампи E14",
+      "image": "products/ig-DPLvxePDCrB.webp",
+      "alt": "Чорний підвіс Ardero на 4 лампи E14",
+      "description": "Метал і скло, IP20. Габарити 21 × 17 × 89 см, чотири патрони E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2200
+        }
+      ],
+      "post": "DPLvxePDCrB",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра Ardero у стилі ар-деко",
+      "image": "products/ig-DPGk-BujCmA.webp",
+      "alt": "Люстра Ardero у стилі ар-деко",
+      "description": "Метал і скло, п’ять плафонів. Розміри 47 × 47 × 52,5 см.",
+      "variants": [
+        {
+          "label": "Чорна",
+          "price": 4400
+        },
+        {
+          "label": "Золота",
+          "price": 4750
+        }
+      ],
+      "post": "DPGk-BujCmA",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра «Канат»",
+      "image": "products/ig-DPCIh2jCCjD.webp",
+      "alt": "LED-люстра «Канат»",
+      "description": "Довжина 120 см, висота 150 см, 32 Вт, 1760 лм. Бронза, хром або чорний хром.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4290
+        }
+      ],
+      "post": "DPCIh2jCCjD",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Світлячок»",
+      "image": "products/ig-DO_73gojDQU.webp",
+      "alt": "Люстра «Світлячок»",
+      "description": "Метал і скло, патрони G4, висота 60–95 см. Лампи в комплекті за дописом магазину.",
+      "variants": [
+        {
+          "label": "45 ламп",
+          "price": 7150
+        },
+        {
+          "label": "54 лампи",
+          "price": 8780
+        }
+      ],
+      "post": "DO_73gojDQU",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Колекція Ardero з дерев’яними деталями",
+      "image": "products/ig-DO8mo02jNJU.webp",
+      "alt": "Колекція Ardero з дерев’яними деталями",
+      "description": "Метал і дерево, плафони графітового або бурштинового відтінку. Патрони E14, висота 37 см.",
+      "variants": [
+        {
+          "label": "5 ламп · 54 × 54 см",
+          "price": 2900
+        },
+        {
+          "label": "6 ламп · 59 × 59 см",
+          "price": 3400
+        }
+      ],
+      "post": "DO8mo02jNJU",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра з двома кільцями та димером, 115 Вт",
+      "image": "products/ig-DO5RwcfjNBI.webp",
+      "alt": "LED-люстра з двома кільцями та димером, 115 Вт",
+      "description": "Кільця 60 і 40 см, метал, скло й акрил. Висота 40–120 см, три температури світла та пульт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 6575
+        }
+      ],
+      "post": "DO5RwcfjNBI",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
       "title": "Мінімалістичний стельовий LED-світильник",
       "image": "products/ig-DR48U1BjLKl.webp",
       "alt": "Мінімалістичний стельовий LED-світильник",
