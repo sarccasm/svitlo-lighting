@@ -14,6 +14,266 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "Скляна LED-люстра 50 або 60 см",
+      "image": "products/ig-DVUV9rSFxNE.webp",
+      "alt": "Скляна LED-люстра 50 або 60 см",
+      "description": "Метал і скло. Для Ø 60 см зазначені 70 Вт, 3850 лм, IP20 та висота 40–105 см.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 5750
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 6800
+        }
+      ],
+      "post": "DVUV9rSFxNE",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Тонка лінійна LED-люстра 120 см",
+      "image": "products/ig-DVT-6lMlx4J.webp",
+      "alt": "Тонка лінійна LED-люстра 120 см",
+      "description": "Метал і акрил. Ширина 4 см, регульована висота 30–85 см. 31 Вт, 1705 лм і три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1950
+        }
+      ],
+      "post": "DVT-6lMlx4J",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Ультратонке лінійне бра 100 см",
+      "image": "products/ig-DVS60_4F-77.webp",
+      "alt": "Ультратонке лінійне бра 100 см",
+      "description": "Алюміній, фарбована сталь і матовий полікарбонат. 15 Вт, 600 лм, тепле світло 3000 К. Чорний або білий корпус.",
+      "variants": [
+        {
+          "label": "",
+          "price": 880
+        }
+      ],
+      "post": "DVS60_4F-77",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорна підвісна LED-люстра Ø 60 см",
+      "image": "products/ig-DVRPYaLlySV.webp",
+      "alt": "Чорна підвісна LED-люстра Ø 60 см",
+      "description": "Метал і акрил, потужність 60 Вт. Висота підвісу регулюється.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4100
+        }
+      ],
+      "post": "DVRPYaLlySV",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова люстра Ø 60 см у золоті, 50 Вт",
+      "image": "products/ig-DVOoQXAl4eC.webp",
+      "alt": "Стельова люстра Ø 60 см у золоті, 50 Вт",
+      "description": "Метал і скло, золоте оздоблення. Діаметр 60 см, потужність 50 Вт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5250
+        }
+      ],
+      "post": "DVOoQXAl4eC",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота підвісна люстра-кільце 50 Вт",
+      "image": "products/ig-DVJ60JLl0jE.webp",
+      "alt": "Золота підвісна люстра-кільце 50 Вт",
+      "description": "Діаметр 60 см, тепле світло й пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5850
+        }
+      ],
+      "post": "DVJ60JLl0jE",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Кришталеве бра в золотому обрамленні",
+      "image": "products/ig-DVJj3vflwEB.webp",
+      "alt": "Кришталеве бра в золотому обрамленні",
+      "description": "Метал і прозоре скло, настінний монтаж. Під змінну лампу.",
+      "variants": [
+        {
+          "label": "30 см",
+          "price": 1500
+        },
+        {
+          "label": "40 см",
+          "price": 1850
+        },
+        {
+          "label": "60 см",
+          "price": 2200
+        }
+      ],
+      "post": "DVJj3vflwEB",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Скляна люстра з пультом 62 або 85 см",
+      "image": "products/ig-DVHDLd7jKs1.webp",
+      "alt": "Скляна люстра з пультом 62 або 85 см",
+      "description": "Метал і скло. Для моделі 62 × 45 см зазначено 85 Вт, IP20 та регульовану висоту 35–115 см.",
+      "variants": [
+        {
+          "label": "62 × 45 см",
+          "price": 7100
+        },
+        {
+          "label": "85 × 60 см",
+          "price": 8650
+        }
+      ],
+      "post": "DVHDLd7jKs1",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра з акриловим плафоном Ø 57 см",
+      "image": "products/ig-DU_G8YljOB2.webp",
+      "alt": "LED-люстра з акриловим плафоном Ø 57 см",
+      "description": "Метал і акрил, висота 28 см, 72 Вт, 3960 лм. Три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3900
+        }
+      ],
+      "post": "DU_G8YljOB2",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна люстра Ø 60 см із пультом, 88 Вт",
+      "image": "products/ig-DU8turjjEeB.webp",
+      "alt": "Підвісна люстра Ø 60 см із пультом, 88 Вт",
+      "description": "Золото або хром, висота регулюється. Пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7600
+        }
+      ],
+      "post": "DU8turjjEeB",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Лінійна підвісна люстра з акрилу 100 см",
+      "image": "products/ig-DU06UyFDLRU.webp",
+      "alt": "Лінійна підвісна люстра з акрилу 100 см",
+      "description": "Метал і акрил, довжина 100 см. Висота підвісу регулюється.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4250
+        }
+      ],
+      "post": "DU06UyFDLRU",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Підвісний світильник з акриловим плафоном",
+      "image": "products/ig-DU0QdXJDJ_v.webp",
+      "alt": "Підвісний світильник з акриловим плафоном",
+      "description": "Металевий каркас, акриловий плафон. Висота підвісу регулюється.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1650
+        }
+      ],
+      "post": "DU0QdXJDJ_v",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра з переплетеними кільцями 50 або 60 см",
+      "image": "products/ig-DUtenIFDGAm.webp",
+      "alt": "Кришталева люстра з переплетеними кільцями 50 або 60 см",
+      "description": "Метал і скло, три режими, пульт і регульована висота. Для Ø 60 см вказано 200 Вт.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 6150
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 7850
+        }
+      ],
+      "post": "DUtenIFDGAm",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Низька LED-люстра Ø 107 см",
+      "image": "products/ig-DUlgYcYDBXM.webp",
+      "alt": "Низька LED-люстра Ø 107 см",
+      "description": "Метал і акрил. Висота 13 см, 140 Вт, 7700 лм, три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4750
+        }
+      ],
+      "post": "DUlgYcYDBXM",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Видовжена люстра 80 см із трьома режимами",
+      "image": "products/ig-DUlf48bjOn_.webp",
+      "alt": "Видовжена люстра 80 см із трьома режимами",
+      "description": "Довжина 80 см, регульована висота. Теплий, нейтральний і холодний режими.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3950
+        }
+      ],
+      "post": "DUlf48bjOn_",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна LED-люстра Ø 58 см, 180 Вт",
+      "image": "products/ig-DUik7JZDGaD.webp",
+      "alt": "Підвісна LED-люстра Ø 58 см, 180 Вт",
+      "description": "Хром або золото, висота 35–115 см. Світловий потік 5060 лм, три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7650
+        }
+      ],
+      "post": "DUik7JZDGaD",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
       "title": "Золота люстра з фактурним акрилом",
       "image": "products/ig-DWZ0qXrl8O0.webp",
       "alt": "Золота люстра з фактурним акрилом",
