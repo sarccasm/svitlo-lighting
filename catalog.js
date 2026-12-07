@@ -11,6 +11,191 @@ const catalog = {
   ],
   products: [
     {
+      "category": "chandelier",
+      "title": "LED-люстра з чорним обідком",
+      "image": "products/led-black-rim.webp",
+      "alt": "LED-люстра з чорним обідком",
+      "description": "Метал і акрил. Тепле, нейтральне та холодне світло.",
+      "variants": [
+        {
+          "label": "Ø 40 см · 80 Вт",
+          "price": 3100
+        },
+        {
+          "label": "Ø 50 см · 100 Вт",
+          "price": 4000
+        },
+        {
+          "label": "Ø 60 см · 120 Вт",
+          "price": 5150
+        }
+      ],
+      "post": "DgLNuA-F39y",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра зі скляними пелюстками",
+      "image": "products/glass-petal-light.webp",
+      "alt": "Люстра зі скляними пелюстками",
+      "description": "Фактурне скло на металевому корпусі золотого кольору. Висота підвісу регулюється.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 5880
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 7450
+        },
+        {
+          "label": "Ø 80 см",
+          "price": 10350
+        }
+      ],
+      "post": "DgItwdRl5Ab",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталеве кільце Ø 60 см",
+      "image": "products/crystal-ring-60.webp",
+      "alt": "Кришталеве кільце Ø 60 см",
+      "description": "Підвісна люстра з великими кришталевими елементами та металевим корпусом. Висота 50–100 см, потужність 50 Вт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 8240
+        }
+      ],
+      "post": "DgDXt4uiDHG",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Лінійна люстра з акриловими крилами",
+      "image": "products/butterfly-linear.webp",
+      "alt": "Лінійна люстра з акриловими крилами",
+      "description": "Довжина 120 см, потужність 60 Вт. Золота металева основа, прозорий акрил, регульована висота підвісу й три режими світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 8650
+        }
+      ],
+      "post": "Df98zg-jOT_",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з кришталевими підвісками Ø 64 см",
+      "image": "products/crystal-64.webp",
+      "alt": "Люстра з кришталевими підвісками Ø 64 см",
+      "description": "Основа під хром або золото. Три режими світла, пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 15000
+        }
+      ],
+      "post": "Df7arwgDDNk",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра із золотистими акцентами",
+      "image": "products/designer-crystal.webp",
+      "alt": "Кришталева люстра із золотистими акцентами",
+      "description": "Кришталеві елементи та золотисті деталі. Два розміри з різною потужністю.",
+      "variants": [
+        {
+          "label": "Ø 60 см · 96 Вт",
+          "price": 16450
+        },
+        {
+          "label": "Ø 80 см · 130 Вт",
+          "price": 21750
+        }
+      ],
+      "post": "DfrRTgMDETc",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Поздовжня люстра SVitlo 110 см",
+      "image": "products/designer-110.webp",
+      "alt": "Поздовжня люстра SVitlo 110 см",
+      "description": "Метал і акрил, корпус золотого кольору. Довжина 110 см, потужність 100 Вт, висота регулюється.",
+      "variants": [
+        {
+          "label": "",
+          "price": 17450
+        }
+      ],
+      "post": "Dfp5eQCDKDZ",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Хвиляста акрилова люстра Ø 60 см",
+      "image": "products/wave-acrylic.webp",
+      "alt": "Хвиляста акрилова люстра Ø 60 см",
+      "description": "Метал і акрил, 100 Вт. Висота регулюється, три режими світла. У дописі вказані золото, хром і чорний хром.",
+      "variants": [
+        {
+          "label": "",
+          "price": 6480
+        }
+      ],
+      "post": "Df0C6Gxo81s",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра «Листочки»",
+      "image": "products/bronze-leaves.webp",
+      "alt": "Люстра «Листочки»",
+      "description": "Метал і скло, основа кольору бронзи. Діаметр 60 см, 10 ламп.",
+      "variants": [
+        {
+          "label": "",
+          "price": 16650
+        }
+      ],
+      "post": "Dfw3BP1jOyl",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "wall",
+      "title": "Бра «Квіточка»",
+      "image": "products/flower-wall.webp",
+      "alt": "Бра «Квіточка»",
+      "description": "Метал і скло, корпус золотого кольору. Діаметр 20 см, теплий, холодний і нейтральний режими світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1250
+        }
+      ],
+      "post": "DfwUsiSDGXV",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з акриловими пелюстками",
+      "image": "products/acrylic-petals-60.webp",
+      "alt": "Люстра з акриловими пелюстками",
+      "description": "Фактурний акрил і основа золотого кольору. Діаметр 60 см, потужність 60 Вт, регульована висота та три режими світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7750
+        }
+      ],
+      "post": "DfudK9PjJVL",
+      "illustrativePhoto": true
+    },
+    {
       "category": "wall",
       "title": "Бра з трьома режимами світла",
       "image": "products/wall-30-40.webp",
@@ -171,14 +356,14 @@ const catalog = {
       "title": "Пристельова люстра Ø 50 см",
       "image": "products/ceiling-100.webp",
       "alt": "Пристельова люстра Ø 50 см",
-      "description": "Пристельова модель діаметром 50 см і потужністю 100 Вт.",
+      "description": "Пристельова LED-люстра з акриловим обідком білого або золотого кольору. Діаметр 50 см, 100 Вт, три режими та пульт.",
       "variants": [
         {
           "label": "",
           "price": 4700
         }
       ],
-      "post": "DgVL6JIF0H9",
+      "post": "DfxJd2sDEt4",
       "sourceType": "p",
       "illustrativePhoto": true
     },
