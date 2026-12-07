@@ -76,7 +76,7 @@ function renderProducts(category = 'all', announce = false) {
     }
     const source = document.createElement('a');
     source.className = 'text-link';
-    source.href = `https://www.instagram.com/p/${example.post}/`;
+    source.href = `https://www.instagram.com/${example.sourceType === "reel" ? "reel" : "p"}/${example.post}/`;
     source.textContent = 'Допис в Instagram';
     source.setAttribute('aria-label', `Допис в Instagram — ${example.title}`);
     copy.append(title, description, prices);

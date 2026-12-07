@@ -5,8 +5,78 @@ const catalog = {
     { id: 'pendant', title: 'Підвіси', image: 'pendant.webp', alt: 'Підвісний світильник із теплим помаранчевим світлом' },
     { id: 'wall', title: 'Бра', image: 'wall.webp', alt: 'Скляне бра в арковій ніші' },
     { id: 'floor', title: 'Торшери', image: 'floor.webp', alt: 'Торшер із плісированим абажуром біля крісла' },
+    { id: 'spot', title: 'Точкові', image: 'products/crystal-spot.webp' },
+    { id: 'garland', title: 'Гірлянди', image: 'products/pine-garland.webp' },
   ],
   products: [
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра 196 Вт",
+      "image": "products/reel-crystal-196.webp",
+      "alt": "Кришталева люстра 196 Вт",
+      "description": "Діаметр 60 см, золота основа й регульована висота. Тепле, нейтральне та холодне світло, пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 9900
+        }
+      ],
+      "post": "Dfrzy85MBW1",
+      "sourceType": "reel"
+    },
+    {
+      "category": "garland",
+      "title": "Гірлянда «Хвойна лапа»",
+      "image": "products/pine-garland.webp",
+      "alt": "Гірлянда «Хвойна лапа»",
+      "description": "Зелений дріт. Варіант FLASH мерехтить, а версія з пультом підтримує тепле й холодне світло. У дописі ціни однакові для обох версій.",
+      "variants": [
+        {
+          "label": "50 м",
+          "price": 1500
+        },
+        {
+          "label": "100 м",
+          "price": 2400
+        }
+      ],
+      "post": "DfeJ8XMz3qX",
+      "sourceType": "reel"
+    },
+    {
+      "category": "garland",
+      "title": "Гірлянда «Роса-мішура»",
+      "image": "products/tinsel-garland.webp",
+      "alt": "Гірлянда «Роса-мішура»",
+      "description": "Зелений або прозорий дріт. Версія USB на 50 м має 1500 світлодіодів, а на 100 м — 3000. У дописі вказано акційні ціни.",
+      "variants": [
+        {
+          "label": "50 м · USB",
+          "price": 1250
+        },
+        {
+          "label": "100 м",
+          "price": 2200
+        }
+      ],
+      "post": "Dgk1ER9TXlu",
+      "sourceType": "reel"
+    },
+    {
+      "category": "spot",
+      "title": "Вбудований точковий світильник з гранованим декором",
+      "image": "products/crystal-spot.webp",
+      "alt": "Вбудований точковий світильник з гранованим декором",
+      "description": "Оздоблення під золото або хром. Під змінну лампу, яка купується окремо.",
+      "variants": [
+        {
+          "label": "За штуку",
+          "price": 350
+        }
+      ],
+      "post": "DgfTQU0z9v2",
+      "sourceType": "reel"
+    },
     {
       category: 'chandelier',
       title: 'Люстра на одне кільце',
