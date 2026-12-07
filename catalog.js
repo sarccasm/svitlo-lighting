@@ -12,6 +12,297 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "LED-люстра з одним скляним кільцем",
+      "image": "products/ig-Dar35DCjAXr.webp",
+      "alt": "LED-люстра з одним скляним кільцем",
+      "description": "Метал і скло, золото або хром. Висота 40–110 см, три температури світла. Керується без пульта.",
+      "variants": [
+        {
+          "label": "Ø 50 см · 80 Вт",
+          "price": 4050
+        },
+        {
+          "label": "Ø 60 см · 100 Вт",
+          "price": 4950
+        }
+      ],
+      "post": "Dar35DCjAXr",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра 50 см із акрилу",
+      "image": "products/ig-DaqON1HjGYW.webp",
+      "alt": "LED-люстра 50 см із акрилу",
+      "description": "Метал і акрил, 80 Вт. Ширина 50 см, висота 21 см, монтаж на планку.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2500
+        }
+      ],
+      "post": "DaqON1HjGYW",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "wall",
+      "title": "LED-бра з медовими кристалами",
+      "image": "products/ig-DapYxjDjDF4.webp",
+      "alt": "LED-бра з медовими кристалами",
+      "description": "Прозорі й медові кристали, золото або хром. У дописі вказані LED 21 Вт і три режими.",
+      "variants": [
+        {
+          "label": "30 см",
+          "price": 2250
+        },
+        {
+          "label": "40 см",
+          "price": 2850
+        }
+      ],
+      "post": "DapYxjDjDF4",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра з п’ятьма сферами",
+      "image": "products/ig-Damjzf3jB2_.webp",
+      "alt": "Кришталева люстра з п’ятьма сферами",
+      "description": "Золота основа, прозорі й медові кристали. П’ять ламп G9 у комплекті, сумарно 20 Вт, три режими.",
+      "variants": [
+        {
+          "label": "",
+          "price": 6950
+        }
+      ],
+      "post": "Damjzf3jB2_",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "pendant",
+      "title": "Кришталевий підвіс G9 Ø 13,5 см",
+      "image": "products/ig-DaljLl_jNmQ.webp",
+      "alt": "Кришталевий підвіс G9 Ø 13,5 см",
+      "description": "Золото або хром, прозорі й графітові кристали. Лампа G9 4 Вт у комплекті, три режими.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1850
+        }
+      ],
+      "post": "DaljLl_jNmQ",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Колекція люстр із прозорим склом на золотій основі",
+      "image": "products/ig-Daij0MTl_Bd.webp",
+      "alt": "Колекція люстр із прозорим склом на золотій основі",
+      "description": "Кругла й овальна форми. Для круглої вказано 15 патронів G9 і висоту 47–113 см. Лампи купуються окремо.",
+      "variants": [
+        {
+          "label": "Кругла 80 см",
+          "price": 16500
+        },
+        {
+          "label": "Овальна 130 см",
+          "price": 28650
+        }
+      ],
+      "post": "Daij0MTl_Bd",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Лінійна LED-люстра з матовим склом",
+      "image": "products/ig-DaVvswnF-Ul.webp",
+      "alt": "Лінійна LED-люстра з матовим склом",
+      "description": "Золота основа, матове скло, 28 джерел світла. Довжина 110 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5850
+        }
+      ],
+      "post": "DaVvswnF-Ul",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна LED-люстра з трьома температурами",
+      "image": "products/ig-DaTPyw1F4rX.webp",
+      "alt": "Підвісна LED-люстра з трьома температурами",
+      "description": "Для показаної моделі зазначено 85 Вт і висоту 50–105 см. Режими 3200, 4100 та 6500 К.",
+      "variants": [
+        {
+          "label": "50 см",
+          "price": 9270
+        },
+        {
+          "label": "60 см",
+          "price": 11430
+        }
+      ],
+      "post": "DaTPyw1F4rX",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельовий світильник FERON 70 Вт",
+      "image": "products/ig-DaQ9Rogl_uc.webp",
+      "alt": "Стельовий світильник FERON 70 Вт",
+      "description": "Метал і пластиковий розсіювач. Розміри 40 × 40 × 8 см, IP20, пульт і діапазон 3000–6500 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1950
+        }
+      ],
+      "post": "DaQ9Rogl_uc",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра зі скляним листям",
+      "image": "products/ig-DaOPzalFz2A.webp",
+      "alt": "LED-люстра зі скляним листям",
+      "description": "Золота основа, прозоре й матове рельєфне скло. Овальна модель 79 × 34 см має 110 Вт та три режими світла.",
+      "variants": [
+        {
+          "label": "Кругла 50 см",
+          "price": 7150
+        },
+        {
+          "label": "Овальна",
+          "price": 8500
+        }
+      ],
+      "post": "DaOPzalFz2A",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "pendant",
+      "title": "Акриловий LED-підвіс «Метелик»",
+      "image": "products/ig-DaK5GoHl6FM.webp",
+      "alt": "Акриловий LED-підвіс «Метелик»",
+      "description": "Золота основа, прозорий акрил, тепле світло 7 Вт. Розміри 20,3 × 13,5 см, висота до 108 см.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1250
+        }
+      ],
+      "post": "DaK5GoHl6FM",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Пристельова люстра з візерунчастим акрилом",
+      "image": "products/ig-DaJGDuiF6kv.webp",
+      "alt": "Пристельова люстра з візерунчастим акрилом",
+      "description": "Золотистий метал і прозорий акрил. Для моделі 50 см зазначено 43 Вт, три режими й висоту 23,5 см.",
+      "variants": [
+        {
+          "label": "50 см",
+          "price": 7350
+        },
+        {
+          "label": "70 см",
+          "price": 10950
+        }
+      ],
+      "post": "DaJGDuiF6kv",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота люстра з білим і прозорим склом",
+      "image": "products/ig-DaBWkGAFwoC.webp",
+      "alt": "Золота люстра з білим і прозорим склом",
+      "description": "Для моделі Ø 60 см зазначено 14 патронів E14 та висоту до 98 см. Лампи купуються окремо.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 5500
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 7300
+        }
+      ],
+      "post": "DaBWkGAFwoC",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота кришталева LED-люстра з регульованим підвісом",
+      "image": "products/ig-DaAXB26l39h.webp",
+      "alt": "Золота кришталева LED-люстра з регульованим підвісом",
+      "description": "Три діаметри, золота основа й три режими. У дописі зазначено потужність 143 Вт.",
+      "variants": [
+        {
+          "label": "Ø 40 см",
+          "price": 6850
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 9100
+        },
+        {
+          "label": "Ø 80 см",
+          "price": 12800
+        }
+      ],
+      "post": "DaAXB26l39h",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з дев’ятьма матовими плафонами",
+      "image": "products/ig-DZ9udEtF92a.webp",
+      "alt": "Люстра з дев’ятьма матовими плафонами",
+      "description": "Біле матове скло й золота основа. Діаметр 76 см, висота до 185 см. Дев’ять патронів G9, лампи окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 8000
+        }
+      ],
+      "post": "DZ9udEtF92a",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорна люстра Ø 50 см на п’ять ламп",
+      "image": "products/ig-DZzg7utF1KB.webp",
+      "alt": "Чорна люстра Ø 50 см на п’ять ламп",
+      "description": "Метал і скло, висота 30 см, п’ять ламп.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2850
+        }
+      ],
+      "post": "DZzg7utF1KB",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота скляна люстра Ø 50 см на дев’ять ламп",
+      "image": "products/ig-DZzOpnEl3NU.webp",
+      "alt": "Золота скляна люстра Ø 50 см на дев’ять ламп",
+      "description": "Метал і скло, основа золотого кольору, дев’ять ламп.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3990
+        }
+      ],
+      "post": "DZzOpnEl3NU",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "chandelier",
       "title": "Золота люстра зі склом і кришталем",
       "image": "products/ig-Dbkqb_VF2ZO.webp",
       "alt": "Золота люстра зі склом і кришталем",
