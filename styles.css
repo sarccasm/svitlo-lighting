@@ -143,3 +143,9 @@ address{font-style:normal;font-size:1.2rem}
   .header .brand img{width:27px;height:27px}
   .header .menu-toggle{min-width:52px;padding-inline:5px;font-size:.85rem}
 }
+
+.product-prices{list-style:none;margin:12px 0 5px;padding:0;color:var(--ink);font-weight:600;font-size:.94rem}
+.product-prices li+li{margin-top:4px}
+.product-copy small{display:block;color:var(--muted);font-size:.82rem}
+.product-copy .text-link{font-size:.88rem}
+.catalog-empty{grid-column:1/-1;color:var(--muted)}

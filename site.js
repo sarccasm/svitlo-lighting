@@ -46,12 +46,14 @@ const products = document.querySelector('#product-list');
 const status = document.querySelector('#product-status');
 const categoryList = document.querySelector('#category-list');
 
+const priceFormat = new Intl.NumberFormat('uk-UA');
+
 function renderProducts(category = 'all', announce = false) {
-  const examples = catalog.examples.filter(item => category === 'all' || item.category === category);
+  const selection = catalog.products.filter(item => category === 'all' || item.category === category);
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.value === category));
   }
-  const cards = examples.map((example, index) => {
+  const cards = selection.map((example, index) => {
     const card = document.createElement('article');
     card.className = 'product-card';
     const frame = document.createElement('div');
@@ -63,14 +65,45 @@ function renderProducts(category = 'all', announce = false) {
     title.textContent = example.title;
     const description = document.createElement('p');
     description.textContent = example.description;
-    copy.append(title, description);
+    const prices = document.createElement('ul');
+    prices.className = 'product-prices';
+    const variants = example.variants.length ? example.variants : [{ label: '', price: null }];
+    for (const variant of variants) {
+      const row = document.createElement('li');
+      const price = Number.isFinite(variant.price) ? `${priceFormat.format(variant.price)} грн` : 'Уточнити ціну';
+      row.textContent = variant.label ? `${variant.label} — ${price}` : price;
+      prices.append(row);
+    }
+    const source = document.createElement('a');
+    source.className = 'text-link';
+    source.href = `https://www.instagram.com/p/${example.post}/`;
+    source.textContent = 'Допис в Instagram';
+    source.setAttribute('aria-label', `Допис в Instagram — ${example.title}`);
+    copy.append(title, description, prices);
+    if (example.illustrativePhoto) {
+      const note = document.createElement('small');
+      note.textContent = 'Ілюстрація з Instagram · AI-позначка';
+      copy.append(note);
+    }
+    copy.append(source);
     card.append(frame, copy);
     observe(card, index);
     return card;
   });
   for (const card of products.children) reveal?.unobserve(card);
   products.replaceChildren(...cards);
-  if (announce) status.textContent = `Прикладів у добірці: ${cards.length}`;
+  if (!cards.length) {
+    const empty = document.createElement('p');
+    empty.className = 'catalog-empty';
+    empty.textContent = 'Про моделі цієї категорії запитайте в Instagram.';
+    const contact = document.createElement('a');
+    contact.className = 'text-link';
+    contact.href = 'https://www.instagram.com/svitlo.lighting/';
+    contact.textContent = 'Відкрити профіль';
+    empty.append(' ', contact);
+    products.append(empty);
+  }
+  if (announce) status.textContent = `Моделей у каталозі: ${cards.length}`;
 }
 
 for (const [index, category] of catalog.categories.entries()) {
