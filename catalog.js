@@ -14,6 +14,354 @@ const catalog = {
   ],
   products: [
     {
+      "category": "portable",
+      "title": "Аварійний світильник VOLLER 10 Вт",
+      "image": "products/ig-C9ndK4HoryA.webp",
+      "alt": "Аварійний світильник VOLLER 10 Вт",
+      "description": "Білий корпус 140 × 120 мм. Підвісне або настільне встановлення, заряджання від мережі. Заявлений час роботи від 3 до 7 годин.",
+      "variants": [
+        {
+          "label": "",
+          "price": 500
+        }
+      ],
+      "post": "C9ndK4HoryA",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторна LED-лампа з гачком 25 Вт",
+      "image": "products/ig-C9ft0RRoDfp.webp",
+      "alt": "Акумуляторна LED-лампа з гачком 25 Вт",
+      "description": "Знімні акумулятори. За дописом працює від 3 до 6 годин залежно від режиму.",
+      "variants": [
+        {
+          "label": "",
+          "price": 250
+        }
+      ],
+      "post": "C9ft0RRoDfp",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова LED-люстра Ardero 95 Вт",
+      "image": "products/ig-C9NjEY5IecC.webp",
+      "alt": "Стельова LED-люстра Ardero 95 Вт",
+      "description": "Метал і акрил, Ø 57 см, висота 8,5 см, IP20. Пульт, температура світла від 3000 до 6500 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3200
+        }
+      ],
+      "post": "C9NjEY5IecC",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельовий LED-світильник ASFERO",
+      "image": "products/ig-C8wZmF_Inbr.webp",
+      "alt": "Стельовий LED-світильник ASFERO",
+      "description": "Біла металева основа й акриловий розсіювач, 4600 лм, IP20. Пульт, пам’ять налаштувань і температура від 3000 до 6500 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2550
+        }
+      ],
+      "post": "C8wZmF_Inbr",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторний ліхтар Horoz ROMARIO 10 Вт",
+      "image": "products/ig-C8pJnr1ICxx.webp",
+      "alt": "Акумуляторний ліхтар Horoz ROMARIO 10 Вт",
+      "description": "Заряджається від вбудованої сонячної панелі або мережі. За дописом працює до 1 години на максимальній або до 25 годин на низькій яскравості.",
+      "variants": [
+        {
+          "label": "",
+          "price": 550
+        }
+      ],
+      "post": "C8pJnr1ICxx",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "outdoor",
+      "title": "Сонячний прожектор Horoz SPARROW-16",
+      "image": "products/ig-C8nG796oxjA.webp",
+      "alt": "Сонячний прожектор Horoz SPARROW-16",
+      "description": "Литий алюміній, IP54. LED 10 Вт, 6400 К, 1600 лм. Заявлений час роботи від 12 до 15 годин.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1000
+        }
+      ],
+      "post": "C8nG796oxjA",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "decor",
+      "title": "Неонова RGB-стрічка DIGITAL 5 м",
+      "image": "products/ig-C7fGQz-I4_Y.webp",
+      "alt": "Неонова RGB-стрічка DIGITAL 5 м",
+      "description": "Кольорова стрічка з керуванням пультом, IP65, світловий потік 200 лм на метр.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1450
+        }
+      ],
+      "post": "C7fGQz-I4_Y",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "decor",
+      "title": "Світлодіодна RGB-стрічка Victory",
+      "image": "products/ig-C7fDwNWour5.webp",
+      "alt": "Світлодіодна RGB-стрічка Victory",
+      "description": "Кольорова підсвітка з пультом для регулювання кольору та яскравості. Два варіанти довжини.",
+      "variants": [
+        {
+          "label": "5 м",
+          "price": 600
+        },
+        {
+          "label": "10 м",
+          "price": 1200
+        }
+      ],
+      "post": "C7fDwNWour5",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторний ліхтар VIOLUX SCORPION 1 Вт",
+      "image": "products/ig-C7WFIuOo89w.webp",
+      "alt": "Акумуляторний ліхтар VIOLUX SCORPION 1 Вт",
+      "description": "Світловий потік 110 лм, ручка для перенесення. Заявлений час роботи від 3 до 7 годин.",
+      "variants": [
+        {
+          "label": "",
+          "price": 250
+        }
+      ],
+      "post": "C7WFIuOo89w",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Ручний ліхтар Violux FLASH 2",
+      "image": "products/ig-C7WDsfmICtg.webp",
+      "alt": "Ручний ліхтар Violux FLASH 2",
+      "description": "Чорний корпус з ABS-пластику, 2 Вт, 130 лм, основне й додаткове світло. Заявлений час роботи від 3 до 6 годин.",
+      "variants": [
+        {
+          "label": "",
+          "price": 150
+        }
+      ],
+      "post": "C7WDsfmICtg",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "garland",
+      "title": "Гірлянда STARS 10 м на 20 ламп E27",
+      "image": "products/ig-C7V_bb7o1ZB.webp",
+      "alt": "Гірлянда STARS 10 м на 20 ламп E27",
+      "description": "Довжина 10 м, 20 патронів E27, IP65. Підключається до мережі, лампи купуються окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1200
+        }
+      ],
+      "post": "C7V_bb7o1ZB",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "outdoor",
+      "title": "Сонячні прожектори Horoz серії TURBO",
+      "image": "products/ig-C7RQ7TOoorQ.webp",
+      "alt": "Сонячні прожектори Horoz серії TURBO",
+      "description": "Прожектори з акумулятором і сонячною панеллю. На фото TURBO-800 з трьома температурами світла й портами USB та USB-C.",
+      "variants": [
+        {
+          "label": "TURBO-200",
+          "price": 800
+        },
+        {
+          "label": "TURBO-400",
+          "price": 1000
+        },
+        {
+          "label": "TURBO-800",
+          "price": 1600
+        }
+      ],
+      "post": "C7RQ7TOoorQ",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторні LED-лампочки E27",
+      "image": "products/ig-C8bwI0QI3i1.webp",
+      "alt": "Акумуляторні LED-лампочки E27",
+      "description": "Вкручуються в патрон E27. За дописом працюють від 3 до 6 годин, два варіанти потужності.",
+      "variants": [
+        {
+          "label": "12 Вт",
+          "price": 300
+        },
+        {
+          "label": "26 Вт",
+          "price": 350
+        }
+      ],
+      "post": "C8bwI0QI3i1",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельовий SMART-світильник Ardero GLOW 72 Вт",
+      "image": "products/ig-C7rxtOgIrtL.webp",
+      "alt": "Стельовий SMART-світильник Ardero GLOW 72 Вт",
+      "description": "Білий корпус 45 × 45 × 8 см, 4820 лм. Три температури світла, димер і пульт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2500
+        }
+      ],
+      "post": "C7rxtOgIrtL",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "garland",
+      "title": "Декоративна гірлянда з фігурками на батарейках",
+      "image": "products/ig-ClwxtsoofG5.webp",
+      "alt": "Декоративна гірлянда з фігурками на батарейках",
+      "description": "Світлова гірлянда з фігурками. Довжина залежить від варіанта оформлення.",
+      "variants": [
+        {
+          "label": "Дід Мороз · 2 м",
+          "price": 250
+        },
+        {
+          "label": "Дід Мороз · 5 м",
+          "price": 450
+        },
+        {
+          "label": "Дзвіночки · 2 м",
+          "price": 250
+        },
+        {
+          "label": "Дзвіночки · 5 м",
+          "price": 450
+        },
+        {
+          "label": "Ялинка · 2 м",
+          "price": 170
+        },
+        {
+          "label": "Сніжинка · 2 м",
+          "price": 170
+        },
+        {
+          "label": "Олені · 2 м",
+          "price": 250
+        }
+      ],
+      "post": "ClwxtsoofG5",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "garland",
+      "title": "Гірлянда «Пучок роса» з перлинами",
+      "image": "products/ig-ClwxElNoN19.webp",
+      "alt": "Гірлянда «Пучок роса» з перлинами",
+      "description": "Декоративна гірлянда з перлинами. Десять світлових ліній по 2 м.",
+      "variants": [
+        {
+          "label": "",
+          "price": 650
+        }
+      ],
+      "post": "ClwxElNoN19",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторний світильник 10 Вт",
+      "image": "products/ig-C78_K-woT52.webp",
+      "alt": "Акумуляторний світильник 10 Вт",
+      "description": "За дописом працює від 4 годин на максимальній яскравості до 17 годин на слабкому світлі.",
+      "variants": [
+        {
+          "label": "",
+          "price": 300
+        }
+      ],
+      "post": "C78_K-woT52",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторний світильник 16 Вт",
+      "image": "products/ig-C78-sm0IO-w.webp",
+      "alt": "Акумуляторний світильник 16 Вт",
+      "description": "Світильник із живленням від акумулятора. Заявлений час роботи від 2 до 4 годин.",
+      "variants": [
+        {
+          "label": "",
+          "price": 300
+        }
+      ],
+      "post": "C78-sm0IO-w",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "garland",
+      "title": "Гірлянда TWIST 10 м",
+      "image": "products/ig-C7XXJQWNdd2.webp",
+      "alt": "Гірлянда TWIST 10 м",
+      "description": "Дві версії з різною кількістю патронів. Лампи купуються окремо.",
+      "variants": [
+        {
+          "label": "10 патронів",
+          "price": 1000
+        },
+        {
+          "label": "20 патронів",
+          "price": 1300
+        }
+      ],
+      "post": "C7XXJQWNdd2",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
       "category": "table",
       "title": "Сенсорна акумуляторна настільна лампа 5 Вт",
       "image": "products/ig-DFGDgcys0mJ.webp",
