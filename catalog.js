@@ -15,6 +15,220 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "Овальна люстра в бронзі 100 см",
+      "image": "products/ig-DgsBG8vl5ef.webp",
+      "alt": "Овальна люстра в бронзі 100 см",
+      "description": "Метал і скло, розміри 100 × 25 см, 10 патронів E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 6500
+        }
+      ],
+      "post": "DgsBG8vl5ef",
+      "illustrativePhoto": true
+    },
+    {
+      "category": "wall",
+      "title": "Гіпсове бра у формі пір’їни",
+      "image": "products/ig-DNxZGrX2GmR.webp",
+      "alt": "Гіпсове бра у формі пір’їни",
+      "description": "Висота 85 см, ширина 30 см, відступ від стіни 7 см. У дописі зазначено світловий потік 1540 лм.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1500
+        }
+      ],
+      "post": "DNxZGrX2GmR",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Квадратна люстра GELA на 4 лампи GX53",
+      "image": "products/ig-DNqc2sIMz7V.webp",
+      "alt": "Квадратна люстра GELA на 4 лампи GX53",
+      "description": "Металевий корпус 60 × 60 × 12 см, IP20. Чорний або білий колір, лампи до 15 Вт кожна.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1850
+        }
+      ],
+      "post": "DNqc2sIMz7V",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра GELA на 8 ламп GX53",
+      "image": "products/ig-DNqbr5FM3OD.webp",
+      "alt": "Люстра GELA на 8 ламп GX53",
+      "description": "Металевий корпус, вісім патронів GX53. У дописі вказано чорне та біле оздоблення.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2850
+        }
+      ],
+      "post": "DNqbr5FM3OD",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорна люстра на тросах із пультом",
+      "image": "products/ig-DNmqm7yscMo.webp",
+      "alt": "Чорна люстра на тросах із пультом",
+      "description": "Підвісна LED-модель шириною 60 см. Версії з одним і двома кільцями.",
+      "variants": [
+        {
+          "label": "Одне кільце · 42 Вт",
+          "price": 2100
+        },
+        {
+          "label": "Два кільця · 70 Вт",
+          "price": 2950
+        }
+      ],
+      "post": "DNmqm7yscMo",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Чорне кругле LED-бра Ø 30 см",
+      "image": "products/ig-DNe_K2ksNR7.webp",
+      "alt": "Чорне кругле LED-бра Ø 30 см",
+      "description": "Настінний світильник потужністю 20 Вт із трьома режимами світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 900
+        }
+      ],
+      "post": "DNe_K2ksNR7",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорна LED-люстра 86 × 36 см",
+      "image": "products/ig-DNdyRojMe3T.webp",
+      "alt": "Чорна LED-люстра 86 × 36 см",
+      "description": "Метал і акрил, висота 9 см. Пульт і три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2480
+        }
+      ],
+      "post": "DNdyRojMe3T",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра 86 × 50 см у білому або золоті",
+      "image": "products/ig-DNdwpIlsEau.webp",
+      "alt": "LED-люстра 86 × 50 см у білому або золоті",
+      "description": "Метал і акрил, висота 9 см. Пульт і три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2480
+        }
+      ],
+      "post": "DNdwpIlsEau",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Металеве LED-бра 52 см, 3 Вт",
+      "image": "products/ig-DNdvTKPspFm.webp",
+      "alt": "Металеве LED-бра 52 см, 3 Вт",
+      "description": "Довжина 52 см, відступ від стіни 15 см, світловий потік 165 лм. Три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1450
+        }
+      ],
+      "post": "DNdvTKPspFm",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорна LED-люстра Ø 60 см, 156 Вт",
+      "image": "products/ig-DNNXvxfMPzJ.webp",
+      "alt": "Чорна LED-люстра Ø 60 см, 156 Вт",
+      "description": "Метал і акрил. Три температури світла: 3000, 4000 і 6000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2600
+        }
+      ],
+      "post": "DNNXvxfMPzJ",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Круглий LED-світильник із пультом 100 Вт",
+      "image": "products/ig-DNCkQ-atDiY.webp",
+      "alt": "Круглий LED-світильник із пультом 100 Вт",
+      "description": "Ø 48 см, висота 8 см, 5000 лм, IP20. Чорний або білий корпус, діапазон 3000–5000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2150
+        }
+      ],
+      "post": "DNCkQ-atDiY",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "LED-бра Ø 21 см із трьома режимами",
+      "image": "products/ig-DM-wbocs8cg.webp",
+      "alt": "LED-бра Ø 21 см із трьома режимами",
+      "description": "Метал і акрил, 6 Вт, висота 25 см. Чорний, золотий або білий колір.",
+      "variants": [
+        {
+          "label": "",
+          "price": 950
+        }
+      ],
+      "post": "DM-wbocs8cg",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Лінійна лофт-люстра 120 см із 10 плафонами",
+      "image": "products/ig-DM-Q3jmsUC2.webp",
+      "alt": "Лінійна лофт-люстра 120 см із 10 плафонами",
+      "description": "Метал і скляні плафони Ø 10, 12 і 15 см. Десять патронів G9 і підсвічування 10 Вт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 5460
+        }
+      ],
+      "post": "DM-Q3jmsUC2",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра «Хвилі» 77 см, 114 Вт",
+      "image": "products/ig-DM7ZxkosThw.webp",
+      "alt": "LED-люстра «Хвилі» 77 см, 114 Вт",
+      "description": "Метал і акрил, розміри 77 × 42 × 25 см. Білий або чорний колір, три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2280
+        }
+      ],
+      "post": "DM7ZxkosThw",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
       "title": "Лофт-люстра «Молекула»",
       "image": "products/ig-DOv6NJpDPFe.webp",
       "alt": "Лофт-люстра «Молекула»",
