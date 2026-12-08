@@ -15,6 +15,54 @@ const catalog = {
   products: [
     {
       "category": "portable",
+      "title": "Акумуляторний LED-ліхтар XJT60 30 Вт",
+      "image": "products/ig-C8bzCO0odW8.webp",
+      "alt": "Акумуляторний LED-ліхтар XJT60 30 Вт",
+      "description": "Білий корпус з ABS-пластику, захист IP65 і три рівні яскравості. Заряджається через USB або від сонячної панелі. Заявлений час роботи від 3 до 6 годин.",
+      "variants": [
+        {
+          "label": "",
+          "price": 400
+        }
+      ],
+      "post": "C8bzCO0odW8",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторний світильник BUFFON 27 Вт",
+      "image": "products/ig-C7zjG5QoW2E.webp",
+      "alt": "Акумуляторний світильник BUFFON 27 Вт",
+      "description": "Аварійний LED-світильник із матовим розсіювачем. У дописі зазначено від 20 до 24 годин роботи та стільки ж для заряджання.",
+      "variants": [
+        {
+          "label": "",
+          "price": 850
+        }
+      ],
+      "post": "C7zjG5QoW2E",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Резервна LED-лампочка HOROZ ELECTRIC",
+      "image": "products/ig-C7zTiqdIXCg.webp",
+      "alt": "Резервна LED-лампочка HOROZ ELECTRIC",
+      "description": "Вкручується в патрон і автоматично переходить на живлення від акумулятора під час вимкнення світла. Заявлений час роботи від 3 до 4 годин.",
+      "variants": [
+        {
+          "label": "",
+          "price": 300
+        }
+      ],
+      "post": "C7zTiqdIXCg",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
       "title": "Аварійний світильник VOLLER 10 Вт",
       "image": "products/ig-C9ndK4HoryA.webp",
       "alt": "Аварійний світильник VOLLER 10 Вт",
