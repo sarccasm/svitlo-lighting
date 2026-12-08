@@ -15,6 +15,130 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "Стельовий LED-світильник 48 × 40 см",
+      "image": "products/ig-DM2620WsA0V.webp",
+      "alt": "Стельовий LED-світильник 48 × 40 см",
+      "description": "Металевий каркас і акриловий розсіювач. Три температури світла (3000, 4000 або 6000 К). Рекомендована площа до 15 м², без пульта.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1650
+        }
+      ],
+      "post": "DM2620WsA0V",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Круглий LED-світильник Ø 50 см із нічником",
+      "image": "products/ig-DMimeSLMVwj.webp",
+      "alt": "Круглий LED-світильник Ø 50 см із нічником",
+      "description": "Білий корпус із прозорими деталями, метал і пластик. Висота 10 см, три температури світла, режим нічника та пульт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3450
+        }
+      ],
+      "post": "DMimeSLMVwj",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Круглий LED-світильник із матовим плафоном",
+      "image": "products/ig-DMf3kLjsRUC.webp",
+      "alt": "Круглий LED-світильник із матовим плафоном",
+      "description": "Білий матовий плафон, чорна або біла окантовка. Два діаметри з різною потужністю.",
+      "variants": [
+        {
+          "label": "Ø 40 см · 45 Вт",
+          "price": 980
+        },
+        {
+          "label": "Ø 50 см · 80 Вт",
+          "price": 1300
+        }
+      ],
+      "post": "DMf3kLjsRUC",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна кришталева люстра Ø 60 см на 8 ламп",
+      "image": "products/ig-DMdPDW7sf5h.webp",
+      "alt": "Підвісна кришталева люстра Ø 60 см на 8 ламп",
+      "description": "Метал і кришталь, висота 50–95 см. Вісім патронів G9, лампи купуються окремо. Кріплення на монтажну планку.",
+      "variants": [
+        {
+          "label": "",
+          "price": 8850
+        }
+      ],
+      "post": "DMdPDW7sf5h",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна LED-люстра FERON 50 Вт",
+      "image": "products/ig-DMH9n9jMK4h.webp",
+      "alt": "Підвісна LED-люстра FERON 50 Вт",
+      "description": "Металевий корпус і пластиковий розсіювач. Розміри 50 × 50 см, висота 120 см. Нейтральне світло 4000 К, IP20.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2900
+        }
+      ],
+      "post": "DMH9n9jMK4h",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "table",
+      "title": "Акумуляторна настільна лампа HOROZ ELECTRIC",
+      "image": "products/ig-DLUKKhwsdaJ.webp",
+      "alt": "Акумуляторна настільна лампа HOROZ ELECTRIC",
+      "description": "Висота 38 см, ширина 11 см. Сенсорне керування, димер і три температури світла. Заряджається через USB-C, у дописі зазначено 4–8 годин роботи.",
+      "variants": [
+        {
+          "label": "",
+          "price": 650
+        }
+      ],
+      "post": "DLUKKhwsdaJ",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорна LED-люстра RIXOS 60 Вт",
+      "image": "products/ig-DKuoFH0M4Ob.webp",
+      "alt": "Чорна LED-люстра RIXOS 60 Вт",
+      "description": "Корпус із фарбованої сталі та матовий розсіювач із полікарбонату. Розміри 74 × 16,5 см, нейтральне світло 4000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3700
+        }
+      ],
+      "post": "DKuoFH0M4Ob",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Настінне бра VIOLUX CROCUS-S 8 Вт",
+      "image": "products/ig-DKhmQpYNHaY.webp",
+      "alt": "Настінне бра VIOLUX CROCUS-S 8 Вт",
+      "description": "Світловий потік 560 лм, нейтральне світло 4200 К. Полікарбонат і пофарбована сталь. Розміри 15 × 8,6 × 14,5 см. Білий або чорний корпус.",
+      "variants": [
+        {
+          "label": "",
+          "price": 450
+        }
+      ],
+      "post": "DKhmQpYNHaY",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
       "title": "Овальна люстра в бронзі 100 см",
       "image": "products/ig-DgsBG8vl5ef.webp",
       "alt": "Овальна люстра в бронзі 100 см",
