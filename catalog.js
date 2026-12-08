@@ -1,5 +1,28 @@
 /* Edit categories and product cards here. Use a category id from the list below. */
 const catalog = {
+  photoFraming: {
+    // Keep the fixture in view while cropping out captions and social overlays.
+    C7zjG5QoW2E: ['100% 51%', 1.27],
+    C9ndK4HoryA: ['50% 19%', 1.04],
+    C9ft0RRoDfp: ['52% 49%', 1.43],
+    'C7fGQz-I4_Y': ['4% 67%', 1.32],
+    C7fDwNWour5: ['95% 43%', 1.27],
+    DB3obIfovke: ['63% 6%', 1.20],
+    DA3HEQUoCWk: ['50% 25%', 1.13],
+    DAwEV5iopG5: ['50% 32%', 1.35],
+    C_VLdDBIFxF: ['50% 66%', 1.09],
+    'DIggFVts3-p': ['50% 64%', 1.12],
+    DgUaamUzC4_: ['50% 35%', 1.10],
+    Dfh9VJVlyTY: ['50% 78%', 1.15],
+    DQuNwUTjPNT: ['50% 38%', 1.11],
+    DYiMbtpF4aD: ['50% 18%', 1.18],
+    DaAXB26l39h: ['50% 28%', 1.07],
+    Dbkqb_VF2ZO: ['50% 7%', 1.14],
+    'DdBjheoF-sr': ['38% 8%', 1.19],
+    DdmUE3zFxaE: ['50% 57%', 1.09],
+    DfcAP0wlxop: ['20% 50%', 1.29],
+    DQpDiktDAe5: ['50% 22%', 1.06],
+  },
   categories: [
     { id: 'chandelier', title: 'Люстри', image: 'chandelier.webp', alt: 'Група підвісних скляних куль' },
     { id: 'pendant', title: 'Підвіси', image: 'pendant.webp', alt: 'Підвісний світильник із теплим помаранчевим світлом' },
@@ -13,6 +36,286 @@ const catalog = {
     { id: 'portable', title: 'Ліхтарі', image: 'products/ig-DQuNwUTjPNT.webp' },
   ],
   products: [
+    {
+      "category": "chandelier",
+      "title": "Колекція Lumiart Atelier JANE",
+      "image": "products/ig-DemiR1hzGCS.webp",
+      "alt": "Колекція Lumiart Atelier JANE",
+      "description": "Люстри й бра з ребристим прозорим склом і металевим корпусом із гальванічним покриттям. Чорне або золоте оздоблення.",
+      "variants": [
+        {
+          "label": "Чорна люстра Ø 40 см",
+          "price": 7880
+        },
+        {
+          "label": "Чорна люстра Ø 60 см",
+          "price": 13570
+        },
+        {
+          "label": "Чорне бра",
+          "price": 2610
+        },
+        {
+          "label": "Золота люстра Ø 40 см",
+          "price": 10010
+        },
+        {
+          "label": "Золота люстра Ø 60 см",
+          "price": 17070
+        },
+        {
+          "label": "Золоте бра",
+          "price": 3310
+        }
+      ],
+      "post": "DemiR1hzGCS",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна люстра Lumiart Atelier JOYCE",
+      "image": "products/ig-DeY-LFSMpcH.webp",
+      "alt": "Підвісна люстра Lumiart Atelier JOYCE",
+      "description": "Латунь із золотим оздобленням і ребристе димчасте скло. Діаметр 50 см, висота 43–120 см, цоколь E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 16100
+        }
+      ],
+      "post": "DeY-LFSMpcH",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Алюмінієвий підвіс HAVANA GU10",
+      "image": "products/ig-DTicMl3jDOx.webp",
+      "alt": "Алюмінієвий підвіс HAVANA GU10",
+      "description": "Циліндр 55 × 300 мм із підвісом 1 м. Біле, чорне або золоте оздоблення, під змінну лампу GU10.",
+      "variants": [
+        {
+          "label": "",
+          "price": 520
+        }
+      ],
+      "post": "DTicMl3jDOx",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота кришталева люстра Ø 60 см на 12 ламп",
+      "image": "products/ig-Dfot4s4sp4V.webp",
+      "alt": "Золота кришталева люстра Ø 60 см на 12 ламп",
+      "description": "Золотиста металева основа, кришталь, діаметр 60 см, 12 джерел світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 10900
+        }
+      ],
+      "post": "Dfot4s4sp4V",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота овальна кришталева люстра 100 × 35 см",
+      "image": "products/ig-DfhrhP7Fziv.webp",
+      "alt": "Золота овальна кришталева люстра 100 × 35 см",
+      "description": "Підвісна люстра з регульованою висотою 40–90 см. Дванадцять патронів E14.",
+      "variants": [
+        {
+          "label": "",
+          "price": 13200
+        }
+      ],
+      "post": "DfhrhP7Fziv",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Кришталева люстра й бра в золотому кольорі",
+      "image": "products/ig-DdrIosLF8kB.webp",
+      "alt": "Кришталева люстра й бра в золотому кольорі",
+      "description": "Люстра Ø 60 см на 12 ламп. Бра на 2 лампи розміром 29,5 × 25,5 см, відступ від стіни 14 см.",
+      "variants": [
+        {
+          "label": "Люстра Ø 60 см",
+          "price": 10920
+        },
+        {
+          "label": "Бра",
+          "price": 2240
+        }
+      ],
+      "post": "DdrIosLF8kB",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна скляна люстра в хромі або золоті",
+      "image": "products/ig-Dbs2tsdzUOy.webp",
+      "alt": "Підвісна скляна люстра в хромі або золоті",
+      "description": "Метал і скло. Для Ø 60 см у дописі вказано шість ламп і висоту від 40 до 90 см.",
+      "variants": [
+        {
+          "label": "Ø 60 см",
+          "price": 7750
+        },
+        {
+          "label": "Ø 80 см",
+          "price": 11900
+        }
+      ],
+      "post": "Dbs2tsdzUOy",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна кришталева люстра E14 у хромі або золоті",
+      "image": "products/ig-DbLHy9Kl3aT.webp",
+      "alt": "Підвісна кришталева люстра E14 у хромі або золоті",
+      "description": "Метал і кришталь. Для Ø 60 см у дописі вказано 12 джерел світла та висоту від 45 до 90 см.",
+      "variants": [
+        {
+          "label": "Ø 50 см",
+          "price": 7350
+        },
+        {
+          "label": "Ø 60 см",
+          "price": 9450
+        }
+      ],
+      "post": "DbLHy9Kl3aT",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра Ø 50 см в інтер’єрі кухні",
+      "image": "products/ig-DSzkRS8jNq3.webp",
+      "alt": "Люстра Ø 50 см в інтер’єрі кухні",
+      "description": "Світильник діаметром 50 см, показаний у кухні клієнтів магазину.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3600
+        }
+      ],
+      "post": "DSzkRS8jNq3",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "garland",
+      "title": "Вулична LED-гірлянда 20 м у силіконі",
+      "image": "products/ig-DQpDiktDAe5.webp",
+      "alt": "Вулична LED-гірлянда 20 м у силіконі",
+      "description": "Гірлянда в силіконовій оболонці, керування з пульта. Кольорова RGB, тепла біла або холодна біла версія.",
+      "variants": [
+        {
+          "label": "RGB",
+          "price": 525
+        },
+        {
+          "label": "Тепле біле світло",
+          "price": 400
+        },
+        {
+          "label": "Холодне біле світло",
+          "price": 400
+        }
+      ],
+      "post": "DQpDiktDAe5",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна люстра Ø 65 см з порцеляновим декором",
+      "image": "products/ig-DNvQ3t4WN-B.webp",
+      "alt": "Підвісна люстра Ø 65 см з порцеляновим декором",
+      "description": "Метал і кераміка, висота 55–90 см, шість патронів E14. Лампи купуються окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 7220
+        }
+      ],
+      "post": "DNvQ3t4WN-B",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Прямокутний LED-світильник PRADA-P 90 Вт",
+      "image": "products/ig-DKlgf7aIvv1.webp",
+      "alt": "Прямокутний LED-світильник PRADA-P 90 Вт",
+      "description": "Світловий потік 5800 лм, три температури від 3000 до 5000 К. У дописі вказано площу до 20 м².",
+      "variants": [
+        {
+          "label": "",
+          "price": 4800
+        }
+      ],
+      "post": "DKlgf7aIvv1",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "spot",
+      "title": "Накладний світильник HAVANA GU10",
+      "image": "products/ig-DTgAToBDG2a.webp",
+      "alt": "Накладний світильник HAVANA GU10",
+      "description": "Циліндричний алюмінієвий корпус 55 × 100 мм. Білий або чорний колір. Лампа GU10 купується окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 175
+        }
+      ],
+      "post": "DTgAToBDG2a",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "spot",
+      "title": "Накладний світильник TENERIFE GX53",
+      "image": "products/ig-DTf6zQpDNsQ.webp",
+      "alt": "Накладний світильник TENERIFE GX53",
+      "description": "Круглий алюмінієвий корпус 83 × 70 мм. Білий, чорний або золотистий колір. Лампа GX53 купується окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 225
+        }
+      ],
+      "post": "DTf6zQpDNsQ",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорна кільцева LED-люстра Ø 60 см, 100 Вт",
+      "image": "products/ig-DOJvHYLjPd_.webp",
+      "alt": "Чорна кільцева LED-люстра Ø 60 см, 100 Вт",
+      "description": "Метал і акрил. Висота від 30 до 120 см, три температури світла: 3000, 4100 та 6000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4250
+        }
+      ],
+      "post": "DOJvHYLjPd_",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
     {
       "category": "garland",
       "title": "Гірлянда «Хвойна лапа» на зеленому дроті",

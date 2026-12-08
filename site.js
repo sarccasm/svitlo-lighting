@@ -110,6 +110,12 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
     card.className = 'product-card';
     const frame = document.createElement('div');
     frame.className = 'photo';
+    const framing = catalog.photoFraming?.[example.post];
+    if (framing) {
+      const [position, scale] = framing;
+      frame.style.setProperty('--photo-position', position);
+      frame.style.setProperty('--photo-scale', scale);
+    }
     frame.append(photo(example));
     const copy = document.createElement('div');
     copy.className = 'product-copy';
