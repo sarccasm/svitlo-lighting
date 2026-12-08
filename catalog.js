@@ -14,6 +14,90 @@ const catalog = {
   ],
   products: [
     {
+      "category": "garland",
+      "title": "Гірлянда «Хвойна лапа» на зеленому дроті",
+      "image": "products/ig-Dfh9VJVlyTY.webp",
+      "alt": "Гірлянда «Хвойна лапа» на зеленому дроті",
+      "description": "Два виконання. FLASH мерехтить, а версія з пультом має кілька режимів і біле світло теплого або холодного відтінку.",
+      "variants": [
+        {
+          "label": "FLASH · 50 м",
+          "price": 1250
+        },
+        {
+          "label": "FLASH · 100 м",
+          "price": 2200
+        },
+        {
+          "label": "З пультом · 50 м",
+          "price": 1250
+        },
+        {
+          "label": "З пультом · 100 м",
+          "price": 2200
+        }
+      ],
+      "post": "Dfh9VJVlyTY",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота кришталева люстра Ø 60 см, 196 Вт",
+      "image": "products/ig-Dfr1T6rjLzA.webp",
+      "alt": "Золота кришталева люстра Ø 60 см, 196 Вт",
+      "description": "Висота підвісу регулюється. Тепле, нейтральне й холодне світло. Пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 9900
+        }
+      ],
+      "post": "Dfr1T6rjLzA",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторний світильник MESSI",
+      "image": "products/ig-C9A_kFzI-PS.webp",
+      "alt": "Акумуляторний світильник MESSI",
+      "description": "Автономний світильник у трьох варіантах потужності. У дописі зазначено від 3 до 10 годин роботи.",
+      "variants": [
+        {
+          "label": "9 Вт",
+          "price": 400
+        },
+        {
+          "label": "15 Вт",
+          "price": 500
+        },
+        {
+          "label": "23 Вт",
+          "price": 600
+        }
+      ],
+      "post": "C9A_kFzI-PS",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна LED-люстра AVIATOR-24",
+      "image": "products/ig-C7iz2NAoabN.webp",
+      "alt": "Підвісна LED-люстра AVIATOR-24",
+      "description": "Світлодіодний модуль 24 Вт, регульована висота підвісу та кут розсіювання 120°.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2500
+        }
+      ],
+      "post": "C7iz2NAoabN",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
       "category": "portable",
       "title": "Акумуляторний LED-ліхтар XJT60 30 Вт",
       "image": "products/ig-C8bzCO0odW8.webp",
