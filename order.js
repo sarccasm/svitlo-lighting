@@ -83,7 +83,18 @@ const order = (() => {
         const price = Number.isFinite(option.price) ? format(option.price) : 'Ціну уточнять';
         variant.add(new Option(option.label ? `${price} — ${option.label}` : price, index));
       }
-      variant.hidden = variants.length === 1;
+      const variantField = document.createElement('div');
+      variantField.className = 'product-variant';
+      variantField.hidden = variants.length === 1;
+      const variantValue = document.createElement('span');
+      variantValue.className = 'product-variant-value';
+      variantValue.setAttribute('aria-hidden', 'true');
+      const showVariant = () => {
+        variantValue.textContent = variant.selectedOptions[0].textContent;
+      };
+      showVariant();
+      variant.addEventListener('change', showVariant);
+      variantField.append(variant, variantValue);
       const quantity = document.createElement('input');
       quantity.type = 'number';
       quantity.min = '1';
@@ -95,7 +106,7 @@ const order = (() => {
       add.type = 'submit';
       add.className = 'button button-outline';
       add.textContent = 'До кошика';
-      controls.append(variant, quantity, add);
+      controls.append(variantField, quantity, add);
       controls.addEventListener('submit', event => {
         event.preventDefault();
         const key = `${product.post}:${variant.value}`;
