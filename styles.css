@@ -149,3 +149,10 @@ address{font-style:normal;font-size:1.2rem}
 .product-copy small{display:block;color:var(--muted);font-size:.82rem}
 .product-copy .text-link{font-size:.88rem}
 .catalog-empty{grid-column:1/-1;color:var(--muted)}
+
+.catalog-pagination{display:grid;justify-items:center;gap:18px;margin-top:36px}
+#load-more{min-width:164px;cursor:pointer}
+#product-pages{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px}
+#product-pages button{min-width:44px;min-height:44px;padding:4px 9px;border:1px solid #b8aa97;background:transparent;cursor:pointer}
+#product-pages button:hover,#product-pages button[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#product-pages span{padding:0 2px}

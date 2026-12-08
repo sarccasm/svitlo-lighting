@@ -47,13 +47,65 @@ const status = document.querySelector('#product-status');
 const categoryList = document.querySelector('#category-list');
 
 const priceFormat = new Intl.NumberFormat('uk-UA');
+const pageSize = 16;
+const pagination = document.querySelector('#catalog-pagination');
+const loadMore = document.querySelector('#load-more');
+const pageNav = document.querySelector('#product-pages');
+let selection = catalog.products;
+let currentPage = 1;
+
+function renderPagination(pageCount) {
+  pagination.hidden = pageCount <= 1;
+  loadMore.hidden = currentPage >= pageCount;
+  pageNav.replaceChildren();
+  if (pagination.hidden) return;
+
+  function pageButton(label, page, accessibleLabel) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.setAttribute('aria-label', accessibleLabel);
+    button.setAttribute('aria-controls', 'product-list');
+    button.addEventListener('click', () => renderPage(page, { focus: true }));
+    return button;
+  }
+
+  if (currentPage > 1) {
+    pageNav.append(pageButton('‹', currentPage - 1, 'Попередня сторінка'));
+  }
+  const pages = [...new Set([1, currentPage - 1, currentPage, currentPage + 1, pageCount])]
+    .filter(page => page >= 1 && page <= pageCount).sort((a, b) => a - b);
+  for (const [index, page] of pages.entries()) {
+    if (index && page - pages[index - 1] > 1) {
+      const gap = document.createElement('span');
+      gap.textContent = '…';
+      gap.setAttribute('aria-hidden', 'true');
+      pageNav.append(gap);
+    }
+    const button = pageButton(String(page), page, `Сторінка ${page}`);
+    if (page === currentPage) button.setAttribute('aria-current', 'page');
+    pageNav.append(button);
+  }
+  if (currentPage < pageCount) {
+    pageNav.append(pageButton('›', currentPage + 1, 'Наступна сторінка'));
+  }
+}
+
+loadMore.addEventListener('click', () => renderPage(currentPage + 1, { append: true, focus: true }));
 
 function renderProducts(category = 'all', announce = false) {
-  const selection = catalog.products.filter(item => category === 'all' || item.category === category);
+  selection = catalog.products.filter(item => category === 'all' || item.category === category);
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.value === category));
   }
-  const cards = selection.map((example, index) => {
+  renderPage(1, { announce });
+}
+
+function renderPage(page, { append = false, focus = false, announce = true } = {}) {
+  const pageCount = Math.ceil(selection.length / pageSize);
+  currentPage = Math.min(page, Math.max(1, pageCount));
+  const start = (currentPage - 1) * pageSize;
+  const cards = selection.slice(start, start + pageSize).map((example, index) => {
     const card = document.createElement('article');
     card.className = 'product-card';
     const frame = document.createElement('div');
@@ -90,8 +142,13 @@ function renderProducts(category = 'all', announce = false) {
     observe(card, index);
     return card;
   });
-  for (const card of products.children) reveal?.unobserve(card);
-  products.replaceChildren(...cards);
+  if (append) {
+    products.append(...cards);
+  } else {
+    for (const card of products.children) reveal?.unobserve(card);
+    products.replaceChildren(...cards);
+  }
+  renderPagination(pageCount);
   if (!cards.length) {
     const empty = document.createElement('p');
     empty.className = 'catalog-empty';
@@ -103,7 +160,18 @@ function renderProducts(category = 'all', announce = false) {
     empty.append(' ', contact);
     products.append(empty);
   }
-  if (announce) status.textContent = `Моделей у каталозі: ${cards.length}`;
+  if (announce) {
+    status.textContent = pageCount
+      ? `Сторінка ${currentPage} з ${pageCount}. Показано ${products.children.length} із ${selection.length} товарів.`
+      : 'У цій категорії поки немає карток.';
+  }
+  if (focus && cards.length) {
+    const target = cards[0].querySelector('h3');
+    target.tabIndex = -1;
+    cards[0].classList.add('shown');
+    target.focus({ preventScroll: true });
+    cards[0].scrollIntoView({ block: 'start' });
+  }
 }
 
 for (const [index, category] of catalog.categories.entries()) {
