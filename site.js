@@ -137,7 +137,7 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
       note.textContent = 'Ілюстрація з Instagram · AI-позначка';
       copy.append(note);
     }
-    copy.append(source);
+    copy.append(source, order.controls(example));
     card.append(frame, copy);
     observe(card, index);
     return card;
