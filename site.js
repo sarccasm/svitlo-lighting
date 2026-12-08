@@ -45,6 +45,19 @@ const filters = document.querySelector('#filters');
 const products = document.querySelector('#product-list');
 const status = document.querySelector('#product-status');
 const categoryList = document.querySelector('#category-list');
+const searchForm = document.querySelector('#catalog-search');
+const searchInput = document.querySelector('#product-search');
+const clearSearch = document.querySelector('#clear-search');
+
+function searchWords(value) {
+  return value.normalize('NFKC').toLocaleLowerCase('uk-UA')
+    .replace(/['’ʼ]/gu, '').match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+const searchableProducts = catalog.products.map(item => {
+  const words = searchWords([item.title, item.description, ...item.variants.map(variant => variant.label)].join(' '));
+  return { item, text: words.join(' '), compact: words.join('') };
+});
 
 const priceFormat = new Intl.NumberFormat('uk-UA');
 const pageSize = 16;
@@ -53,6 +66,8 @@ const loadMore = document.querySelector('#load-more');
 const pageNav = document.querySelector('#product-pages');
 let selection = catalog.products;
 let currentPage = 1;
+let activeCategory = 'all';
+let searching = false;
 
 function renderPagination(pageCount) {
   pagination.hidden = pageCount <= 1;
@@ -93,8 +108,17 @@ function renderPagination(pageCount) {
 
 loadMore.addEventListener('click', () => renderPage(currentPage + 1, { append: true, focus: true }));
 
-function renderProducts(category = 'all', announce = false) {
-  selection = catalog.products.filter(item => category === 'all' || item.category === category);
+function renderProducts(category = activeCategory, announce = false) {
+  activeCategory = category;
+  const terms = searchWords(searchInput.value);
+  searching = terms.length > 0;
+  clearSearch.hidden = !searchInput.value;
+  status.classList.toggle('sr-only', !searching);
+  selection = searchableProducts
+    .filter(({ item, text, compact }) => (category === 'all' || item.category === category)
+      && terms.every(term => text.includes(term)
+        || (/\p{L}/u.test(term) && /\p{N}/u.test(term) && compact.includes(term))))
+    .map(({ item }) => item);
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.value === category));
   }
@@ -160,15 +184,23 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
   if (!cards.length) {
     const empty = document.createElement('p');
     empty.className = 'catalog-empty';
-    empty.textContent = 'Про моделі цієї категорії запитайте в Instagram.';
-    const contact = document.createElement('a');
-    contact.className = 'text-link';
-    contact.href = 'https://www.instagram.com/svitlo.lighting/';
-    contact.textContent = 'Відкрити профіль';
-    empty.append(' ', contact);
+    if (searching) {
+      empty.textContent = activeCategory === 'all'
+        ? 'Товарів за цим запитом немає. Спробуйте ввести частину назви або моделі.'
+        : 'Товарів за цим запитом немає. Спробуйте іншу назву або виберіть «Усі типи».';
+    } else {
+      empty.textContent = 'Про моделі цієї категорії запитайте в Instagram.';
+      const contact = document.createElement('a');
+      contact.className = 'text-link';
+      contact.href = 'https://www.instagram.com/svitlo.lighting/';
+      contact.textContent = 'Відкрити профіль';
+      empty.append(' ', contact);
+    }
     products.append(empty);
   }
-  if (announce) {
+  if (searching) {
+    status.textContent = `Знайдено: ${selection.length}${pageCount > 1 ? `. Сторінка ${currentPage} з ${pageCount}.` : ''}`;
+  } else if (announce) {
     status.textContent = pageCount
       ? `Сторінка ${currentPage} з ${pageCount}. Показано ${products.children.length} із ${selection.length} товарів.`
       : 'У цій категорії поки немає карток.';
@@ -205,6 +237,14 @@ for (const category of [{ id: 'all', title: 'Усі типи' }, ...catalog.cate
   filters.append(button);
 }
 filters.hidden = false;
+searchForm.hidden = false;
+searchForm.addEventListener('submit', event => event.preventDefault());
+searchInput.addEventListener('input', () => renderProducts(activeCategory, true));
+clearSearch.addEventListener('click', () => {
+  searchInput.value = '';
+  searchInput.focus();
+  renderProducts(activeCategory, true);
+});
 renderProducts();
 
 if (reveal) {
