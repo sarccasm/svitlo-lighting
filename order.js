@@ -9,6 +9,10 @@ const order = (() => {
   const count = document.querySelector('#order-count');
   const money = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2 });
   const format = amount => `${money.format(amount)} грн`;
+  const variantText = ({ label, price }) => {
+    const amount = Number.isFinite(price) ? `${money.format(price)}\u00a0грн` : 'Ціну уточнять';
+    return label ? `${amount} — ${label}` : amount;
+  };
   let lastTrigger = opener;
 
   function refresh() {
@@ -77,24 +81,36 @@ const order = (() => {
       const controls = document.createElement('form');
       controls.className = 'product-order';
       const variants = product.variants.length ? product.variants : [{ label: '', price: null }];
-      const variant = document.createElement('select');
-      variant.setAttribute('aria-label', `Варіант — ${product.title}`);
-      for (const [index, option] of variants.entries()) {
-        const price = Number.isFinite(option.price) ? format(option.price) : 'Ціну уточнять';
-        variant.add(new Option(option.label ? `${price} — ${option.label}` : price, index));
+      let variant;
+      if (variants.length > 1) {
+        variant = document.createElement('select');
+        variant.required = true;
+        variant.setAttribute('aria-label', `Оберіть варіант — ${product.title}`);
+        const prompt = new Option('Оберіть варіант', '');
+        prompt.disabled = true;
+        variant.add(prompt);
+        for (const [index, option] of variants.entries()) {
+          variant.add(new Option(variantText(option), index));
+        }
+        variant.value = '';
+        const variantField = document.createElement('div');
+        variantField.className = 'product-variant';
+        const variantValue = document.createElement('span');
+        variantValue.className = 'product-variant-value';
+        variantValue.setAttribute('aria-hidden', 'true');
+        const showVariant = () => {
+          variantValue.textContent = variant.selectedOptions[0].textContent;
+        };
+        showVariant();
+        variant.addEventListener('change', showVariant);
+        variantField.append(variant, variantValue);
+        controls.append(variantField);
+      } else {
+        const price = document.createElement('div');
+        price.className = 'product-price';
+        price.textContent = variantText(variants[0]);
+        controls.append(price);
       }
-      const variantField = document.createElement('div');
-      variantField.className = 'product-variant';
-      variantField.hidden = variants.length === 1;
-      const variantValue = document.createElement('span');
-      variantValue.className = 'product-variant-value';
-      variantValue.setAttribute('aria-hidden', 'true');
-      const showVariant = () => {
-        variantValue.textContent = variant.selectedOptions[0].textContent;
-      };
-      showVariant();
-      variant.addEventListener('change', showVariant);
-      variantField.append(variant, variantValue);
       const quantity = document.createElement('input');
       quantity.type = 'number';
       quantity.min = '1';
@@ -106,12 +122,13 @@ const order = (() => {
       add.type = 'submit';
       add.className = 'button button-outline';
       add.textContent = 'До кошика';
-      controls.append(variantField, quantity, add);
+      controls.append(quantity, add);
       controls.addEventListener('submit', event => {
         event.preventDefault();
-        const key = `${product.post}:${variant.value}`;
+        const variantIndex = Number(variant?.value ?? 0);
+        const key = `${product.post}:${variantIndex}`;
         const existing = cart.get(key)?.quantity ?? 0;
-        cart.set(key, { title: product.title, variant: variants[Number(variant.value)], quantity: Math.min(99, existing + quantity.valueAsNumber) });
+        cart.set(key, { title: product.title, variant: variants[variantIndex], quantity: Math.min(99, existing + quantity.valueAsNumber) });
         refresh();
         status.textContent = `${product.title} додано до кошика. У кошику ${count.textContent} одиниць.`;
         lastTrigger = add;

@@ -59,7 +59,6 @@ const searchableProducts = catalog.products.map(item => {
   return { item, text: words.join(' '), compact: words.join('') };
 });
 
-const priceFormat = new Intl.NumberFormat('uk-UA');
 const pageSize = 16;
 const pagination = document.querySelector('#catalog-pagination');
 const loadMore = document.querySelector('#load-more');
@@ -147,15 +146,6 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
     title.textContent = example.title;
     const description = document.createElement('p');
     description.textContent = example.description;
-    const prices = document.createElement('ul');
-    prices.className = 'product-prices';
-    const variants = example.variants.length ? example.variants : [{ label: '', price: null }];
-    for (const variant of variants) {
-      const row = document.createElement('li');
-      const price = Number.isFinite(variant.price) ? `${priceFormat.format(variant.price)}\u00a0грн` : 'Уточнити ціну';
-      row.textContent = variant.label ? `${variant.label} — ${price}` : price;
-      prices.append(row);
-    }
     const source = document.createElement('a');
     source.className = 'text-link';
     source.href = `https://www.instagram.com/${example.sourceType === "reel" ? "reel" : "p"}/${example.post}/`;
@@ -169,7 +159,7 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
       sourceInfo.append(note);
     }
     sourceInfo.append(source);
-    copy.append(title, description, prices, sourceInfo, order.controls(example));
+    copy.append(title, description, sourceInfo, order.controls(example));
     card.append(frame, copy);
     observe(card, index);
     return card;
