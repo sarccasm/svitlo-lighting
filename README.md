@@ -12,13 +12,4 @@
 
 ## Фотографії
 
-Зображення ілюструють сценарії освітлення. Джерела за [ліцензією Unsplash](https://unsplash.com/license).
-
-- [Valeriia Ruban — інтер’єр ресторану в Бучі](https://unsplash.com/photos/uu4lpBNI00Y)
-- [Aurela Redenica — плетені підвіси](https://unsplash.com/photos/_ClZs4LmSYw)
-- [Lee Milo — підвісний світильник](https://unsplash.com/photos/uIjVZb9TEDQ)
-- [Connie de Vries — бра в ніші](https://unsplash.com/photos/JlhV7y0VbhE)
-- [David Kristianto — торшер із кріслом](https://unsplash.com/photos/Um_dxFm30Ro)
-- [Yurii Beresh — підвіси в Києві](https://unsplash.com/photos/bhA4HL_Y9ko)
-- [Luiz Felipe — підвісні лампи](https://unsplash.com/photos/p1MrRrw5sd4)
-- [Bernd Dittrich — скляні плафони](https://unsplash.com/photos/eF_fITLpWcg)
+Для обкладинок і прикладів в інтер’єрах використовуються зображення моделей з каталогу. Джерело кожної моделі вказано в її картці.

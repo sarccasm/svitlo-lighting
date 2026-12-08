@@ -24,16 +24,16 @@ const catalog = {
     DQpDiktDAe5: ['50% 22%', 1.06],
   },
   categories: [
-    { id: 'chandelier', title: 'Люстри', image: 'chandelier.webp', alt: 'Група підвісних скляних куль' },
-    { id: 'pendant', title: 'Підвіси', image: 'pendant.webp', alt: 'Підвісний світильник із теплим помаранчевим світлом' },
-    { id: 'wall', title: 'Бра', image: 'wall.webp', alt: 'Скляне бра в арковій ніші' },
-    { id: 'floor', title: 'Торшери', image: 'floor.webp', alt: 'Торшер із плісированим абажуром біля крісла' },
+    { id: 'chandelier', title: 'Люстри', image: 'products/ig-DemiR1hzGCS.webp' },
+    { id: 'pendant', title: 'Підвіси', image: 'products/ig-DTicMl3jDOx.webp' },
+    { id: 'wall', title: 'Бра', image: 'products/ig-DPLwjsXjN1q.webp' },
+    { id: 'floor', title: 'Торшери' },
     { id: 'spot', title: 'Точкові', image: 'products/crystal-spot.webp' },
-    { id: 'garland', title: 'Гірлянди', image: 'products/tinsel-garland.webp' },
-    { id: 'decor', title: 'Декоративне світло', image: 'products/butterfly-light.webp' },
+    { id: 'garland', title: 'Гірлянди', image: 'products/ig-ClwxElNoN19.webp' },
+    { id: 'decor', title: 'Декоративне світло', image: 'products/ig-DHobYFVMZSr.webp' },
     { id: 'table', title: 'Настільні лампи', image: 'products/ig-DY2rr6El0ME.webp' },
     { id: 'outdoor', title: 'Вуличне освітлення', image: 'products/ig-DWRap0gly4k.webp' },
-    { id: 'portable', title: 'Ліхтарі', image: 'products/ig-DQuNwUTjPNT.webp' },
+    { id: 'portable', title: 'Ліхтарі', image: 'products/ig-C8pJnr1ICxx.webp' },
   ],
   products: [
     {

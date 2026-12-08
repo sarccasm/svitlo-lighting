@@ -214,13 +214,16 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
   }
 }
 
-for (const [index, category] of catalog.categories.entries()) {
+const visibleCategories = catalog.categories.filter(category =>
+  catalog.products.some(product => product.category === category.id));
+
+for (const [index, category] of visibleCategories.entries()) {
   const link = document.createElement('a');
   link.className = 'category-card';
   link.href = '#featured';
   const title = document.createElement('h3');
   title.textContent = category.title;
-  const image = photo(category);
+  const image = photo(category.image ? category : catalog.products.find(product => product.category === category.id));
   image.alt = '';
   link.append(image, title);
   link.addEventListener('click', () => renderProducts(category.id, true));
@@ -228,7 +231,7 @@ for (const [index, category] of catalog.categories.entries()) {
   categoryList.append(link);
 }
 
-for (const category of [{ id: 'all', title: 'Усі типи' }, ...catalog.categories]) {
+for (const category of [{ id: 'all', title: 'Усі типи' }, ...visibleCategories]) {
   const button = document.createElement('button');
   button.type = 'button';
   button.value = category.id;
