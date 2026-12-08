@@ -110,12 +110,7 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
     card.className = 'product-card';
     const frame = document.createElement('div');
     frame.className = 'photo';
-    if (example.image) {
-      frame.append(photo(example));
-    } else {
-      frame.classList.add('photo-hidden');
-      frame.textContent = 'Фото тимчасово приховано';
-    }
+    frame.append(photo(example));
     const copy = document.createElement('div');
     copy.className = 'product-copy';
     const title = document.createElement('h3');
