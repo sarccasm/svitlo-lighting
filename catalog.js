@@ -14,6 +14,366 @@ const catalog = {
   ],
   products: [
     {
+      "category": "table",
+      "title": "Сенсорна акумуляторна настільна лампа 5 Вт",
+      "image": "products/ig-DFGDgcys0mJ.webp",
+      "alt": "Сенсорна акумуляторна настільна лампа 5 Вт",
+      "description": "Висота 38 см, діаметр основи 8 см, 275 лм. Димер і три температури світла. Чорне або бронзове оздоблення.",
+      "variants": [
+        {
+          "label": "Чорна",
+          "price": 680
+        },
+        {
+          "label": "Бронзова",
+          "price": 700
+        }
+      ],
+      "post": "DFGDgcys0mJ",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "table",
+      "title": "Акумуляторна настільна лампа з трьома рівнями яскравості",
+      "image": "products/ig-DB3obIfovke.webp",
+      "alt": "Акумуляторна настільна лампа з трьома рівнями яскравості",
+      "description": "Заявлений час роботи 3 години на високій, 9 годин на середній та 25 годин на низькій яскравості.",
+      "variants": [
+        {
+          "label": "",
+          "price": 350
+        }
+      ],
+      "post": "DB3obIfovke",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "table",
+      "title": "Акумуляторна настільна лампа 22 Вт",
+      "image": "products/ig-DB0ppoDIBWt.webp",
+      "alt": "Акумуляторна настільна лампа 22 Вт",
+      "description": "Настільна модель із живленням від акумулятора. У дописі зазначено потужність 22 Вт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 950
+        }
+      ],
+      "post": "DB0ppoDIBWt",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "spot",
+      "title": "Накладний LED-світильник BIOM серії BY",
+      "image": "products/ig-DBI__nBIyWe.webp",
+      "alt": "Накладний LED-світильник BIOM серії BY",
+      "description": "Компактний накладний світильник із матовим розсіювачем. Три варіанти потужності.",
+      "variants": [
+        {
+          "label": "18 Вт",
+          "price": 270
+        },
+        {
+          "label": "24 Вт",
+          "price": 340
+        },
+        {
+          "label": "36 Вт",
+          "price": 500
+        }
+      ],
+      "post": "DBI__nBIyWe",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "outdoor",
+      "title": "Прожектор із сонячною панеллю й пультом",
+      "image": "products/ig-DA3HEQUoCWk.webp",
+      "alt": "Прожектор із сонячною панеллю й пультом",
+      "description": "Прожектор у комплекті із сонячною панеллю та пультом. Чотири варіанти потужності.",
+      "variants": [
+        {
+          "label": "25 Вт",
+          "price": 750
+        },
+        {
+          "label": "40 Вт",
+          "price": 1050
+        },
+        {
+          "label": "60 Вт",
+          "price": 1500
+        },
+        {
+          "label": "100 Вт",
+          "price": 2000
+        }
+      ],
+      "post": "DA3HEQUoCWk",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "outdoor",
+      "title": "Садовий LED-світильник «Сова» 3 Вт",
+      "image": "products/ig-DAwEV5iopG5.webp",
+      "alt": "Садовий LED-світильник «Сова» 3 Вт",
+      "description": "Пластиковий корпус і розсіювач, IP44. Розміри 333 × 110 × 104 мм, світловий потік 200 лм, нейтральне світло 4000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 680
+        }
+      ],
+      "post": "DAwEV5iopG5",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Білий стельовий SMART-світильник 70 Вт",
+      "image": "products/ig-DAqSE6uILi3.webp",
+      "alt": "Білий стельовий SMART-світильник 70 Вт",
+      "description": "Метал і акрил, 3990 лм. Монтаж на стельову планку, пульт у комплекті. У дописі зазначена площа до 18 м².",
+      "variants": [
+        {
+          "label": "",
+          "price": 3500
+        }
+      ],
+      "post": "DAqSE6uILi3",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "table",
+      "title": "Біла акумуляторна лампа HOROZ ELECTRIC 8 Вт",
+      "image": "products/ig-C_gS-ffoNvO.webp",
+      "alt": "Біла акумуляторна лампа HOROZ ELECTRIC 8 Вт",
+      "description": "Білий пластиковий корпус, акумулятор 1800 мА·год. Три температури світла, заявлений час заряджання 3–5 годин.",
+      "variants": [
+        {
+          "label": "",
+          "price": 750
+        }
+      ],
+      "post": "C_gS-ffoNvO",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Аварійний світильник HOROZ ELECTRIC 9 Вт",
+      "image": "products/ig-C_VLdDBIFxF.webp",
+      "alt": "Аварійний світильник HOROZ ELECTRIC 9 Вт",
+      "description": "Білий корпус 250 × 50 × 50 мм. Заряджання кабелем, заявлений час роботи від 3 до 20 годин залежно від режиму.",
+      "variants": [
+        {
+          "label": "",
+          "price": 400
+        }
+      ],
+      "post": "C_VLdDBIFxF",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "portable",
+      "title": "Акумуляторний ліхтар CRESPO 25 Вт",
+      "image": "products/ig-C_OaVPTo_l4.webp",
+      "alt": "Акумуляторний ліхтар CRESPO 25 Вт",
+      "description": "Розсіяне біле світло, потік до 550 лм. Три рівні яскравості із заявленим часом роботи 1,5, 5 або 20 годин.",
+      "variants": [
+        {
+          "label": "",
+          "price": 450
+        }
+      ],
+      "post": "C_OaVPTo_l4",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "table",
+      "title": "Акумуляторна настільна лампа BANU",
+      "image": "products/ig-C_NUAJ3oXFo.webp",
+      "alt": "Акумуляторна настільна лампа BANU",
+      "description": "Гнучка ніжка, сенсорний вимикач, димер і USB-порт. До 28 годин на слабкому світлі за даними допису.",
+      "variants": [
+        {
+          "label": "",
+          "price": 950
+        }
+      ],
+      "post": "C_NUAJ3oXFo",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Біла накладна LED-люстра Ardero Ø 58 см",
+      "image": "products/ig-C_GkJWEo7C8.webp",
+      "alt": "Біла накладна LED-люстра Ardero Ø 58 см",
+      "description": "Метал і акрил, 65 Вт. Висота 16 см, температура світла 3000–6500 К, керування з пульта.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2100
+        }
+      ],
+      "post": "C_GkJWEo7C8",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-люстра Ardero 80 Вт із деревом",
+      "image": "products/ig-C_GirXlokRE.webp",
+      "alt": "LED-люстра Ardero 80 Вт із деревом",
+      "description": "Метал, акрил і дерево, чорне оздоблення. Розмір 75 × 21 см, регульована температура світла, пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3300
+        }
+      ],
+      "post": "C_GirXlokRE",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Геометрична LED-люстра 45 Вт",
+      "image": "products/ig-C_GhGcZInha.webp",
+      "alt": "Геометрична LED-люстра 45 Вт",
+      "description": "Ширина 72,5 см, висота 16 см. Світлодіодний модуль потужністю 45 Вт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3200
+        }
+      ],
+      "post": "C_GhGcZInha",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Видовжена LED-люстра 80 см, 40 Вт",
+      "image": "products/ig-C--tsdWoG5w.webp",
+      "alt": "Видовжена LED-люстра 80 см, 40 Вт",
+      "description": "Металевий каркас і силіконовий розсіювач. Заявлена висота 100 см, світловий потік 2200 лм, тепле світло 3200 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2500
+        }
+      ],
+      "post": "C--tsdWoG5w",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Біло-золота кришталева люстра Ø 58 см на 11 ламп",
+      "image": "products/ig-C-ry2CoIbIc.webp",
+      "alt": "Біло-золота кришталева люстра Ø 58 см на 11 ламп",
+      "description": "Метал і кришталь, висота підвісу 45–73 см. Одинадцять патронів E14, лампи купуються окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 4000
+        }
+      ],
+      "post": "C-ry2CoIbIc",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "spot",
+      "title": "Накладний світильник Horoz SALSA/L",
+      "image": "products/ig-C-nc3uyIObt.webp",
+      "alt": "Накладний світильник Horoz SALSA/L",
+      "description": "Металевий циліндр Ø 8 см і заввишки 13 см, IP20. Білий або чорний корпус. У дописі вказано GU10 та GU5.3, лампа купується окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 285
+        }
+      ],
+      "post": "C-nc3uyIObt",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Лінійне LED-бра 60 або 90 см",
+      "image": "products/ig-C-nRR-Zo-Bi.webp",
+      "alt": "Лінійне LED-бра 60 або 90 см",
+      "description": "Накладне бра з корпусом з алюмінію та заліза. Вбудований драйвер, дві довжини.",
+      "variants": [
+        {
+          "label": "60 см",
+          "price": 1300
+        },
+        {
+          "label": "90 см",
+          "price": 1750
+        }
+      ],
+      "post": "C-nRR-Zo-Bi",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Лінійна люстра Loft із кулястими плафонами",
+      "image": "products/ig-C-V8urOo98m.webp",
+      "alt": "Лінійна люстра Loft із кулястими плафонами",
+      "description": "Моделі з кільцевою LED-підсвіткою 10 Вт. Ширина 91–120 см залежно від версії.",
+      "variants": [
+        {
+          "label": "Біла · 10 куль",
+          "price": 5200
+        },
+        {
+          "label": "Хром · 7 куль",
+          "price": 3300
+        },
+        {
+          "label": "Хром · 10 куль",
+          "price": 5500
+        },
+        {
+          "label": "Золота · 7 ламп",
+          "price": 5200
+        }
+      ],
+      "post": "C-V8urOo98m",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Smart-світильник TRIO 80 Вт",
+      "image": "products/ig-C-N9BVxIGU4.webp",
+      "alt": "Smart-світильник TRIO 80 Вт",
+      "description": "Кругла або прямокутна версія, 5600 лм. Пульт, димер, нічний режим і три температури світла від 3000 до 5000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2700
+        }
+      ],
+      "post": "C-N9BVxIGU4",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
       "category": "chandelier",
       "title": "Стельовий світильник Ardero на 6 ламп GX53",
       "image": "products/ig-DJ_9RatM7oc.webp",
