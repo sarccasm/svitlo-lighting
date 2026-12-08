@@ -15,6 +15,430 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "Стельовий світильник Ardero на 6 ламп GX53",
+      "image": "products/ig-DJ_9RatM7oc.webp",
+      "alt": "Стельовий світильник Ardero на 6 ламп GX53",
+      "description": "Металевий корпус 77 × 76,5 × 6 см. Білий або чорний колір. Лампи купуються окремо.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1900
+        }
+      ],
+      "post": "DJ_9RatM7oc",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "spot",
+      "title": "Круглі накладні LED-світильники",
+      "image": "products/ig-DJt66dQsI5K.webp",
+      "alt": "Круглі накладні LED-світильники",
+      "description": "Біла або чорна окантовка. Шість діаметрів від 12 до 50 см.",
+      "variants": [
+        {
+          "label": "Ø 12 см",
+          "price": 220
+        },
+        {
+          "label": "Ø 17,5 см",
+          "price": 300
+        },
+        {
+          "label": "Ø 21 см",
+          "price": 450
+        },
+        {
+          "label": "Ø 30 см",
+          "price": 600
+        },
+        {
+          "label": "Ø 40 см",
+          "price": 1050
+        },
+        {
+          "label": "Ø 50 см",
+          "price": 1400
+        }
+      ],
+      "post": "DJt66dQsI5K",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельовий Smart ARRIVAL 72 Вт у білому кольорі",
+      "image": "products/ig-DI1VGFqsY7o.webp",
+      "alt": "Стельовий Smart ARRIVAL 72 Вт у білому кольорі",
+      "description": "Круглий світильник із металевою основою й пластиковим розсіювачем. Білий корпус з оздобленням під дерево, 5040 лм, керування з пульта.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2150
+        }
+      ],
+      "post": "DI1VGFqsY7o",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "spot",
+      "title": "Накладний світильник Ardero GX53 Ø 10 см",
+      "image": "products/ig-DI1TvzQswWK.webp",
+      "alt": "Накладний світильник Ardero GX53 Ø 10 см",
+      "description": "Алюміній і акрил, висота 5 см, захист IP20. Чорний або білий корпус під змінну лампу GX53.",
+      "variants": [
+        {
+          "label": "",
+          "price": 270
+        }
+      ],
+      "post": "DI1TvzQswWK",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорно-золотий стельовий світильник Smart ARRIVAL",
+      "image": "products/ig-DIy8xj1sVlJ.webp",
+      "alt": "Чорно-золотий стельовий світильник Smart ARRIVAL",
+      "description": "Метал і пластик. Чорно-золотисте оздоблення, дві версії за потужністю.",
+      "variants": [
+        {
+          "label": "45 Вт",
+          "price": 1500
+        },
+        {
+          "label": "72 Вт",
+          "price": 1850
+        }
+      ],
+      "post": "DIy8xj1sVlJ",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "LED-світильник 48 Вт у круглій або квадратній формі",
+      "image": "products/ig-DIggFVts3-p.webp",
+      "alt": "LED-світильник 48 Вт у круглій або квадратній формі",
+      "description": "Світлодіодний світильник потужністю 48 Вт. Є кругла та квадратна версії.",
+      "variants": [
+        {
+          "label": "Круглий",
+          "price": 650
+        },
+        {
+          "label": "Квадратний",
+          "price": 700
+        }
+      ],
+      "post": "DIggFVts3-p",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова LED-люстра INFINITY 60 Вт",
+      "image": "products/ig-DIOo-k3MRjg.webp",
+      "alt": "Стельова LED-люстра INFINITY 60 Вт",
+      "description": "Чорно-білий корпус 52 × 52 см, висота 5,5 см. Нейтральне світло 4000 К, 4000 лм, один режим.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2400
+        }
+      ],
+      "post": "DIOo-k3MRjg",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "decor",
+      "title": "Світлодіодна стрічка CAPITAL-10 RGB",
+      "image": "products/ig-DHobYFVMZSr.webp",
+      "alt": "Світлодіодна стрічка CAPITAL-10 RGB",
+      "description": "Кольорова стрічка IP65 із режимом синхронізації зі звуком. Живлення 12 В через комплектний адаптер.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1800
+        }
+      ],
+      "post": "DHobYFVMZSr",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Світлодіодний світильник Violux 40 Вт",
+      "image": "products/ig-DHVwrAqM8GO.webp",
+      "alt": "Світлодіодний світильник Violux 40 Вт",
+      "description": "Світловий потік 2800 лм, температура 5000 К, Ra ≥ 80. У дописі зазначено площу освітлення до 22 м².",
+      "variants": [
+        {
+          "label": "",
+          "price": 1000
+        }
+      ],
+      "post": "DHVwrAqM8GO",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Підвіс VERTEX GU10",
+      "image": "products/ig-DJMoNcxMwJZ.webp",
+      "alt": "Підвіс VERTEX GU10",
+      "description": "Алюмінієвий корпус білого або чорного кольору під лампу MR16 GU10. Висота підвісу регулюється, кабель 1,2 м.",
+      "variants": [
+        {
+          "label": "",
+          "price": 500
+        }
+      ],
+      "post": "DJMoNcxMwJZ",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "outdoor",
+      "title": "Садово-парковий світильник «Куля»",
+      "image": "products/ig-DJEvuMsMFy8.webp",
+      "alt": "Садово-парковий світильник «Куля»",
+      "description": "Кулястий світильник для тераси, подвір’я чи садової доріжки. Чотири діаметри.",
+      "variants": [
+        {
+          "label": "Ø 25 см",
+          "price": 330
+        },
+        {
+          "label": "Ø 30 см",
+          "price": 550
+        },
+        {
+          "label": "Ø 35 см",
+          "price": 950
+        },
+        {
+          "label": "Ø 40 см",
+          "price": 1300
+        }
+      ],
+      "post": "DJEvuMsMFy8",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельовий ETRON Smart MODERN 72 Вт",
+      "image": "products/ig-DI-tiwtMYiM.webp",
+      "alt": "Стельовий ETRON Smart MODERN 72 Вт",
+      "description": "Чорно-золотий круглий корпус Ø 48,8 см, алюміній і пластик. Пульт, три температури світла від 3000 до 6500 К, IP20.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1600
+        }
+      ],
+      "post": "DI-tiwtMYiM",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра Ardero на 5 ламп GX53",
+      "image": "products/ig-DI34BBcou23.webp",
+      "alt": "Люстра Ardero на 5 ламп GX53",
+      "description": "Чорний металевий корпус 56 × 53,3 × 7,1 см. П’ять патронів GX53, IP20.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2500
+        }
+      ],
+      "post": "DI34BBcou23",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Чорне LED-бра Horoz Electric 7 Вт",
+      "image": "products/ig-DIx0rWas4Ai.webp",
+      "alt": "Чорне LED-бра Horoz Electric 7 Вт",
+      "description": "Світловий потік 500 лм, нейтральне світло 4000 К, захист IP20.",
+      "variants": [
+        {
+          "label": "",
+          "price": 850
+        }
+      ],
+      "post": "DIx0rWas4Ai",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "pendant",
+      "title": "Чорні одинарні LED-підвіси 4000 К",
+      "image": "products/ig-DHyHW8SMjap.webp",
+      "alt": "Чорні одинарні LED-підвіси 4000 К",
+      "description": "Кругла модель Ø 20 см або видовжена завдовжки 39 см. Загальна висота обох моделей 120 см.",
+      "variants": [
+        {
+          "label": "Круглий · 11 Вт",
+          "price": 850
+        },
+        {
+          "label": "Видовжений · 12 Вт",
+          "price": 850
+        }
+      ],
+      "post": "DHyHW8SMjap",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Настінний світильник RIXOS-W 24 Вт",
+      "image": "products/ig-DHqyBnaMJIs.webp",
+      "alt": "Настінний світильник RIXOS-W 24 Вт",
+      "description": "Нейтральне світло 4000 К, світловий потік 1450 лм. Розміри 90 × 12 × 7,5 см, захист IP20, напрям світла регулюється.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1800
+        }
+      ],
+      "post": "DHqyBnaMJIs",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Накладна LED-люстра Ardero зі стразами 88 Вт",
+      "image": "products/ig-DHqZUd7s81P.webp",
+      "alt": "Накладна LED-люстра Ardero зі стразами 88 Вт",
+      "description": "Білий металевий корпус і акриловий розсіювач. Розміри 71 × 52 × 12,5 см, до 8600 лм, 3000–6500 К, пульт у комплекті.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2400
+        }
+      ],
+      "post": "DHqZUd7s81P",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Золота люстра з кільцями Ø 60 і 40 см, 70 Вт",
+      "image": "products/ig-DHk30w1sF89.webp",
+      "alt": "Золота люстра з кільцями Ø 60 і 40 см, 70 Вт",
+      "description": "Метал і акрил, висота підвісу 55–135 см. Світловий потік 3850 лм, три температури світла, пульт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3200
+        }
+      ],
+      "post": "DHk30w1sF89",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "wall",
+      "title": "Видовжене LED-бра 107 см, 28 Вт",
+      "image": "products/ig-DHiwSIdsb_F.webp",
+      "alt": "Видовжене LED-бра 107 см, 28 Вт",
+      "description": "Металевий каркас, ширина 37 см, відступ від стіни 8 см. Світловий потік 1540 лм, три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1600
+        }
+      ],
+      "post": "DHiwSIdsb_F",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Підвісна LED-люстра Ø 53 см, 90 Вт",
+      "image": "products/ig-DHiuwZGsE9g.webp",
+      "alt": "Підвісна LED-люстра Ø 53 см, 90 Вт",
+      "description": "Метал і акрил, висота підвісу 40–100 см. Світловий потік 4950 лм, три температури світла.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2500
+        }
+      ],
+      "post": "DHiuwZGsE9g",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Чорно-золота люстра Ø 50 см на 9 ламп E14",
+      "image": "products/ig-DHirfu1s8GW.webp",
+      "alt": "Чорно-золота люстра Ø 50 см на 9 ламп E14",
+      "description": "Металевий каркас, висота підвісу 45–110 см. Дев’ять патронів E14, до 40 Вт на лампу.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3450
+        }
+      ],
+      "post": "DHirfu1s8GW",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Видовжена золота LED-люстра 90 см, 50 Вт",
+      "image": "products/ig-DHigdMeMXQV.webp",
+      "alt": "Видовжена золота LED-люстра 90 см, 50 Вт",
+      "description": "Метал і акрил, ширина 31 см, висота підвісу 50–105 см. 2750 лм, три температури світла, пульт.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2500
+        }
+      ],
+      "post": "DHigdMeMXQV",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Колекція Ardero NEAPOL BLACK",
+      "image": "products/ig-DHQYCiEs0Dq.webp",
+      "alt": "Колекція Ardero NEAPOL BLACK",
+      "description": "Чорний металевий корпус і графітові скляні плафони, патрони E27. Люстри на 3, 5 або 6 плафонів і бра з колекції.",
+      "variants": [
+        {
+          "label": "Люстра · 3 плафони",
+          "price": 1950
+        },
+        {
+          "label": "Люстра · 5 плафонів",
+          "price": 2950
+        },
+        {
+          "label": "Люстра · 6 плафонів",
+          "price": 3250
+        },
+        {
+          "label": "Бра",
+          "price": 650
+        }
+      ],
+      "post": "DHQYCiEs0Dq",
+      "sourceType": "p",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
       "title": "Стельовий LED-світильник 48 × 40 см",
       "image": "products/ig-DM2620WsA0V.webp",
       "alt": "Стельовий LED-світильник 48 × 40 см",
