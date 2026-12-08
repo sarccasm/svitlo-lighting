@@ -122,7 +122,7 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
     const variants = example.variants.length ? example.variants : [{ label: '', price: null }];
     for (const variant of variants) {
       const row = document.createElement('li');
-      const price = Number.isFinite(variant.price) ? `${priceFormat.format(variant.price)} грн` : 'Уточнити ціну';
+      const price = Number.isFinite(variant.price) ? `${priceFormat.format(variant.price)}\u00a0грн` : 'Уточнити ціну';
       row.textContent = variant.label ? `${variant.label} — ${price}` : price;
       prices.append(row);
     }
@@ -131,13 +131,15 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
     source.href = `https://www.instagram.com/${example.sourceType === "reel" ? "reel" : "p"}/${example.post}/`;
     source.textContent = 'Допис в Instagram';
     source.setAttribute('aria-label', `Допис в Instagram — ${example.title}`);
-    copy.append(title, description, prices);
+    const sourceInfo = document.createElement('div');
+    sourceInfo.className = 'product-source';
     if (example.image && example.illustrativePhoto) {
       const note = document.createElement('small');
       note.textContent = 'Ілюстрація з Instagram · AI-позначка';
-      copy.append(note);
+      sourceInfo.append(note);
     }
-    copy.append(source, order.controls(example));
+    sourceInfo.append(source);
+    copy.append(title, description, prices, sourceInfo, order.controls(example));
     card.append(frame, copy);
     observe(card, index);
     return card;

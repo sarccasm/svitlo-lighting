@@ -81,7 +81,7 @@ const order = (() => {
       variant.setAttribute('aria-label', `Варіант — ${product.title}`);
       for (const [index, option] of variants.entries()) {
         const price = Number.isFinite(option.price) ? format(option.price) : 'Ціну уточнять';
-        variant.add(new Option(option.label ? `${option.label} — ${price}` : price, index));
+        variant.add(new Option(option.label ? `${price} — ${option.label}` : price, index));
       }
       variant.hidden = variants.length === 1;
       const quantity = document.createElement('input');
