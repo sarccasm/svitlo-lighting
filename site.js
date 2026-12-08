@@ -110,7 +110,12 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
     card.className = 'product-card';
     const frame = document.createElement('div');
     frame.className = 'photo';
-    frame.append(photo(example));
+    if (example.image) {
+      frame.append(photo(example));
+    } else {
+      frame.classList.add('photo-hidden');
+      frame.textContent = 'Фото тимчасово приховано';
+    }
     const copy = document.createElement('div');
     copy.className = 'product-copy';
     const title = document.createElement('h3');
@@ -132,7 +137,7 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
     source.textContent = 'Допис в Instagram';
     source.setAttribute('aria-label', `Допис в Instagram — ${example.title}`);
     copy.append(title, description, prices);
-    if (example.illustrativePhoto) {
+    if (example.image && example.illustrativePhoto) {
       const note = document.createElement('small');
       note.textContent = 'Ілюстрація з Instagram · AI-позначка';
       copy.append(note);

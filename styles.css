@@ -171,3 +171,5 @@ address{font-style:normal;font-size:1.2rem}
 .order-items{list-style:none;padding:0}
 .order-items li{padding:8px 0;border-bottom:1px solid var(--line)}
 .order-items button{padding:6px 10px;min-height:44px}
+
+.product-card .photo-hidden{display:grid;place-items:center;padding:16px;text-align:center;background:var(--paper);border:1px solid var(--line);font-size:.9rem}

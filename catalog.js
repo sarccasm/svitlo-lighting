@@ -6,7 +6,7 @@ const catalog = {
     { id: 'wall', title: 'Бра', image: 'wall.webp', alt: 'Скляне бра в арковій ніші' },
     { id: 'floor', title: 'Торшери', image: 'floor.webp', alt: 'Торшер із плісированим абажуром біля крісла' },
     { id: 'spot', title: 'Точкові', image: 'products/crystal-spot.webp' },
-    { id: 'garland', title: 'Гірлянди', image: 'products/pine-garland.webp' },
+    { id: 'garland', title: 'Гірлянди', image: 'products/tinsel-garland.webp' },
     { id: 'decor', title: 'Декоративне світло', image: 'products/butterfly-light.webp' },
     { id: 'table', title: 'Настільні лампи', image: 'products/ig-DY2rr6El0ME.webp' },
     { id: 'outdoor', title: 'Вуличне освітлення', image: 'products/ig-DWRap0gly4k.webp' },
@@ -299,7 +299,7 @@ const catalog = {
     {
       "category": "garland",
       "title": "Гірлянда «Роса-мішура» з пультом",
-      "image": "products/ig-DR0Hx0WjKZz.webp",
+      "image": null,
       "alt": "Гірлянда «Роса-мішура» з пультом",
       "description": "Мережева версія, 8 режимів. Тепле або холодне біле світло, зелений або сріблястий провід.",
       "variants": [
@@ -840,7 +840,7 @@ const catalog = {
     {
       "category": "garland",
       "title": "Світлодіодна штора «Роса» USB",
-      "image": "products/ig-DSIaDxZDG42.webp",
+      "image": null,
       "alt": "Світлодіодна штора «Роса» USB",
       "description": "Гірлянда-штора з живленням USB. Розміри та кількість ліній за дописом магазину.",
       "variants": [
@@ -4961,7 +4961,7 @@ const catalog = {
     {
       "category": "wall",
       "title": "Настінне бра 75 см",
-      "image": "products/wall-75.webp",
+      "image": null,
       "alt": "Настінне бра 75 см",
       "description": "Корпус із металу та скло. У дописі вказані два кольори: чорний і бронзовий.",
       "variants": [
@@ -4977,7 +4977,7 @@ const catalog = {
     {
       "category": "wall",
       "title": "Бра «Ведмедик»",
-      "image": "products/bear-wall.webp",
+      "image": null,
       "alt": "Бра «Ведмедик»",
       "description": "Скляний плафон і патрон G9. Висота 47 см, ширина 14 см, відступ від стіни 16 см. Рожевий або білий варіант.",
       "variants": [
@@ -4993,7 +4993,7 @@ const catalog = {
     {
       "category": "chandelier",
       "title": "Золота пристельова люстра 150 Вт",
-      "image": "products/gold-ceiling-150.webp",
+      "image": null,
       "alt": "Золота пристельова люстра 150 Вт",
       "description": "Метал і кришталь. Розмір 78 × 60 см, висота 22 см. Кріпиться на планку, режими перемикаються пультом.",
       "variants": [
@@ -5009,7 +5009,7 @@ const catalog = {
     {
       "category": "chandelier",
       "title": "Кришталева люстра 196 Вт",
-      "image": "products/reel-crystal-196.webp",
+      "image": null,
       "alt": "Кришталева люстра 196 Вт",
       "description": "Діаметр 60 см, золота основа й регульована висота. Тепле, нейтральне та холодне світло, пульт у комплекті.",
       "variants": [
@@ -5024,7 +5024,7 @@ const catalog = {
     {
       "category": "garland",
       "title": "Гірлянда «Хвойна лапа»",
-      "image": "products/pine-garland.webp",
+      "image": null,
       "alt": "Гірлянда «Хвойна лапа»",
       "description": "Зелений дріт. Варіант FLASH мерехтить, а версія з пультом підтримує тепле й холодне світло. У дописі ціни однакові для обох версій.",
       "variants": [
