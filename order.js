@@ -10,15 +10,10 @@ const order = (() => {
   const bankPayment = document.querySelector('#bank-payment');
   const bankDetails = document.querySelector('#bank-details');
   const bankStatus = document.querySelector('#bank-status');
+  const checkoutStatus = document.querySelector('#checkout-status');
   const bankConsent = form.elements.showBank;
   const bank = { recipient: '', iban: '', purposePrefix: 'Оплата за замовлення Svitlo Lighting №' };
   const bankReady = Boolean(bank.recipient && bank.iban);
-  const deliveryOptions = {
-    pickup: 'Самовивіз',
-    branch: 'Нова пошта — у відділення',
-    courier: 'Нова пошта — кур’єром',
-  };
-  const paymentOptions = { receipt: 'Оплата при отриманні', iban: 'Оплата за реквізитами' };
   const money = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2 });
   const format = amount => `${money.format(amount)} грн`;
   const variantText = ({ label, price }) => {
@@ -31,12 +26,13 @@ const order = (() => {
   const paymentPurpose = () => `${bank.purposePrefix}${orderReference()}`;
 
   function updateDelivery() {
+    deliveryLookup.close();
     const delivery = form.elements.delivery.value;
     document.querySelector('#pickup-location').hidden = delivery !== 'pickup';
     const fields = { city: ['branch', 'courier'].includes(delivery), branch: delivery === 'branch', address: delivery === 'courier' };
     for (const [name, visible] of Object.entries(fields)) {
       const input = form.elements[name];
-      input.closest('label').hidden = !visible;
+      document.querySelector(`#delivery-${name}`).hidden = !visible;
       input.disabled = !visible;
       input.required = visible;
     }
@@ -82,7 +78,14 @@ const order = (() => {
   form.addEventListener('change', event => {
     if (event.target.name === 'delivery') updateDelivery();
     if (event.target.name === 'payment' || event.target === bankConsent) updatePayment();
+    resetCheckoutStatus();
   });
+  form.addEventListener('input', resetCheckoutStatus);
+
+  function resetCheckoutStatus() {
+    const notice = 'Онлайн-надсилання замовлень ще готуємо.';
+    if (checkoutStatus.textContent !== notice) checkoutStatus.textContent = notice;
+  }
 
   function refresh() {
     count.textContent = [...cart.values()].reduce((sum, line) => sum + line.quantity, 0);
@@ -111,6 +114,7 @@ const order = (() => {
       remove.addEventListener('click', () => {
         cart.delete(key);
         resetPaymentPreview();
+        resetCheckoutStatus();
         refresh();
         (items.querySelector('button') ?? document.querySelector('#close-order')).focus();
       });
@@ -129,28 +133,14 @@ const order = (() => {
     dialog.showModal();
   });
   document.querySelector('#close-order').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => (lastTrigger.isConnected ? lastTrigger : opener).focus());
+  dialog.addEventListener('close', () => {
+    deliveryLookup.close();
+    (lastTrigger.isConnected ? lastTrigger : opener).focus();
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!cart.size) return;
-    refresh();
-    const details = new FormData(form);
-    const delivery = details.get('delivery');
-    const payment = details.get('payment');
-    const deliveryDetails = [deliveryOptions[delivery], details.get('city'), details.get('branch'), details.get('address')]
-      .filter(Boolean).join(', ');
-    const subject = `Тестове замовлення Svitlo Lighting №${orderReference()}`;
-    const body = [
-      `Тестове замовлення №${orderReference()}`,
-      summary.value,
-      `Покупець: ${details.get('name')} ${details.get('surname')}`,
-      `Телефон: ${details.get('phone')}`,
-      `Доставка: ${deliveryDetails}`,
-      `Оплата: ${paymentOptions[payment]}`,
-      payment === 'iban' ? `Призначення платежу: ${paymentPurpose()}` : '',
-      `Коментар: ${details.get('comment') || '—'}`,
-    ].filter(Boolean).join('\n\n');
-    location.href = `mailto:a.fivko@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    checkoutStatus.textContent = 'Дані перевірено. Замовлення не надіслано, бо онлайн-надсилання ще готуємо.';
   });
 
   return {
@@ -207,6 +197,7 @@ const order = (() => {
         const existing = cart.get(key)?.quantity ?? 0;
         cart.set(key, { title: product.title, variant: variants[variantIndex], quantity: Math.min(99, existing + quantity.valueAsNumber) });
         resetPaymentPreview();
+        resetCheckoutStatus();
         refresh();
         status.textContent = `${product.title} додано до кошика. У кошику ${count.textContent} одиниць.`;
         lastTrigger = add;

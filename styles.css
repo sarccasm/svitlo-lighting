@@ -267,6 +267,12 @@ address{font-style:normal;font-size:1.2rem}
 .checkout-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .checkout-step label.checkout-option{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:0;cursor:pointer}
 .checkout-option input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--brass)}
+.delivery-lookup input{margin-top:4px}
+.delivery-options{list-style:none;max-height:190px;overflow-y:auto;margin:4px 0 0;padding:3px;background:var(--paper);border:1px solid #9c886a}
+.delivery-options li{display:flex;align-items:center;min-height:44px;padding:7px 9px;font-size:.91rem;cursor:pointer}
+.delivery-options li:hover,.delivery-options li[aria-selected="true"]{background:#e6dbc8}
+.delivery-lookup .delivery-status{margin:4px 0;color:var(--muted);font-size:.84rem}
+.delivery-lookup .delivery-status:empty{margin:0}
 .checkout-summary,.bank-details{min-width:0;padding:12px;background:var(--soft);border:1px solid var(--line)}
 .checkout-summary h3{font-size:1.5rem}
 .checkout-summary #order-total{font-weight:600}

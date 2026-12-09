@@ -9,9 +9,10 @@
   <meta property="og:title" content="Svitlo Lighting — світильники в Чернівцях">
   <meta property="og:description" content="Світло, що змінює простір. Люстри, бра та ідеї освітлення для інтер’єру.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=checkout-iban">
+  <link rel="stylesheet" href="styles.css?v=delivery-search">
   <script defer src="catalog.js?v=catalog-photos"></script>
-  <script defer src="order.js?v=checkout-iban"></script>
+  <script defer src="delivery.js?v=delivery-search"></script>
+  <script defer src="order.js?v=delivery-search"></script>
   <script defer src="site.js?v=catalog-filters"></script>
 </head>
 <body id="top">
@@ -183,8 +184,18 @@
           <label class="checkout-option"><input type="radio" name="delivery" value="branch" required> Нова пошта · у відділення</label>
           <label class="checkout-option"><input type="radio" name="delivery" value="courier" required> Нова пошта · кур’єром</label>
           <p id="pickup-location" hidden>Чернівці, проспект Незалежності, 131</p>
-          <label id="delivery-city" hidden>Населений пункт <input name="city" maxlength="100" disabled></label>
-          <label id="delivery-branch" hidden>Номер або адреса відділення <input name="branch" maxlength="120" disabled></label>
+          <div id="delivery-city" class="delivery-lookup" hidden>
+            <label for="checkout-city">Населений пункт</label>
+            <input id="checkout-city" name="city" maxlength="160" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-options" aria-describedby="city-status" placeholder="Наприклад, Чернівці" disabled>
+            <ul id="city-options" class="delivery-options" role="listbox" aria-label="Знайдені населені пункти" hidden></ul>
+            <p id="city-status" class="delivery-status" role="status"></p>
+          </div>
+          <div id="delivery-branch" class="delivery-lookup" hidden>
+            <label for="checkout-branch">Номер або адреса відділення</label>
+            <input id="checkout-branch" name="branch" maxlength="180" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="branch-options" aria-describedby="branch-status" placeholder="Наприклад, 1 або Руська" disabled>
+            <ul id="branch-options" class="delivery-options" role="listbox" aria-label="Знайдені відділення" hidden></ul>
+            <p id="branch-status" class="delivery-status" role="status"></p>
+          </div>
           <label id="delivery-address" hidden>Вулиця, будинок і квартира за потреби <input name="address" maxlength="160" disabled></label>
         </fieldset>
         <fieldset class="checkout-step">
@@ -217,9 +228,9 @@
         <h3 id="checkout-summary-title">Ваше замовлення</h3>
         <ul id="order-items" class="order-items"></ul>
         <p id="order-total"></p>
-        <p class="checkout-hint">Відкриється чернетка тестового листа. Надішліть її зі свого поштового застосунку.</p>
         <input type="hidden" name="items" id="order-summary">
-        <button class="button button-dark" type="submit">Відкрити чернетку листа</button>
+        <button class="button button-dark" type="submit">Перевірити дані</button>
+        <p class="checkout-hint" id="checkout-status" role="status">Онлайн-надсилання замовлень ще готуємо.</p>
       </section>
     </form>
   </dialog>
