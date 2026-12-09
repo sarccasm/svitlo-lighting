@@ -9,9 +9,9 @@
   <meta property="og:title" content="Svitlo Lighting — світильники в Чернівцях">
   <meta property="og:description" content="Світло, що змінює простір. Люстри, бра та ідеї освітлення для інтер’єру.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=catalog-filters">
+  <link rel="stylesheet" href="styles.css?v=checkout-iban">
   <script defer src="catalog.js?v=catalog-photos"></script>
-  <script defer src="order.js?v=single-variant-choice"></script>
+  <script defer src="order.js?v=checkout-iban"></script>
   <script defer src="site.js?v=catalog-filters"></script>
 </head>
 <body id="top">
@@ -162,20 +162,65 @@
   </main>
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title">
     <div class="order-heading">
-      <h2 id="order-title">Замовлення</h2>
+      <h2 id="order-title">Оформлення замовлення</h2>
       <button class="button button-outline" id="close-order" type="button" autofocus>Закрити</button>
     </div>
-    <p>Тестова форма. Використовуйте вигадані контактні дані.</p>
+    <p class="order-test-note">Тестове оформлення. Використовуйте вигадані контактні дані.</p>
     <p id="order-empty">Кошик порожній.</p>
-    <form id="order-form" hidden>
-      <ul id="order-items" class="order-items"></ul>
-      <p id="order-total"></p>
-      <label>Ім’я <input name="name" autocomplete="off" required maxlength="80"></label>
-      <label>Телефон <input name="phone" type="tel" autocomplete="off" required pattern="[+0-9\(\) .\-]{7,25}" maxlength="25" title="Від 7 до 25 символів. Цифри, пробіли, плюс, дужки або дефіс."></label>
-      <label>Коментар <textarea name="comment" maxlength="500" rows="3"></textarea></label>
-      <p>Кнопка відкриє чернетку листа в поштовому застосунку. Надішліть її звідти.</p>
-      <input type="hidden" name="items" id="order-summary">
-      <button class="button button-dark" type="submit">Відкрити чернетку листа</button>
+    <form id="order-form" class="checkout" hidden>
+      <div class="checkout-fields">
+        <fieldset class="checkout-step">
+          <legend>1. Контактні дані</legend>
+          <label>Телефон <input name="phone" type="tel" autocomplete="off" required pattern="[+0-9\(\) .\-]{7,25}" maxlength="25" title="Від 7 до 25 символів. Цифри, пробіли, плюс, дужки або дефіс."></label>
+          <div class="checkout-names">
+            <label>Ім’я <input name="name" autocomplete="off" required pattern=".*\S.*" maxlength="80"></label>
+            <label>Прізвище <input name="surname" autocomplete="off" required pattern=".*\S.*" maxlength="80"></label>
+          </div>
+        </fieldset>
+        <fieldset class="checkout-step">
+          <legend>2. Доставка</legend>
+          <label class="checkout-option"><input type="radio" name="delivery" value="pickup" required> Самовивіз</label>
+          <label class="checkout-option"><input type="radio" name="delivery" value="branch" required> Нова пошта · у відділення</label>
+          <label class="checkout-option"><input type="radio" name="delivery" value="courier" required> Нова пошта · кур’єром</label>
+          <p id="pickup-location" hidden>Чернівці, проспект Незалежності, 131</p>
+          <label id="delivery-city" hidden>Населений пункт <input name="city" maxlength="100" disabled></label>
+          <label id="delivery-branch" hidden>Номер або адреса відділення <input name="branch" maxlength="120" disabled></label>
+          <label id="delivery-address" hidden>Вулиця, будинок і квартира за потреби <input name="address" maxlength="160" disabled></label>
+        </fieldset>
+        <fieldset class="checkout-step">
+          <legend>3. Оплата</legend>
+          <label class="checkout-option"><input type="radio" name="payment" value="receipt" required> Оплата при отриманні</label>
+          <label class="checkout-option"><input type="radio" name="payment" value="iban" required> Оплата за реквізитами</label>
+          <div id="bank-payment" hidden>
+            <label class="checkout-option"><input type="checkbox" name="showBank" aria-controls="bank-details" disabled> Показати реквізити для переказу</label>
+            <div id="bank-details" class="bank-details" hidden>
+              <p id="bank-note"></p>
+              <dl>
+                <dt>Отримувач</dt><dd id="bank-recipient"></dd>
+                <dt>IBAN</dt><dd id="bank-iban"></dd>
+                <dt>Призначення платежу</dt><dd id="bank-purpose"></dd>
+              </dl>
+              <div class="bank-actions">
+                <button class="button button-outline" type="button" id="copy-iban" hidden>Копіювати IBAN</button>
+                <button class="button button-outline" type="button" id="copy-purpose">Копіювати призначення</button>
+              </div>
+              <p id="bank-status" role="status"></p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="checkout-step">
+          <legend>Коментар до замовлення</legend>
+          <label><span class="sr-only">Коментар до замовлення</span><textarea name="comment" maxlength="500" rows="3"></textarea></label>
+        </fieldset>
+      </div>
+      <section class="checkout-summary" aria-labelledby="checkout-summary-title">
+        <h3 id="checkout-summary-title">Ваше замовлення</h3>
+        <ul id="order-items" class="order-items"></ul>
+        <p id="order-total"></p>
+        <p class="checkout-hint">Відкриється чернетка тестового листа. Надішліть її зі свого поштового застосунку.</p>
+        <input type="hidden" name="items" id="order-summary">
+        <button class="button button-dark" type="submit">Відкрити чернетку листа</button>
+      </section>
     </form>
   </dialog>
 
