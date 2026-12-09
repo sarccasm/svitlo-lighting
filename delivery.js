@@ -17,7 +17,7 @@ const deliveryLookup = (() => {
     return result.data;
   }
 
-  function suggestions(input, search, { minLength, onEdit, onSelect }) {
+  function suggestions(input, search, { minLength, searchOnFocus = false, onEdit, onSelect }) {
     const list = document.getElementById(input.getAttribute('aria-controls'));
     const status = document.getElementById(input.getAttribute('aria-describedby'));
     let timer;
@@ -45,10 +45,9 @@ const deliveryLookup = (() => {
       input.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
-    input.addEventListener('input', () => {
+    function scheduleSearch() {
       close();
       status.textContent = '';
-      onEdit?.();
       const term = input.value.trim();
       if (term.length < minLength) return;
       timer = setTimeout(async () => {
@@ -79,7 +78,13 @@ const deliveryLookup = (() => {
           if (!request.signal.aborted) status.textContent = 'Підказки недоступні. Введіть дані вручну.';
         }
       }, 300);
+    }
+
+    input.addEventListener('input', () => {
+      onEdit?.();
+      scheduleSearch();
     });
+    if (searchOnFocus) input.addEventListener('focus', scheduleSearch);
 
     input.addEventListener('blur', close);
     input.addEventListener('keydown', event => {
@@ -106,13 +111,15 @@ const deliveryLookup = (() => {
 
   const closeBranch = suggestions(branchInput, async (term, signal) => {
     if (!selectedCity) return null;
-    const rows = await query('AddressGeneral', 'getWarehouses', {
+    const properties = {
       SettlementRef: selectedCity.ref,
-      FindByString: term.replace(/^№\s*/u, ''),
       Limit: '50', Page: '1',
-    }, signal);
+    };
+    const searchTerm = term.replace(/^№\s*/u, '');
+    if (searchTerm) properties.FindByString = searchTerm;
+    const rows = await query('AddressGeneral', 'getWarehouses', properties, signal);
     return rows.filter(row => row.CategoryOfWarehouse === 'Branch').slice(0, 10).map(row => ({ label: row.Description }));
-  }, { minLength: 1 });
+  }, { minLength: 0, searchOnFocus: true });
 
   const closeCity = suggestions(cityInput, async (term, signal) => {
     const rows = await query('Address', 'searchSettlements', { CityName: term, Limit: '10', Page: '1' }, signal);
@@ -125,7 +132,10 @@ const deliveryLookup = (() => {
       closeBranch();
       document.querySelector('#branch-status').textContent = '';
     },
-    onSelect(city) { selectedCity = city; },
+    onSelect(city) {
+      selectedCity = city;
+      if (!branchInput.disabled) branchInput.focus();
+    },
   });
 
   return { close() { closeCity(); closeBranch(); } };
