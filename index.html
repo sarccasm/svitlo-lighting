@@ -9,10 +9,10 @@
   <meta property="og:title" content="Svitlo Lighting — світильники в Чернівцях">
   <meta property="og:description" content="Світло, що змінює простір. Люстри, бра та ідеї освітлення для інтер’єру.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=catalog-sidebar">
+  <link rel="stylesheet" href="styles.css?v=catalog-filters">
   <script defer src="catalog.js?v=catalog-photos"></script>
   <script defer src="order.js?v=single-variant-choice"></script>
-  <script defer src="site.js?v=catalog-sidebar"></script>
+  <script defer src="site.js?v=catalog-filters"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">До основного вмісту</a>
@@ -73,28 +73,53 @@
         <form class="catalog-search" id="catalog-search" role="search" aria-label="Пошук у каталозі" hidden>
           <label for="product-search">Пошук за назвою або моделлю</label>
           <div class="catalog-search-controls">
-            <input type="search" id="product-search" placeholder="Наприклад, HAVANA або люстра" autocomplete="off" autocapitalize="none" spellcheck="false" aria-controls="product-list">
+            <input type="search" id="product-search" placeholder="Наприклад, HAVANA" autocomplete="off" autocapitalize="none" spellcheck="false" aria-controls="product-list">
             <button class="button button-outline" type="button" id="clear-search" aria-label="Очистити пошук" hidden>Очистити</button>
           </div>
         </form>
         <div class="catalog-refine" hidden>
           <button class="button button-outline" id="toggle-filters" type="button" aria-controls="catalog-filters" aria-expanded="false">Фільтри<span id="filter-count" hidden></span></button>
           <aside class="catalog-filters" id="catalog-filters" aria-label="Фільтри каталогу">
-            <h3 id="filter-heading">Категорії</h3>
-            <div id="filters" class="filters" role="group" aria-labelledby="filter-heading"></div>
-            <div class="catalog-price">
-              <label for="max-price">Максимальна ціна</label>
-              <div class="catalog-price-input">
-                <input id="max-price" type="number" min="0" step="any" inputmode="decimal" placeholder="Будь-яка" aria-describedby="price-unit">
-                <span id="price-unit">грн</span>
-              </div>
+            <div class="filter-heading">
+              <h3>Фільтри</h3>
+              <button class="text-link" id="reset-filters" type="button">Скинути все</button>
             </div>
-            <button class="text-link" id="reset-filters" type="button" hidden>Скинути фільтри</button>
+            <h4 id="filter-heading">Категорії</h4>
+            <div id="filters" class="filters" role="group" aria-labelledby="filter-heading"></div>
+            <fieldset class="catalog-facet" id="brand-facet" hidden>
+              <legend>Бренд</legend>
+              <div class="facet-options" id="filter-brands"></div>
+            </fieldset>
+            <div class="catalog-price">
+              <div class="price-heading"><label for="max-price">Максимальна ціна</label><span id="price-value"></span></div>
+              <input id="max-price" type="range" step="any">
+              <div class="price-scale" aria-hidden="true"><span id="price-min"></span><span id="price-max"></span></div>
+            </div>
+            <fieldset class="catalog-facet" id="color-facet" hidden>
+              <legend>Колір / оздоблення</legend>
+              <div class="facet-options color-options" id="filter-colors"></div>
+            </fieldset>
+            <fieldset class="catalog-facet" id="material-facet" hidden>
+              <legend>Матеріал</legend>
+              <div class="facet-options" id="filter-materials"></div>
+            </fieldset>
             <button class="button button-dark" id="show-filtered" type="button">Показати товари</button>
           </aside>
         </div>
         <div class="catalog-results">
-          <p class="catalog-status" id="product-status" role="status" tabindex="-1"></p>
+          <div class="catalog-toolbar" hidden>
+            <p class="catalog-status" id="product-status" role="status" tabindex="-1"></p>
+            <div class="catalog-sort">
+              <label for="catalog-sort">Сортування</label>
+              <select id="catalog-sort">
+                <option value="default">За порядком каталогу</option>
+                <option value="price-asc">Спочатку дешевші</option>
+                <option value="price-desc">Спочатку дорожчі</option>
+                <option value="name-asc">За назвою (А–Я)</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-chips" id="active-filter-chips" role="group" aria-label="Застосовані фільтри" hidden></div>
           <div class="product-grid" id="product-list"></div>
           <div class="catalog-pagination" id="catalog-pagination" hidden>
             <button class="button button-dark" id="load-more" type="button" aria-controls="product-list">Показати ще</button>

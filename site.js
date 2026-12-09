@@ -51,7 +51,34 @@ const clearSearch = document.querySelector('#clear-search');
 const filterToggle = document.querySelector('#toggle-filters');
 const filterCount = document.querySelector('#filter-count');
 const maxPrice = document.querySelector('#max-price');
+const priceValue = document.querySelector('#price-value');
+const sort = document.querySelector('#catalog-sort');
+const chips = document.querySelector('#active-filter-chips');
 const resetFilters = document.querySelector('#reset-filters');
+const priceFormat = new Intl.NumberFormat('uk-UA', { style: 'currency', currency: 'UAH', maximumFractionDigits: 2, minimumFractionDigits: 0 });
+const nameSort = new Intl.Collator('uk', { numeric: true });
+
+const facets = [
+  { id: 'brand', choices: [
+    ['Lumiart Atelier', /\bLumiart Atelier\b/i], ['HOROZ Electric', /\bHoroz\b/i],
+    ['FERON', /\bFeron\b/i], ['Ardero', /\bArdero\b/i],
+  ] },
+  { id: 'color', choices: [
+    ['Білий', /білий|біла|біле|білому/iu, '#f6f3eb'],
+    ['Чорний', /чорн(?:ий|а|е|ому|им|ого|ою)/iu, '#292723'],
+    ['Золотий', /золот(?:ий|а|е|і|ому|им|ого|ою|ист)/iu, '#b39555'],
+    ['Хром', /(?<!\p{L})хром(?!ат)|хромован/iu, '#b9bcbe'],
+    ['Бронза', /бронз(?:ов|а|і|у)/iu, '#8d6847'],
+    ['Сріблястий', /срібляст|срібн(?:ий|а|е|им|ого|ою)/iu, '#c8c6be'],
+  ] },
+  { id: 'material', choices: [
+    ['Метал', /(?<!\p{L})метал(?!ізован)/iu], ['Скло', /(?<!\p{L})скл(?:о|а|ом|я|у|і)/iu],
+    ['Кришталь', /(?<!\p{L})криштал/iu], ['Акрил', /(?<!\p{L})акрил/iu],
+    ['Алюміній', /(?<!\p{L})алюміні/iu], ['Латунь', /(?<!\p{L})латун/iu],
+    ['Кераміка', /(?<!\p{L})(?:керамі|порцелян)/iu], ['Пластик', /(?<!\p{L})пластик|ABS-пласт/iu],
+    ['Силікон', /(?<!\p{L})силікон/iu],
+  ] },
+];
 
 function searchWords(value) {
   return value.normalize('NFKC').toLocaleLowerCase('uk-UA')
@@ -60,7 +87,52 @@ function searchWords(value) {
 
 const searchableProducts = catalog.products.map(item => {
   const words = searchWords([item.title, item.description, ...item.variants.map(variant => variant.label)].join(' '));
-  return { item, text: words.join(' '), compact: words.join('') };
+  const prices = item.variants.map(variant => variant.price).filter(Number.isFinite);
+  const finish = item.description.split(/[.!?]/u).filter(sentence =>
+    /оздоблен|покритт|колір|кольору|корпус|основ/iu.test(sentence) && !/кольорова (?:RGB|підсвітка)/iu.test(sentence));
+  const sources = {
+    brand: item.title,
+    color: [item.title, ...finish, ...item.variants.map(variant => variant.label)].join(' ')
+      .replace(/(?:тепл|холодн|нейтральн)[аеий]+ біл[аеий]+|біл[аеий]+ світл[оаи]/giu, ''),
+    material: `${item.title} ${item.description}`,
+  };
+  const tags = facets.map(facet => facet.choices.filter(([, pattern]) => pattern.test(sources[facet.id])).map(([label]) => label));
+  return { item, text: words.join(' '), compact: words.join(''), tags, prices, price: prices.length ? Math.min(...prices) : null };
+});
+const prices = searchableProducts.flatMap(product => product.prices);
+const priceCeiling = Math.max(...prices);
+const priceFloor = Math.min(...prices);
+maxPrice.min = priceFloor;
+maxPrice.max = priceCeiling;
+maxPrice.value = priceCeiling;
+document.querySelector('#price-min').textContent = priceFormat.format(priceFloor);
+document.querySelector('#price-max').textContent = priceFormat.format(priceCeiling);
+
+const facetInputs = facets.map(({ id, choices }, index) => {
+  const group = document.querySelector(`#filter-${id}s`);
+  const values = new Set(searchableProducts.flatMap(product => product.tags[index]));
+  const inputs = [];
+  for (const [label,, color] of choices) {
+    if (!values.has(label)) continue;
+    const entry = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = label;
+    input.addEventListener('change', () => renderProducts());
+    entry.append(input);
+    if (color) {
+      const swatch = document.createElement('span');
+      swatch.className = 'color-swatch';
+      swatch.style.backgroundColor = color;
+      swatch.setAttribute('aria-hidden', 'true');
+      entry.append(swatch);
+    }
+    entry.append(label);
+    group.append(entry);
+    inputs.push(input);
+  }
+  group.closest('fieldset').hidden = !inputs.length;
+  return inputs;
 });
 
 const pageSize = 16;
@@ -113,23 +185,61 @@ loadMore.addEventListener('click', () => renderPage(currentPage + 1, { append: t
 function renderProducts(category = activeCategory) {
   activeCategory = category;
   const terms = searchWords(searchInput.value);
-  const limit = maxPrice.validity.valid ? maxPrice.valueAsNumber : NaN;
-  const hasPrice = Number.isFinite(limit);
-  const activeFilters = Number(category !== 'all') + Number(hasPrice);
-  filterCount.textContent = activeFilters ? ` · ${activeFilters}` : '';
-  filterCount.hidden = !activeFilters;
-  resetFilters.hidden = !activeFilters && !maxPrice.value;
+  const limit = maxPrice.valueAsNumber;
+  const hasPrice = limit < priceCeiling;
+  const checked = facetInputs.map(inputs => inputs.filter(input => input.checked));
+  const priceText = `До ${priceFormat.format(limit)}`;
+  priceValue.textContent = priceText;
+  maxPrice.setAttribute('aria-valuetext', priceText);
   clearSearch.hidden = !searchInput.value;
-  selection = searchableProducts
-    .filter(({ item, text, compact }) => (category === 'all' || item.category === category)
-      && (!hasPrice || item.variants.some(variant => Number.isFinite(variant.price) && variant.price <= limit))
+  const matches = searchableProducts
+    .filter(({ item, text, compact, tags, price }) => (category === 'all' || item.category === category)
+      && (!hasPrice || (price !== null && price <= limit))
+      && checked.every((inputs, index) => !inputs.length || inputs.some(input => tags[index].includes(input.value)))
       && terms.every(term => text.includes(term)
-        || (/\p{L}/u.test(term) && /\p{N}/u.test(term) && compact.includes(term))))
-    .map(({ item }) => item);
+        || (/\p{L}/u.test(term) && /\p{N}/u.test(term) && compact.includes(term))));
+  if (sort.value === 'name-asc') {
+    matches.sort((a, b) => nameSort.compare(a.item.title, b.item.title));
+  } else if (sort.value !== 'default') {
+    const direction = sort.value === 'price-asc' ? 1 : -1;
+    matches.sort((a, b) => (a.price === null) - (b.price === null) || direction * (a.price - b.price));
+  }
+  selection = matches.map(({ item }) => item);
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.value === category));
   }
+  const active = [];
+  if (category !== 'all') {
+    active.push({ label: visibleCategories.find(item => item.id === category).title, remove: () => { activeCategory = 'all'; } });
+  }
+  if (hasPrice) active.push({ label: priceText, remove: () => { maxPrice.value = priceCeiling; } });
+  for (const input of checked.flat()) {
+    active.push({ label: input.value, remove: () => { input.checked = false; } });
+  }
+  renderChips(active);
   renderPage(1);
+}
+
+function renderChips(active) {
+  filterCount.textContent = active.length ? ` · ${active.length}` : '';
+  filterCount.hidden = !active.length;
+  chips.hidden = !active.length;
+  resetFilters.disabled = !active.length && !searchInput.value;
+  chips.replaceChildren(...active.map(({ label, remove }, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `Прибрати фільтр: ${label}`);
+    const cross = document.createElement('span');
+    cross.setAttribute('aria-hidden', 'true');
+    cross.textContent = '×';
+    button.append(label, cross);
+    button.addEventListener('click', () => {
+      remove();
+      renderProducts();
+      (chips.children[Math.min(index, chips.children.length - 1)] ?? status).focus();
+    });
+    return button;
+  }));
 }
 
 function renderPage(page, { append = false, focus = false } = {}) {
@@ -238,12 +348,16 @@ document.querySelector('#show-filtered').addEventListener('click', () => {
   status.scrollIntoView({ block: 'nearest' });
 });
 maxPrice.addEventListener('input', () => renderProducts());
+sort.addEventListener('change', () => renderProducts());
 resetFilters.addEventListener('click', () => {
-  maxPrice.value = '';
+  maxPrice.value = priceCeiling;
+  searchInput.value = '';
+  for (const input of facetInputs.flat()) input.checked = false;
   filters.querySelector('[value=all]').focus({ preventScroll: true });
   renderProducts('all');
 });
 searchForm.hidden = false;
+sort.closest('.catalog-toolbar').hidden = false;
 searchForm.addEventListener('submit', event => event.preventDefault());
 searchInput.addEventListener('input', () => renderProducts());
 clearSearch.addEventListener('click', () => {
