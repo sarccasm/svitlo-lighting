@@ -48,6 +48,10 @@ const categoryList = document.querySelector('#category-list');
 const searchForm = document.querySelector('#catalog-search');
 const searchInput = document.querySelector('#product-search');
 const clearSearch = document.querySelector('#clear-search');
+const filterToggle = document.querySelector('#toggle-filters');
+const filterCount = document.querySelector('#filter-count');
+const maxPrice = document.querySelector('#max-price');
+const resetFilters = document.querySelector('#reset-filters');
 
 function searchWords(value) {
   return value.normalize('NFKC').toLocaleLowerCase('uk-UA')
@@ -66,7 +70,6 @@ const pageNav = document.querySelector('#product-pages');
 let selection = catalog.products;
 let currentPage = 1;
 let activeCategory = 'all';
-let searching = false;
 
 function renderPagination(pageCount) {
   pagination.hidden = pageCount <= 1;
@@ -107,24 +110,29 @@ function renderPagination(pageCount) {
 
 loadMore.addEventListener('click', () => renderPage(currentPage + 1, { append: true, focus: true }));
 
-function renderProducts(category = activeCategory, announce = false) {
+function renderProducts(category = activeCategory) {
   activeCategory = category;
   const terms = searchWords(searchInput.value);
-  searching = terms.length > 0;
+  const limit = maxPrice.validity.valid ? maxPrice.valueAsNumber : NaN;
+  const hasPrice = Number.isFinite(limit);
+  const activeFilters = Number(category !== 'all') + Number(hasPrice);
+  filterCount.textContent = activeFilters ? ` · ${activeFilters}` : '';
+  filterCount.hidden = !activeFilters;
+  resetFilters.hidden = !activeFilters && !maxPrice.value;
   clearSearch.hidden = !searchInput.value;
-  status.classList.toggle('sr-only', !searching);
   selection = searchableProducts
     .filter(({ item, text, compact }) => (category === 'all' || item.category === category)
+      && (!hasPrice || item.variants.some(variant => Number.isFinite(variant.price) && variant.price <= limit))
       && terms.every(term => text.includes(term)
         || (/\p{L}/u.test(term) && /\p{N}/u.test(term) && compact.includes(term))))
     .map(({ item }) => item);
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.value === category));
   }
-  renderPage(1, { announce });
+  renderPage(1);
 }
 
-function renderPage(page, { append = false, focus = false, announce = true } = {}) {
+function renderPage(page, { append = false, focus = false } = {}) {
   const pageCount = Math.ceil(selection.length / pageSize);
   currentPage = Math.min(page, Math.max(1, pageCount));
   const start = (currentPage - 1) * pageSize;
@@ -174,27 +182,10 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
   if (!cards.length) {
     const empty = document.createElement('p');
     empty.className = 'catalog-empty';
-    if (searching) {
-      empty.textContent = activeCategory === 'all'
-        ? 'Товарів за цим запитом немає. Спробуйте ввести частину назви або моделі.'
-        : 'Товарів за цим запитом немає. Спробуйте іншу назву або виберіть «Усі типи».';
-    } else {
-      empty.textContent = 'Про моделі цієї категорії запитайте в Instagram.';
-      const contact = document.createElement('a');
-      contact.className = 'text-link';
-      contact.href = 'https://www.instagram.com/svitlo.lighting/';
-      contact.textContent = 'Відкрити профіль';
-      empty.append(' ', contact);
-    }
+    empty.textContent = 'Товарів за цим запитом немає. Спробуйте змінити пошук або фільтри.';
     products.append(empty);
   }
-  if (searching) {
-    status.textContent = `Знайдено: ${selection.length}${pageCount > 1 ? `. Сторінка ${currentPage} з ${pageCount}.` : ''}`;
-  } else if (announce) {
-    status.textContent = pageCount
-      ? `Сторінка ${currentPage} з ${pageCount}. Показано ${products.children.length} із ${selection.length} товарів.`
-      : 'У цій категорії поки немає карток.';
-  }
+  status.textContent = `Знайдено: ${selection.length}${pageCount > 1 ? ` · Сторінка ${currentPage} з ${pageCount}` : ''}`;
   if (focus && cards.length) {
     const target = cards[0].querySelector('h3');
     target.tabIndex = -1;
@@ -204,8 +195,11 @@ function renderPage(page, { append = false, focus = false, announce = true } = {
   }
 }
 
-const visibleCategories = catalog.categories.filter(category =>
-  catalog.products.some(product => product.category === category.id));
+const categoryCounts = new Map([['all', catalog.products.length]]);
+for (const product of catalog.products) {
+  categoryCounts.set(product.category, (categoryCounts.get(product.category) ?? 0) + 1);
+}
+const visibleCategories = catalog.categories.filter(category => categoryCounts.has(category.id));
 
 for (const [index, category] of visibleCategories.entries()) {
   const link = document.createElement('a');
@@ -216,7 +210,7 @@ for (const [index, category] of visibleCategories.entries()) {
   const image = photo(category.image ? category : catalog.products.find(product => product.category === category.id));
   image.alt = '';
   link.append(image, title);
-  link.addEventListener('click', () => renderProducts(category.id, true));
+  link.addEventListener('click', () => renderProducts(category.id));
   observe(link, index);
   categoryList.append(link);
 }
@@ -225,18 +219,37 @@ for (const category of [{ id: 'all', title: 'Усі типи' }, ...visibleCateg
   const button = document.createElement('button');
   button.type = 'button';
   button.value = category.id;
-  button.textContent = category.title;
-  button.addEventListener('click', () => renderProducts(category.id, true));
+  const count = document.createElement('span');
+  count.className = 'category-count';
+  count.textContent = categoryCounts.get(category.id);
+  count.setAttribute('aria-hidden', 'true');
+  button.append(category.title, count);
+  button.addEventListener('click', () => renderProducts(category.id));
   filters.append(button);
 }
-filters.hidden = false;
+filterToggle.closest('.catalog-refine').hidden = false;
+filterToggle.addEventListener('click', () => {
+  const open = filterToggle.getAttribute('aria-expanded') === 'true';
+  filterToggle.setAttribute('aria-expanded', String(!open));
+});
+document.querySelector('#show-filtered').addEventListener('click', () => {
+  filterToggle.setAttribute('aria-expanded', 'false');
+  status.focus({ preventScroll: true });
+  status.scrollIntoView({ block: 'nearest' });
+});
+maxPrice.addEventListener('input', () => renderProducts());
+resetFilters.addEventListener('click', () => {
+  maxPrice.value = '';
+  filters.querySelector('[value=all]').focus({ preventScroll: true });
+  renderProducts('all');
+});
 searchForm.hidden = false;
 searchForm.addEventListener('submit', event => event.preventDefault());
-searchInput.addEventListener('input', () => renderProducts(activeCategory, true));
+searchInput.addEventListener('input', () => renderProducts());
 clearSearch.addEventListener('click', () => {
   searchInput.value = '';
   searchInput.focus();
-  renderProducts(activeCategory, true);
+  renderProducts();
 });
 renderProducts();
 

@@ -9,10 +9,10 @@
   <meta property="og:title" content="Svitlo Lighting — світильники в Чернівцях">
   <meta property="og:description" content="Світло, що змінює простір. Люстри, бра та ідеї освітлення для інтер’єру.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=single-variant-choice">
+  <link rel="stylesheet" href="styles.css?v=catalog-sidebar">
   <script defer src="catalog.js?v=catalog-photos"></script>
   <script defer src="order.js?v=single-variant-choice"></script>
-  <script defer src="site.js?v=single-variant-choice"></script>
+  <script defer src="site.js?v=catalog-sidebar"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">До основного вмісту</a>
@@ -21,14 +21,19 @@
       <a class="brand" href="#top" aria-label="Svitlo Lighting, на початок"><img src="assets/mark.svg" width="35" height="35" alt=""><span>SVITLO<small>LIGHTING</small></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" hidden>Меню</button>
       <nav id="nav" aria-label="Основна навігація">
-        <a href="#featured">Каталог</a>
+        <a href="#featured">Каталог товарів</a>
         <a href="#inspiration">Натхнення</a>
         <a href="#showroom">Шоурум</a>
+        <a class="mobile-consultation" href="#consultation">Консультація</a>
         <a class="mobile-instagram" href="https://www.instagram.com/svitlo.lighting/">Instagram</a>
       </nav>
       <div class="header-actions">
         <a class="instagram" href="https://www.instagram.com/svitlo.lighting/" aria-label="Svitlo Lighting в Instagram"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg></a>
-        <a class="button button-outline" href="#consultation">Консультація</a>
+        <a class="button button-outline header-consultation" href="#consultation">Консультація</a>
+        <button class="button button-outline header-cart" id="open-order" type="button" aria-haspopup="dialog" aria-controls="order-dialog" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
+          <span class="cart-label">Кошик</span><span class="cart-count" id="order-count">0</span>
+        </button>
       </div>
     </div>
   </header>
@@ -62,22 +67,40 @@
     </section>
 
     <section class="shell section-pad featured" id="featured" aria-labelledby="featured-title">
-      <header class="section-title" data-reveal><div><p class="eyebrow"><span></span> Каталог</p><h2 id="featured-title">Світильники <em>з характером</em></h2></div><p>Моделі з Instagram Svitlo Lighting. Ціни наведено за дописами, актуальність і наявність уточнюйте в шоурумі.</p></header>
-      <button class="button button-outline" id="open-order" type="button" hidden>Кошик (<span id="order-count">0</span>)</button>
+      <header class="section-title" data-reveal><h2 id="featured-title">Каталог <em>товарів</em></h2><p>Ціни наведено за дописами в Instagram. Актуальність цін і наявність уточнюйте в шоурумі.</p></header>
       <p class="sr-only" id="cart-status" role="status"></p>
-      <form class="catalog-search" id="catalog-search" role="search" aria-label="Пошук у каталозі" hidden>
-        <label for="product-search">Пошук за назвою або моделлю</label>
-        <div class="catalog-search-controls">
-          <input type="search" id="product-search" placeholder="Наприклад, HAVANA або люстра" autocomplete="off" autocapitalize="none" spellcheck="false" aria-controls="product-list">
-          <button class="button button-outline" type="button" id="clear-search" aria-label="Очистити пошук" hidden>Очистити</button>
+      <div class="catalog-layout">
+        <form class="catalog-search" id="catalog-search" role="search" aria-label="Пошук у каталозі" hidden>
+          <label for="product-search">Пошук за назвою або моделлю</label>
+          <div class="catalog-search-controls">
+            <input type="search" id="product-search" placeholder="Наприклад, HAVANA або люстра" autocomplete="off" autocapitalize="none" spellcheck="false" aria-controls="product-list">
+            <button class="button button-outline" type="button" id="clear-search" aria-label="Очистити пошук" hidden>Очистити</button>
+          </div>
+        </form>
+        <div class="catalog-refine" hidden>
+          <button class="button button-outline" id="toggle-filters" type="button" aria-controls="catalog-filters" aria-expanded="false">Фільтри<span id="filter-count" hidden></span></button>
+          <aside class="catalog-filters" id="catalog-filters" aria-label="Фільтри каталогу">
+            <h3 id="filter-heading">Категорії</h3>
+            <div id="filters" class="filters" role="group" aria-labelledby="filter-heading"></div>
+            <div class="catalog-price">
+              <label for="max-price">Максимальна ціна</label>
+              <div class="catalog-price-input">
+                <input id="max-price" type="number" min="0" step="any" inputmode="decimal" placeholder="Будь-яка" aria-describedby="price-unit">
+                <span id="price-unit">грн</span>
+              </div>
+            </div>
+            <button class="text-link" id="reset-filters" type="button" hidden>Скинути фільтри</button>
+            <button class="button button-dark" id="show-filtered" type="button">Показати товари</button>
+          </aside>
         </div>
-      </form>
-      <div id="filters" class="filters" role="group" aria-label="Фільтрувати світильники за типом" hidden></div>
-      <p class="catalog-status sr-only" id="product-status" role="status"></p>
-      <div class="product-grid" id="product-list"></div>
-      <div class="catalog-pagination" id="catalog-pagination" hidden>
-        <button class="button button-dark" id="load-more" type="button" aria-controls="product-list">Показати ще</button>
-        <nav id="product-pages" aria-label="Сторінки каталогу"></nav>
+        <div class="catalog-results">
+          <p class="catalog-status" id="product-status" role="status" tabindex="-1"></p>
+          <div class="product-grid" id="product-list"></div>
+          <div class="catalog-pagination" id="catalog-pagination" hidden>
+            <button class="button button-dark" id="load-more" type="button" aria-controls="product-list">Показати ще</button>
+            <nav id="product-pages" aria-label="Сторінки каталогу"></nav>
+          </div>
+        </div>
       </div>
       <noscript><a class="text-link" href="#consultation">Запитати про світильники</a></noscript>
     </section>
