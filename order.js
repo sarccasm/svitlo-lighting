@@ -25,7 +25,14 @@ const order = (() => {
   const bankDetails = document.querySelector('#bank-details');
   const bankStatus = document.querySelector('#bank-status');
   const checkoutStatus = document.querySelector('#checkout-status');
+  const publicOrders = document.body.hasAttribute('data-public-orders');
+  const received = document.querySelector('#order-received');
+  let submitting = false;
   let lastTestSubmission;
+  if (publicOrders) {
+    document.querySelector('.order-test-note').textContent = 'Магазин використає контактні дані й адресу доставки, щоб підтвердити та виконати ваше замовлення.';
+    form.querySelector('[type="submit"]').textContent = 'Оформити замовлення';
+  }
   const closeOrder = document.querySelector('#close-order');
   const bankConsent = form.elements.showBank;
   const bank = {
@@ -101,13 +108,14 @@ const order = (() => {
   form.addEventListener('input', resetCheckoutStatus);
 
   function resetCheckoutStatus() {
-    const notice = 'Онлайн-надсилання замовлень ще готуємо.';
+    const notice = publicOrders ? 'Магазин зв’яжеться з вами, щоб підтвердити наявність, суму й доставку.' : 'Онлайн-надсилання замовлень ще готуємо.';
     if (checkoutStatus.textContent !== notice) checkoutStatus.textContent = notice;
   }
+  if (publicOrders) resetCheckoutStatus();
 
   function refresh() {
     count.textContent = [...cart.values()].reduce((sum, line) => sum + line.quantity, 0);
-    document.querySelector('#order-empty').hidden = cart.size > 0;
+    document.querySelector('#order-empty').hidden = cart.size > 0 || !received.hidden;
     form.hidden = !cart.size;
     items.replaceChildren();
     let total = 0;
@@ -154,6 +162,7 @@ const order = (() => {
     dialog.showModal();
   });
   closeOrder.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('cancel', event => { if (submitting) event.preventDefault(); });
   dialog.addEventListener('close', () => {
     deliveryLookup.close();
     (lastTrigger.isConnected ? lastTrigger : opener).focus();
@@ -180,7 +189,7 @@ const order = (() => {
   form.addEventListener('change', validateCheckoutFields);
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!cart.size) return;
+    if (!cart.size || submitting) return;
     validateCheckoutFields();
     if (!form.reportValidity()) return;
     if ([...cart.values()].some(({ post, index, quantity }) => !cartLine(post, index, quantity))) {
@@ -198,7 +207,10 @@ const order = (() => {
       const contents = JSON.stringify(payload);
       if (lastTestSubmission?.contents !== contents) lastTestSubmission = { contents, id: crypto.randomUUID() };
       submit.disabled = true;
-      checkoutStatus.textContent = 'Сервер перевіряє тестове замовлення…';
+      submitting = true;
+      closeOrder.disabled = true;
+      form.inert = true;
+      checkoutStatus.textContent = publicOrders ? 'Надсилаємо замовлення…' : 'Сервер перевіряє тестове замовлення…';
       try {
         const response = await fetch('/api/test-order', {
           method: 'POST',
@@ -206,12 +218,26 @@ const order = (() => {
           body: JSON.stringify({ ...payload, requestId: lastTestSubmission.id }),
         });
         const result = await response.json();
+        if (publicOrders && response.ok && result.test === false && result.emailAccepted) {
+          received.textContent = `Замовлення надіслано. Сума товарів — ${format(result.totalCents / 100)}. Магазин зв’яжеться з вами для підтвердження.`;
+          received.hidden = false;
+          cart.clear();
+          form.reset();
+          updateDelivery();
+          lastTestSubmission = undefined;
+          refresh();
+          received.focus();
+          return;
+        }
         checkoutStatus.textContent = response.ok && result.test === true
           ? `Сервер підтвердив тестову суму ${format(result.totalCents / 100)}. ${result.emailAccepted ? 'Поштовий сервіс прийняв тестовий лист.' : 'Надсилання пошти вимкнене.'} Оплату не проведено.`
           : result.error || 'Сервер не підтвердив замовлення.';
       } catch {
-        checkoutStatus.textContent = 'Тестовий сервер недоступний. Дані залишилися у формі.';
+        checkoutStatus.textContent = 'Сервер недоступний. Дані залишилися у формі.';
       } finally {
+        submitting = false;
+        closeOrder.disabled = false;
+        form.inert = false;
         submit.disabled = false;
       }
       return;
@@ -280,6 +306,7 @@ const order = (() => {
           return;
         }
         cart.set(key, { post: product.post, index: variantIndex, quantity: existing + requested });
+        received.hidden = true;
         resetPaymentPreview();
         resetCheckoutStatus();
         refresh();

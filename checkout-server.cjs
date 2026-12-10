@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const vm = require('node:vm');
-const { timingSafeEqual, createHash } = require('node:crypto');
+const { timingSafeEqual, createHash, createHmac } = require('node:crypto');
 const digest = value => createHash('sha256').update(value).digest();
 const recipient = 'a.fivko@gmail.com';
 
@@ -63,8 +63,14 @@ function validateOrder(payload, products) {
   return { test: true, currency: 'UAH', items, totalCents };
 }
 
-async function createServer({ password, mailKey, sendFetch = fetch } = {}) {
-  const expectedAuth = password && digest('Basic ' + Buffer.from(`test:${password}`).toString('base64'));
+async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, publicOrderOrigin, sendFetch = fetch } = {}) {
+  if (orderMailUrl && (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(orderMailUrl) ||
+      typeof orderMailSecret !== 'string' || orderMailSecret.length < 32)) throw new Error('Invalid order mail configuration');
+  const publicOrders = Boolean(publicOrderOrigin);
+  if (publicOrders && !mailKey && !orderMailUrl) throw new Error('Public orders require an email transport');
+  const expectedAuth = !publicOrders && password && digest('Basic ' + Buffer.from(`test:${password}`).toString('base64'));
+  let windowStart = 0;
+  let recentRequests = 0;
   const source = await fs.readFile(path.join(__dirname, 'catalog.js'), 'utf8');
   const products = new Map(vm.runInNewContext(`${source}\n;catalog.products`, {}, { timeout: 1000 })
     .map(product => [product.post, product]));
@@ -84,6 +90,7 @@ async function createServer({ password, mailKey, sendFetch = fetch } = {}) {
     if (url.pathname === '/api/test-order') {
       if (req.method !== 'POST') return send(405, { error: 'Потрібен POST.' });
       if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) return send(415, { error: 'Потрібен JSON.' });
+      if (publicOrders && req.headers.origin !== publicOrderOrigin) return send(403, { error: 'Відкрийте форму магазину.' });
       try {
         const chunks = [];
         let size = 0;
@@ -97,33 +104,59 @@ async function createServer({ password, mailKey, sendFetch = fetch } = {}) {
         }
         const payload = JSON.parse(Buffer.concat(chunks).toString('utf8'));
         const result = validateOrder(payload, products);
-        if (!mailKey) return send(200, result);
+        result.test = !publicOrders;
+        if (!mailKey && !orderMailUrl) return send(200, result);
         if (!/^[0-9a-f-]{36}$/i.test(payload.requestId ?? '')) return send(400, { error: 'Повторіть оформлення з форми.' });
         const customer = payload.details;
+        if (publicOrders) {
+          const now = Date.now();
+          if (now - windowStart >= 60000) { windowStart = now; recentRequests = 0; }
+          if (++recentRequests > 10) return send(429, { error: 'Забагато заявок. Спробуйте за хвилину.' });
+        }
+        const delivery = {
+          pickup: 'Самовивіз', branch: 'Нова пошта · у відділення', courier: 'Нова пошта · кур’єром',
+        }[customer.delivery];
+        const location = {
+          pickup: [], branch: [customer.city, customer.branch], courier: [customer.city, customer.address],
+        }[customer.delivery];
         const lines = result.items.map(item => `${item.title} ${item.variant} × ${item.quantity} — ${(item.subtotalCents / 100).toFixed(2)} грн`);
         const body = {
           from: 'Svitlo Lighting <onboarding@resend.dev>',
           to: [recipient],
-          subject: 'Тестове замовлення Svitlo Lighting',
+          subject: publicOrders ? 'Нове замовлення Svitlo Lighting' : 'Тестове замовлення Svitlo Lighting',
           text: [
-            'Тестове замовлення. Оплату не проведено.', ...lines,
+            publicOrders ? 'Нова заявка. Підтвердіть наявність і суму покупцю.' : 'Тестове замовлення. Оплату не проведено.',
+            `Номер заявки: ${payload.requestId}`, ...lines,
             `Сума: ${(result.totalCents / 100).toFixed(2)} грн`,
             `Покупець: ${customer.name.trim()} ${customer.surname.trim()}`,
             `Телефон: ${customer.phone.trim()}`,
-            `Доставка: ${customer.delivery}, ${[customer.city, customer.branch, customer.address].filter(value => typeof value === 'string' && value.trim()).join(', ')}`,
-            `Спосіб оплати для тесту: ${customer.payment}`,
+            `Доставка: ${[delivery, ...location].map(value => value.trim()).join(', ')}`,
+            `Оплата: ${customer.payment === 'receipt' ? 'при отриманні' : 'за реквізитами після підтвердження'}`,
             typeof customer.comment === 'string' ? customer.comment.slice(0, 500) : '',
           ].filter(Boolean).join('\n'),
         };
         try {
-          const mail = await sendFetch('https://api.resend.com/emails', {
+          if (orderMailUrl) {
+            const timestamp = Date.now();
+            const message = body.text;
+            const signature = createHmac('sha256', orderMailSecret)
+              .update(JSON.stringify([payload.requestId, timestamp, message])).digest('hex');
+            const mail = await sendFetch(orderMailUrl, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ requestId: payload.requestId, timestamp, message, signature }),
+              signal: AbortSignal.timeout(15000),
+            });
+            if (!mail.ok || (await mail.json()).ok !== true) throw new Error('Email rejected');
+          } else {
+            const mail = await sendFetch('https://api.resend.com/emails', {
             method: 'POST',
             headers: { Authorization: `Bearer ${mailKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': payload.requestId },
             body: JSON.stringify(body), signal: AbortSignal.timeout(12000),
-          });
-          if (!mail.ok || !(await mail.json()).id) throw new Error('Email rejected');
+            });
+            if (!mail.ok || !(await mail.json()).id) throw new Error('Email rejected');
+          }
         } catch {
-          return send(502, { error: 'Суму перевірено. Не вдалося підтвердити надсилання тестового листа.' });
+          return send(502, { error: 'Суму перевірено. Не вдалося підтвердити надсилання замовлення.' });
         }
         return send(200, { ...result, emailAccepted: true });
       } catch (error) {
@@ -136,8 +169,11 @@ async function createServer({ password, mailKey, sendFetch = fetch } = {}) {
     }
     try {
       let content = await fs.readFile(path.join(__dirname, name));
-      if (name === 'index.html') content = content.toString().replace('<body id="top">', '<body id="top" data-test-order-api>');
-      res.writeHead(200, { 'Content-Type': types[path.extname(name)], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+      if (name === 'index.html') content = content.toString().replace('<body id="top">', publicOrders
+        ? '<body id="top" data-test-order-api data-public-orders>' : '<body id="top" data-test-order-api>');
+      const headers = { 'Content-Type': types[path.extname(name)], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
+      if (!publicOrders) headers['X-Robots-Tag'] = 'noindex, nofollow';
+      res.writeHead(200, headers);
       res.end(content);
     } catch {
       send(404, { error: 'Сторінку не знайдено.' });
@@ -149,11 +185,19 @@ module.exports = { createServer };
 if (require.main === module) {
   const hosted = process.env.RENDER === 'true';
   const password = process.env.TEST_SITE_PASSWORD;
+  const publicOrders = hosted && process.env.PUBLIC_ORDERS === 'true';
+  if (publicOrders && !process.env.RENDER_EXTERNAL_URL) throw new Error('Missing public checkout URL');
   if (hosted && (!password || password.length < 16)) {
     console.error('Set TEST_SITE_PASSWORD (at least 16 characters).');
     process.exit(1);
   }
-  createServer({ password, mailKey: hosted ? process.env.RESEND_API_KEY : undefined }).then(server => server.listen(hosted ? Number(process.env.PORT || 10000) : 4173, hosted ? '0.0.0.0' : '127.0.0.1', () => {
+  createServer({
+    password,
+    mailKey: hosted ? process.env.RESEND_API_KEY : undefined,
+    orderMailUrl: hosted ? process.env.ORDER_MAIL_URL : undefined,
+    orderMailSecret: hosted ? process.env.ORDER_MAIL_SECRET : undefined,
+    publicOrderOrigin: publicOrders ? new URL(process.env.RENDER_EXTERNAL_URL).origin : undefined,
+  }).then(server => server.listen(hosted ? Number(process.env.PORT || 10000) : 4173, hosted ? '0.0.0.0' : '127.0.0.1', () => {
     console.log('Svitlo Lighting test checkout ready');
   })).catch(error => { console.error(error.message); process.exitCode = 1; });
 }
