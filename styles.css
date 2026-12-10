@@ -282,6 +282,8 @@ address{font-style:normal;font-size:1.2rem}
 .bank-details dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .bank-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bank-actions .button{min-height:44px;padding-inline:9px}
+.bank-details .bank-followup{margin-top:12px}
+.bank-details .text-link{font-size:.9rem}
 #bank-status:not(:empty){margin-top:8px}
 .order-items{list-style:none;padding:0}
 .order-items li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}

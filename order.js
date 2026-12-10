@@ -11,9 +11,19 @@ const order = (() => {
   const bankDetails = document.querySelector('#bank-details');
   const bankStatus = document.querySelector('#bank-status');
   const checkoutStatus = document.querySelector('#checkout-status');
+  const confirmation = document.querySelector('#checkout-confirmation');
+  const submitOrder = form.querySelector('button[type=submit]');
+  const closeOrder = document.querySelector('#close-order');
+  const checkoutFields = form.querySelector('.checkout-fields');
   const bankConsent = form.elements.showBank;
-  const bank = { recipient: '', iban: '', purposePrefix: 'Оплата за замовлення Svitlo Lighting №' };
-  const bankReady = Boolean(bank.recipient && bank.iban);
+  const bank = {
+    recipient: 'ФОП МЕЛЬНИЧУК ВІКТОР ВОЛОДИМИРОВИЧ',
+    iban: 'UA983052990000026003011811095',
+    taxId: '3097922758',
+    purpose: 'оплата за товар',
+  };
+  // Public Web3Forms form identifier for the verified test inbox.
+  const orderAccessKey = '';
   const money = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2 });
   const format = amount => `${money.format(amount)} грн`;
   const variantText = ({ label, price }) => {
@@ -22,8 +32,8 @@ const order = (() => {
   };
   let lastTrigger = opener;
   let reference = '';
+  let sending = false;
   const orderReference = () => reference ||= crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
-  const paymentPurpose = () => `${bank.purposePrefix}${orderReference()}`;
 
   function updateDelivery() {
     deliveryLookup.close();
@@ -45,7 +55,6 @@ const order = (() => {
     if (!usesBank) bankConsent.checked = false;
     bankDetails.hidden = !usesBank || !bankConsent.checked;
     bankStatus.textContent = '';
-    if (!bankDetails.hidden) document.querySelector('#bank-purpose').textContent = paymentPurpose();
   }
 
   function resetPaymentPreview() {
@@ -54,20 +63,18 @@ const order = (() => {
     updatePayment();
   }
 
-  document.querySelector('#bank-note').textContent = bankReady
-    ? 'Переказуйте після того, як магазин підтвердить наявність і суму замовлення.'
-    : 'Реквізити ще не підключено. Призначення нижче показано для тесту.';
-  document.querySelector('#bank-recipient').textContent = bankReady ? bank.recipient : 'Не налаштовано';
-  document.querySelector('#bank-iban').textContent = bankReady ? bank.iban : 'Не налаштовано';
-  const copyIban = document.querySelector('#copy-iban');
-  copyIban.hidden = !bankReady;
-  for (const [button, getText] of [
-    [copyIban, () => bank.iban],
-    [document.querySelector('#copy-purpose'), paymentPurpose],
+  for (const [id, value] of [
+    ['bank-recipient', bank.recipient], ['bank-iban', bank.iban],
+    ['bank-tax-id', bank.taxId], ['bank-purpose', bank.purpose],
   ]) {
-    button.addEventListener('click', async () => {
+    document.getElementById(id).textContent = value;
+  }
+  for (const [id, value] of [
+    ['copy-iban', bank.iban], ['copy-tax-id', bank.taxId], ['copy-purpose', bank.purpose],
+  ]) {
+    document.getElementById(id).addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(getText());
+        await navigator.clipboard.writeText(value);
         bankStatus.textContent = 'Скопійовано.';
       } catch {
         bankStatus.textContent = 'Виділіть текст і скопіюйте вручну.';
@@ -83,13 +90,25 @@ const order = (() => {
   form.addEventListener('input', resetCheckoutStatus);
 
   function resetCheckoutStatus() {
-    const notice = 'Онлайн-надсилання замовлень ще готуємо.';
+    if (sending) return;
+    const notice = orderAccessKey ? 'Тестову заявку буде передано на пошту через Web3Forms.' : 'Онлайн-надсилання замовлень ще готуємо.';
     if (checkoutStatus.textContent !== notice) checkoutStatus.textContent = notice;
+  }
+  resetCheckoutStatus();
+  if (orderAccessKey) submitOrder.textContent = 'Надіслати тестове замовлення';
+
+  function setSending(pending) {
+    sending = pending;
+    submitOrder.disabled = pending;
+    submitOrder.textContent = pending ? 'Надсилаємо…' : 'Надіслати тестове замовлення';
+    closeOrder.disabled = pending;
+    checkoutFields.inert = pending;
+    items.inert = pending;
   }
 
   function refresh() {
     count.textContent = [...cart.values()].reduce((sum, line) => sum + line.quantity, 0);
-    document.querySelector('#order-empty').hidden = cart.size > 0;
+    document.querySelector('#order-empty').hidden = cart.size > 0 || !confirmation.hidden;
     form.hidden = !cart.size;
     items.replaceChildren();
     let total = 0;
@@ -132,15 +151,69 @@ const order = (() => {
     refresh();
     dialog.showModal();
   });
-  document.querySelector('#close-order').addEventListener('click', () => dialog.close());
+  closeOrder.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('cancel', event => {
+    if (sending) event.preventDefault();
+  });
   dialog.addEventListener('close', () => {
     deliveryLookup.close();
     (lastTrigger.isConnected ? lastTrigger : opener).focus();
   });
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!cart.size) return;
-    checkoutStatus.textContent = 'Дані перевірено. Замовлення не надіслано, бо онлайн-надсилання ще готуємо.';
+    if (!cart.size || sending) return;
+    if (!orderAccessKey) {
+      checkoutStatus.textContent = 'Дані перевірено. Замовлення не надіслано, бо онлайн-надсилання ще готуємо.';
+      return;
+    }
+    const details = new FormData(form);
+    const chosenLabel = name => form.querySelector(`[name="${name}"]:checked`).labels[0].textContent.trim();
+    const location = [details.get('city'), details.get('branch'), details.get('address')]
+      .map(value => value?.trim()).filter(Boolean);
+    const reference = orderReference();
+    const message = [
+      'Тестова заявка Svitlo Lighting.',
+      summary.value,
+      `Покупець: ${details.get('name').trim()} ${details.get('surname').trim()}`,
+      `Телефон: ${details.get('phone').trim()}`,
+      `Доставка: ${[chosenLabel('delivery'), ...location].join(', ')}`,
+      `Оплата: ${chosenLabel('payment')}`,
+      details.get('payment') === 'iban' ? `Призначення платежу: ${bank.purpose}` : '',
+      details.get('comment').trim() ? `Коментар: ${details.get('comment').trim()}` : '',
+    ].filter(Boolean).join('\n\n');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    setSending(true);
+    checkoutStatus.textContent = 'Надсилаємо тестове замовлення…';
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: orderAccessKey,
+          subject: `Тестове замовлення Svitlo Lighting №${reference}`,
+          from_name: 'Svitlo Lighting',
+          message,
+          botcheck: details.has('botcheck'),
+        }),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error('Submission was not accepted');
+      cart.clear();
+      form.reset();
+      updateDelivery();
+      resetPaymentPreview();
+      confirmation.textContent = `Тестове замовлення №${reference} надіслано.`;
+      confirmation.hidden = false;
+      refresh();
+      confirmation.focus();
+    } catch {
+      checkoutStatus.textContent = 'Не вдалося підтвердити надсилання. Дані збережено у формі. Спробуйте ще раз.';
+    } finally {
+      clearTimeout(timer);
+      setSending(false);
+    }
   });
 
   return {
@@ -194,6 +267,7 @@ const order = (() => {
         event.preventDefault();
         const variantIndex = Number(variant?.value ?? 0);
         const key = `${product.post}:${variantIndex}`;
+        confirmation.hidden = true;
         const existing = cart.get(key)?.quantity ?? 0;
         cart.set(key, { title: product.title, variant: variants[variantIndex], quantity: Math.min(99, existing + quantity.valueAsNumber) });
         resetPaymentPreview();
