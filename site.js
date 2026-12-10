@@ -257,7 +257,30 @@ function renderPage(page, { append = false, focus = false } = {}) {
       frame.style.setProperty('--photo-position', position);
       frame.style.setProperty('--photo-scale', scale);
     }
-    frame.append(photo(example));
+    const image = photo(example);
+    frame.append(image);
+    if (example.additionalPhotos?.length) {
+      const photos = [example, ...example.additionalPhotos];
+      const controls = document.createElement('div');
+      controls.className = 'product-photos';
+      controls.setAttribute('role', 'group');
+      controls.setAttribute('aria-label', `Фото — ${example.title}`);
+      for (const [index, picture] of photos.entries()) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = index + 1;
+        button.setAttribute('aria-label', `Фото ${index + 1} з ${photos.length}: ${picture.alt}`);
+        button.setAttribute('aria-pressed', String(index === 0));
+        button.addEventListener('click', () => {
+          image.src = `assets/${picture.image}`;
+          image.alt = picture.alt;
+          controls.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+          button.setAttribute('aria-pressed', 'true');
+        });
+        controls.append(button);
+      }
+      frame.append(controls);
+    }
     const copy = document.createElement('div');
     copy.className = 'product-copy';
     const title = document.createElement('h3');
