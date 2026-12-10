@@ -1,0 +1,159 @@
+const http = require('node:http');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const vm = require('node:vm');
+const { timingSafeEqual, createHash } = require('node:crypto');
+const digest = value => createHash('sha256').update(value).digest();
+const recipient = 'a.fivko@gmail.com';
+
+const files = new Set(['index.html', 'catalog.js', 'order.js', 'delivery.js', 'site.js', 'styles.css']);
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+
+function validateOrder(payload, products) {
+  if (!payload || !Array.isArray(payload.items) || !payload.items.length || payload.items.length > 100) {
+    throw new Error('Додайте від 1 до 100 різних позицій.');
+  }
+  const seen = new Set();
+  const items = payload.items.map(line => {
+    const { post, index, quantity } = line ?? {};
+    const product = products.get(post);
+    if (!Number.isInteger(index) || index < 0 || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+      throw new Error('Перевірте варіант і кількість. Дозволено від 1 до 99 одиниць.');
+    }
+    const variant = product?.variants[index];
+    if (!variant) throw new Error('Цього товару або варіанта немає в каталозі.');
+    const key = `${post}:${index}`;
+    if (seen.has(key)) throw new Error('Кожен варіант товару має бути в кошику один раз.');
+    seen.add(key);
+    const unitCents = Math.round(variant.price * 100);
+    if (!Number.isFinite(variant.price) || unitCents <= 0 || !Number.isSafeInteger(unitCents * quantity)) {
+      throw new Error('Ціну одного з товарів потрібно уточнити в магазині.');
+    }
+    return { title: product.title, variant: variant.label, quantity, unitCents, subtotalCents: unitCents * quantity };
+  });
+  const totalCents = items.reduce((sum, line) => sum + line.subtotalCents, 0);
+  if (!Number.isSafeInteger(totalCents)) throw new Error('Перевірте суму замовлення.');
+
+  const details = payload.details ?? {};
+  const field = (key, max) => {
+    if (typeof details[key] !== 'string' || !details[key].trim() || details[key].length > max) {
+      throw new Error('Перевірте контактні дані та поля доставки.');
+    }
+    return details[key].trim();
+  };
+  field('name', 80);
+  field('surname', 80);
+  const phone = field('phone', 25);
+  const digits = phone.replace(/[^0-9]/g, '');
+  if (!/^\+?[0-9(). -]+$/.test(phone) || !/^(?:380|0)[0-9]{9}$/.test(digits) ||
+      (phone.startsWith('+') && !digits.startsWith('380'))) throw new Error('Перевірте номер телефону.');
+  const delivery = field('delivery', 10);
+  if (!['pickup', 'branch', 'courier'].includes(delivery) || !['receipt', 'iban'].includes(details.payment)) {
+    throw new Error('Виберіть спосіб доставки та оплати.');
+  }
+  if (delivery !== 'pickup' && !/\p{L}/u.test(field('city', 160))) throw new Error('Укажіть населений пункт.');
+  if (delivery === 'branch' && !/[\p{L}\p{N}]/u.test(field('branch', 180))) throw new Error('Укажіть відділення.');
+  if (delivery === 'courier') {
+    const address = field('address', 160);
+    if (!/\p{L}/u.test(address) || !/\p{N}|б\s*\/\s*н|без номера/iu.test(address)) {
+      throw new Error('Укажіть вулицю та номер будинку.');
+    }
+  }
+  return { test: true, currency: 'UAH', items, totalCents };
+}
+
+async function createServer({ password, mailKey, sendFetch = fetch } = {}) {
+  const expectedAuth = password && digest('Basic ' + Buffer.from(`test:${password}`).toString('base64'));
+  const source = await fs.readFile(path.join(__dirname, 'catalog.js'), 'utf8');
+  const products = new Map(vm.runInNewContext(`${source}\n;catalog.products`, {}, { timeout: 1000 })
+    .map(product => [product.post, product]));
+  return http.createServer(async (req, res) => {
+    const send = (status, value) => {
+      res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify(value));
+    };
+    let url;
+    try { url = new URL(req.url, 'http://localhost'); }
+    catch { return send(400, { error: 'Некоректна адреса запиту.' }); }
+    if (url.pathname === '/health' && req.method === 'GET') return send(200, { ok: true });
+    if (expectedAuth && !timingSafeEqual(expectedAuth, digest(req.headers.authorization ?? ''))) {
+      res.setHeader('WWW-Authenticate', 'Basic realm="Svitlo test checkout", charset="UTF-8"');
+      return send(401, { error: 'Потрібен доступ до тестового сайту.' });
+    }
+    if (url.pathname === '/api/test-order') {
+      if (req.method !== 'POST') return send(405, { error: 'Потрібен POST.' });
+      if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) return send(415, { error: 'Потрібен JSON.' });
+      try {
+        const chunks = [];
+        let size = 0;
+        for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+          size += chunk.length;
+          if (size > 16384) {
+            res.setHeader('Connection', 'close');
+            return send(413, { error: 'Забагато даних.' });
+          }
+          chunks.push(chunk);
+        }
+        const payload = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        const result = validateOrder(payload, products);
+        if (!mailKey) return send(200, result);
+        if (!/^[0-9a-f-]{36}$/i.test(payload.requestId ?? '')) return send(400, { error: 'Повторіть оформлення з форми.' });
+        const customer = payload.details;
+        const lines = result.items.map(item => `${item.title} ${item.variant} × ${item.quantity} — ${(item.subtotalCents / 100).toFixed(2)} грн`);
+        const body = {
+          from: 'Svitlo Lighting <onboarding@resend.dev>',
+          to: [recipient],
+          subject: 'Тестове замовлення Svitlo Lighting',
+          text: [
+            'Тестове замовлення. Оплату не проведено.', ...lines,
+            `Сума: ${(result.totalCents / 100).toFixed(2)} грн`,
+            `Покупець: ${customer.name.trim()} ${customer.surname.trim()}`,
+            `Телефон: ${customer.phone.trim()}`,
+            `Доставка: ${customer.delivery}, ${[customer.city, customer.branch, customer.address].filter(value => typeof value === 'string' && value.trim()).join(', ')}`,
+            `Спосіб оплати для тесту: ${customer.payment}`,
+            typeof customer.comment === 'string' ? customer.comment.slice(0, 500) : '',
+          ].filter(Boolean).join('\n'),
+        };
+        try {
+          const mail = await sendFetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${mailKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': payload.requestId },
+            body: JSON.stringify(body), signal: AbortSignal.timeout(12000),
+          });
+          if (!mail.ok || !(await mail.json()).id) throw new Error('Email rejected');
+        } catch {
+          return send(502, { error: 'Суму перевірено. Не вдалося підтвердити надсилання тестового листа.' });
+        }
+        return send(200, { ...result, emailAccepted: true });
+      } catch (error) {
+        return send(400, { error: error instanceof SyntaxError ? 'Некоректний JSON.' : error.message });
+      }
+    }
+    const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+    if (req.method !== 'GET' || (!files.has(name) && !/^assets\/(?:products\/)?[\w.-]+\.(?:webp|svg)$/.test(name))) {
+      return send(404, { error: 'Сторінку не знайдено.' });
+    }
+    try {
+      let content = await fs.readFile(path.join(__dirname, name));
+      if (name === 'index.html') content = content.toString().replace('<body id="top">', '<body id="top" data-test-order-api>');
+      res.writeHead(200, { 'Content-Type': types[path.extname(name)], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+      res.end(content);
+    } catch {
+      send(404, { error: 'Сторінку не знайдено.' });
+    }
+  });
+}
+
+module.exports = { createServer };
+if (require.main === module) {
+  const hosted = process.env.RENDER === 'true';
+  const password = process.env.TEST_SITE_PASSWORD;
+  if (hosted && (!password || password.length < 16)) {
+    console.error('Set TEST_SITE_PASSWORD (at least 16 characters).');
+    process.exit(1);
+  }
+  createServer({ password, mailKey: hosted ? process.env.RESEND_API_KEY : undefined }).then(server => server.listen(hosted ? Number(process.env.PORT || 10000) : 4173, hosted ? '0.0.0.0' : '127.0.0.1', () => {
+    console.log('Svitlo Lighting test checkout ready');
+  })).catch(error => { console.error(error.message); process.exitCode = 1; });
+}

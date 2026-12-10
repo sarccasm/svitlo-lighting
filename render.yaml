@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: svitlo-lighting-checkout-test
+    runtime: node
+    branch: checkout-staging
+    plan: free
+    buildCommand: node --check checkout-server.cjs
+    startCommand: node checkout-server.cjs
+    healthCheckPath: /health
+    envVars:
+      - key: TEST_SITE_PASSWORD
+        generateValue: true
+      - key: RESEND_API_KEY
+        sync: false

@@ -1,5 +1,19 @@
 const order = (() => {
   const cart = new Map();
+  const catalogByPost = new Map(catalog.products.map(product => [
+    product.post, { title: product.title, variants: structuredClone(product.variants) },
+  ]));
+  const unpricedVariant = { label: '', price: null };
+
+  function cartLine(post, index, quantity) {
+    const product = catalogByPost.get(post);
+    if (!product || !Number.isInteger(index) || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) return null;
+    const variant = product.variants.length ? product.variants[index] : index === 0 ? unpricedVariant : null;
+    if (!variant) return null;
+    const cents = variant.price == null ? null : Math.round(variant.price * 100);
+    if (cents !== null && (!Number.isFinite(variant.price) || variant.price <= 0 || !Number.isSafeInteger(cents * quantity))) return null;
+    return { title: product.title, variant, quantity, cents };
+  }
   const dialog = document.querySelector('#order-dialog');
   const opener = document.querySelector('#open-order');
   const form = document.querySelector('#order-form');
@@ -11,10 +25,8 @@ const order = (() => {
   const bankDetails = document.querySelector('#bank-details');
   const bankStatus = document.querySelector('#bank-status');
   const checkoutStatus = document.querySelector('#checkout-status');
-  const confirmation = document.querySelector('#checkout-confirmation');
-  const submitOrder = form.querySelector('button[type=submit]');
+  let lastTestSubmission;
   const closeOrder = document.querySelector('#close-order');
-  const checkoutFields = form.querySelector('.checkout-fields');
   const bankConsent = form.elements.showBank;
   const bank = {
     recipient: 'ФОП МЕЛЬНИЧУК ВІКТОР ВОЛОДИМИРОВИЧ',
@@ -22,8 +34,6 @@ const order = (() => {
     taxId: '3097922758',
     purpose: 'оплата за товар',
   };
-  // Public Web3Forms form identifier for the verified test inbox.
-  const orderAccessKey = '';
   const money = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2 });
   const format = amount => `${money.format(amount)} грн`;
   const variantText = ({ label, price }) => {
@@ -31,9 +41,6 @@ const order = (() => {
     return label ? `${amount} — ${label}` : amount;
   };
   let lastTrigger = opener;
-  let reference = '';
-  let sending = false;
-  const orderReference = () => reference ||= crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
 
   function updateDelivery() {
     deliveryLookup.close();
@@ -49,6 +56,11 @@ const order = (() => {
   }
 
   function updatePayment() {
+    if (document.body.hasAttribute('data-test-order-api')) {
+      bankPayment.hidden = true;
+      bankConsent.disabled = true;
+      return;
+    }
     const usesBank = form.elements.payment.value === 'iban';
     bankPayment.hidden = !usesBank;
     bankConsent.disabled = !usesBank;
@@ -58,7 +70,6 @@ const order = (() => {
   }
 
   function resetPaymentPreview() {
-    reference = '';
     bankConsent.checked = false;
     updatePayment();
   }
@@ -90,38 +101,29 @@ const order = (() => {
   form.addEventListener('input', resetCheckoutStatus);
 
   function resetCheckoutStatus() {
-    if (sending) return;
-    const notice = orderAccessKey ? 'Тестову заявку буде передано на пошту через Web3Forms.' : 'Онлайн-надсилання замовлень ще готуємо.';
+    const notice = 'Онлайн-надсилання замовлень ще готуємо.';
     if (checkoutStatus.textContent !== notice) checkoutStatus.textContent = notice;
-  }
-  resetCheckoutStatus();
-  if (orderAccessKey) submitOrder.textContent = 'Надіслати тестове замовлення';
-
-  function setSending(pending) {
-    sending = pending;
-    submitOrder.disabled = pending;
-    submitOrder.textContent = pending ? 'Надсилаємо…' : 'Надіслати тестове замовлення';
-    closeOrder.disabled = pending;
-    checkoutFields.inert = pending;
-    items.inert = pending;
   }
 
   function refresh() {
     count.textContent = [...cart.values()].reduce((sum, line) => sum + line.quantity, 0);
-    document.querySelector('#order-empty').hidden = cart.size > 0 || !confirmation.hidden;
+    document.querySelector('#order-empty').hidden = cart.size > 0;
     form.hidden = !cart.size;
     items.replaceChildren();
     let total = 0;
     let quote = false;
     const lines = [];
-    for (const [key, { title, variant, quantity }] of cart) {
+    for (const [key, { post, index, quantity }] of cart) {
+      const lineData = cartLine(post, index, quantity);
+      if (!lineData) continue;
+      const { title, variant, cents } = lineData;
       const item = document.createElement('li');
       const name = variant.label ? `${title} — ${variant.label}` : title;
-      const known = Number.isFinite(variant.price);
-      const subtotal = known ? variant.price * quantity : null;
+      const known = cents !== null;
+      const subtotal = known ? cents * quantity : null;
       total += subtotal ?? 0;
       quote ||= !known;
-      const line = `${name} × ${quantity} — ${known ? format(subtotal) : 'Ціну уточнять'}`;
+      const line = `${name} × ${quantity} — ${known ? format(subtotal / 100) : 'Ціну уточнять'}`;
       lines.push(line);
       const label = document.createElement('span');
       label.textContent = line;
@@ -140,7 +142,7 @@ const order = (() => {
       item.append(label, remove);
       items.append(item);
     }
-    const amount = quote ? `Відомі ціни: ${format(total)}. Решту цін уточнять.` : `Орієнтовна сума: ${format(total)}`;
+    const amount = quote ? `Відомі ціни: ${format(total / 100)}. Решту цін уточнять.` : `Орієнтовна сума: ${format(total / 100)}`;
     document.querySelector('#order-total').textContent = amount;
     summary.value = [...lines, amount].join('\n');
   }
@@ -152,68 +154,69 @@ const order = (() => {
     dialog.showModal();
   });
   closeOrder.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('cancel', event => {
-    if (sending) event.preventDefault();
-  });
   dialog.addEventListener('close', () => {
     deliveryLookup.close();
     (lastTrigger.isConnected ? lastTrigger : opener).focus();
   });
+  function validateCheckoutFields() {
+    const phone = form.elements.phone;
+    const value = phone.value.trim();
+    const digits = value.replace(/[^0-9]/g, '');
+    const validPhone = /^\+?[0-9(). -]+$/.test(value) && /^(?:380|0)[0-9]{9}$/.test(digits)
+      && (!value.startsWith('+') || digits.startsWith('380'));
+    phone.setCustomValidity(validPhone || !value ? '' : 'Введіть український номер у форматі +380XXXXXXXXX або 0XXXXXXXXX.');
+    for (const name of ['city', 'branch', 'address']) {
+      const input = form.elements[name];
+      const normalized = input.value.trim();
+      const hasName = /\p{L}/u.test(normalized);
+      const valid = name === 'address'
+        ? hasName && /\p{N}|б\s*\/\s*н|без номера/iu.test(normalized)
+        : hasName || (name === 'branch' && /\p{N}/u.test(normalized));
+      input.setCustomValidity(!input.disabled && input.value && !valid ? 'Введіть змістовне значення для доставки.' : '');
+    }
+  }
+
+  form.addEventListener('input', validateCheckoutFields);
+  form.addEventListener('change', validateCheckoutFields);
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!cart.size || sending) return;
-    if (!orderAccessKey) {
-      checkoutStatus.textContent = 'Дані перевірено. Замовлення не надіслано, бо онлайн-надсилання ще готуємо.';
+    if (!cart.size) return;
+    validateCheckoutFields();
+    if (!form.reportValidity()) return;
+    if ([...cart.values()].some(({ post, index, quantity }) => !cartLine(post, index, quantity))) {
+      checkoutStatus.textContent = 'Не вдалося перевірити кошик. Перевиберіть товари.';
       return;
     }
-    const details = new FormData(form);
-    const chosenLabel = name => form.querySelector(`[name="${name}"]:checked`).labels[0].textContent.trim();
-    const location = [details.get('city'), details.get('branch'), details.get('address')]
-      .map(value => value?.trim()).filter(Boolean);
-    const reference = orderReference();
-    const message = [
-      'Тестова заявка Svitlo Lighting.',
-      summary.value,
-      `Покупець: ${details.get('name').trim()} ${details.get('surname').trim()}`,
-      `Телефон: ${details.get('phone').trim()}`,
-      `Доставка: ${[chosenLabel('delivery'), ...location].join(', ')}`,
-      `Оплата: ${chosenLabel('payment')}`,
-      details.get('payment') === 'iban' ? `Призначення платежу: ${bank.purpose}` : '',
-      details.get('comment').trim() ? `Коментар: ${details.get('comment').trim()}` : '',
-    ].filter(Boolean).join('\n\n');
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-    setSending(true);
-    checkoutStatus.textContent = 'Надсилаємо тестове замовлення…';
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: orderAccessKey,
-          subject: `Тестове замовлення Svitlo Lighting №${reference}`,
-          from_name: 'Svitlo Lighting',
-          message,
-          botcheck: details.has('botcheck'),
-        }),
-        signal: controller.signal,
-      });
-      const result = await response.json();
-      if (!response.ok || result.success !== true) throw new Error('Submission was not accepted');
-      cart.clear();
-      form.reset();
-      updateDelivery();
-      resetPaymentPreview();
-      confirmation.textContent = `Тестове замовлення №${reference} надіслано.`;
-      confirmation.hidden = false;
-      refresh();
-      confirmation.focus();
-    } catch {
-      checkoutStatus.textContent = 'Не вдалося підтвердити надсилання. Дані збережено у формі. Спробуйте ще раз.';
-    } finally {
-      clearTimeout(timer);
-      setSending(false);
+    refresh();
+    if (document.body.hasAttribute('data-test-order-api')) {
+      const submit = form.querySelector('[type="submit"]');
+      if (submit.disabled) return;
+      const details = Object.fromEntries(new FormData(form));
+      delete details.items;
+      delete details.showBank;
+      const payload = { items: [...cart.values()], details };
+      const contents = JSON.stringify(payload);
+      if (lastTestSubmission?.contents !== contents) lastTestSubmission = { contents, id: crypto.randomUUID() };
+      submit.disabled = true;
+      checkoutStatus.textContent = 'Сервер перевіряє тестове замовлення…';
+      try {
+        const response = await fetch('/api/test-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...payload, requestId: lastTestSubmission.id }),
+        });
+        const result = await response.json();
+        checkoutStatus.textContent = response.ok && result.test === true
+          ? `Сервер підтвердив тестову суму ${format(result.totalCents / 100)}. ${result.emailAccepted ? 'Поштовий сервіс прийняв тестовий лист.' : 'Надсилання пошти вимкнене.'} Оплату не проведено.`
+          : result.error || 'Сервер не підтвердив замовлення.';
+      } catch {
+        checkoutStatus.textContent = 'Тестовий сервер недоступний. Дані залишилися у формі.';
+      } finally {
+        submit.disabled = false;
+      }
+      return;
     }
+    checkoutStatus.textContent = 'Дані перевірено. Замовлення не надіслано, бо онлайн-надсилання ще готуємо.';
   });
 
   return {
@@ -267,9 +270,16 @@ const order = (() => {
         event.preventDefault();
         const variantIndex = Number(variant?.value ?? 0);
         const key = `${product.post}:${variantIndex}`;
-        confirmation.hidden = true;
         const existing = cart.get(key)?.quantity ?? 0;
-        cart.set(key, { title: product.title, variant: variants[variantIndex], quantity: Math.min(99, existing + quantity.valueAsNumber) });
+        const requested = quantity.valueAsNumber;
+        if (!cartLine(product.post, variantIndex, requested)) return;
+        if (existing + requested > 99) {
+          quantity.setCustomValidity('У кошику може бути максимум 99 одиниць цього варіанта.');
+          quantity.reportValidity();
+          quantity.setCustomValidity('');
+          return;
+        }
+        cart.set(key, { post: product.post, index: variantIndex, quantity: existing + requested });
         resetPaymentPreview();
         resetCheckoutStatus();
         refresh();
