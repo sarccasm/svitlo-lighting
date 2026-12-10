@@ -53,10 +53,18 @@ const filterCount = document.querySelector('#filter-count');
 const maxPrice = document.querySelector('#max-price');
 const priceValue = document.querySelector('#price-value');
 const sort = document.querySelector('#catalog-sort');
+const defaultSort = sort.querySelector('[value="default"]');
 const chips = document.querySelector('#active-filter-chips');
 const resetFilters = document.querySelector('#reset-filters');
 const priceFormat = new Intl.NumberFormat('uk-UA', { style: 'currency', currency: 'UAH', maximumFractionDigits: 2, minimumFractionDigits: 0 });
 const nameSort = new Intl.Collator('uk', { numeric: true });
+const instagramAlphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+
+function instagramPostOrder(shortcode) {
+  // Instagram shortcodes encode the chronological media ID in a custom Base64 alphabet.
+  if (!/^[A-Za-z0-9_-]+$/.test(shortcode ?? '')) return 0n;
+  return [...shortcode].reduce((id, char) => id * 64n + BigInt(instagramAlphabet.indexOf(char)), 0n);
+}
 
 const facets = [
   { id: 'brand', choices: [
@@ -97,7 +105,7 @@ const searchableProducts = catalog.products.map(item => {
     material: `${item.title} ${item.description}`,
   };
   const tags = facets.map(facet => facet.choices.filter(([, pattern]) => pattern.test(sources[facet.id])).map(([label]) => label));
-  return { item, text: words.join(' '), compact: words.join(''), tags, prices, price: prices.length ? Math.min(...prices) : null };
+  return { item, text: words.join(' '), compact: words.join(''), tags, prices, price: prices.length ? Math.min(...prices) : null, postOrder: instagramPostOrder(item.post) };
 });
 const prices = searchableProducts.flatMap(product => product.prices);
 const priceCeiling = Math.max(...prices);
@@ -184,6 +192,7 @@ loadMore.addEventListener('click', () => renderPage(currentPage + 1, { append: t
 
 function renderProducts(category = activeCategory) {
   activeCategory = category;
+  defaultSort.textContent = category === 'chandelier' ? 'Спочатку новіші' : 'За порядком каталогу';
   const terms = searchWords(searchInput.value);
   const limit = maxPrice.valueAsNumber;
   const hasPrice = limit < priceCeiling;
@@ -203,6 +212,8 @@ function renderProducts(category = activeCategory) {
   } else if (sort.value !== 'default') {
     const direction = sort.value === 'price-asc' ? 1 : -1;
     matches.sort((a, b) => (a.price === null) - (b.price === null) || direction * (a.price - b.price));
+  } else if (category === 'chandelier') {
+    matches.sort((a, b) => Number(b.postOrder - a.postOrder));
   }
   selection = matches.map(({ item }) => item);
   for (const button of filters.querySelectorAll('button')) {
