@@ -197,6 +197,22 @@ const catalog = {
       "illustrativePhoto": false
     },
     {
+      "category": "chandelier",
+      "title": "Люстра Ø 50 см в інтер’єрі кухні",
+      "image": "products/ig-DSzkRS8jNq3.webp",
+      "alt": "Люстра Ø 50 см в інтер’єрі кухні",
+      "description": "Світильник діаметром 50 см, показаний у кухні клієнтів магазину.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3600
+        }
+      ],
+      "post": "DSzkRS8jNq3",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
       "category": "garland",
       "title": "Вулична LED-гірлянда 20 м у силіконі",
       "image": "products/ig-DQpDiktDAe5.webp",
@@ -375,6 +391,22 @@ const catalog = {
       "illustrativePhoto": false
     },
     {
+      "category": "chandelier",
+      "title": "Підвісна LED-люстра AVIATOR-24",
+      "image": "products/ig-C7iz2NAoabN.webp",
+      "alt": "Підвісна LED-люстра AVIATOR-24",
+      "description": "Світлодіодний модуль 24 Вт, регульована висота підвісу та кут розсіювання 120°.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2500
+        }
+      ],
+      "post": "C7iz2NAoabN",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
       "category": "portable",
       "title": "Акумуляторний LED-ліхтар XJT60 30 Вт",
       "image": "products/ig-C8bzCO0odW8.webp",
@@ -451,6 +483,22 @@ const catalog = {
         }
       ],
       "post": "C9ft0RRoDfp",
+      "sourceType": "reel",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Стельова LED-люстра Ardero 95 Вт",
+      "image": "products/ig-C9NjEY5IecC.webp",
+      "alt": "Стельова LED-люстра Ardero 95 Вт",
+      "description": "Метал і акрил, Ø 57 см, висота 8,5 см, IP20. Пульт, температура світла від 3000 до 6500 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3200
+        }
+      ],
+      "post": "C9NjEY5IecC",
       "sourceType": "reel",
       "illustrativePhoto": false
     },
@@ -1633,6 +1681,21 @@ const catalog = {
       "illustrativePhoto": false
     },
     {
+      "category": "chandelier",
+      "title": "Чорна LED-люстра RIXOS 60 Вт",
+      "image": "products/ig-DKuoFH0M4Ob.webp",
+      "alt": "Чорна LED-люстра RIXOS 60 Вт",
+      "description": "Корпус із фарбованої сталі та матовий розсіювач із полікарбонату. Розміри 74 × 16,5 см, нейтральне світло 4000 К.",
+      "variants": [
+        {
+          "label": "",
+          "price": 3700
+        }
+      ],
+      "post": "DKuoFH0M4Ob",
+      "illustrativePhoto": false
+    },
+    {
       "category": "wall",
       "title": "Настінне бра VIOLUX CROCUS-S 8 Вт",
       "image": "products/ig-DKhmQpYNHaY.webp",
@@ -1675,6 +1738,36 @@ const catalog = {
         }
       ],
       "post": "DNxZGrX2GmR",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Квадратна люстра GELA на 4 лампи GX53",
+      "image": "products/ig-DNqc2sIMz7V.webp",
+      "alt": "Квадратна люстра GELA на 4 лампи GX53",
+      "description": "Металевий корпус 60 × 60 × 12 см, IP20. Чорний або білий колір, лампи до 15 Вт кожна.",
+      "variants": [
+        {
+          "label": "",
+          "price": 1850
+        }
+      ],
+      "post": "DNqc2sIMz7V",
+      "illustrativePhoto": false
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра GELA на 8 ламп GX53",
+      "image": "products/ig-DNqbr5FM3OD.webp",
+      "alt": "Люстра GELA на 8 ламп GX53",
+      "description": "Металевий корпус, вісім патронів GX53. У дописі вказано чорне та біле оздоблення.",
+      "variants": [
+        {
+          "label": "",
+          "price": 2850
+        }
+      ],
+      "post": "DNqbr5FM3OD",
       "illustrativePhoto": false
     },
     {
