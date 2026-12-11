@@ -6,9 +6,11 @@ const { timingSafeEqual, createHash, createHmac } = require('node:crypto');
 const digest = value => createHash('sha256').update(value).digest();
 const recipient = 'melnychukviktor251@gmail.com';
 
-const files = new Set(['index.html', 'catalog.js', 'order.js', 'delivery.js', 'site.js', 'styles.css']);
+const files = new Set(['index.html', 'catalog.js', 'order.js', 'delivery.js', 'site.js', 'styles.css',
+  'robots.txt', 'sitemap.xml']);
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp',
+  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
 
 function validateOrder(payload, products) {
   if (!payload || !Array.isArray(payload.items) || !payload.items.length || payload.items.length > 100) {
