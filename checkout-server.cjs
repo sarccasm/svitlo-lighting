@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { timingSafeEqual, createHash, createHmac } = require('node:crypto');
 const digest = value => createHash('sha256').update(value).digest();
-const recipient = 'a.fivko@gmail.com';
+const recipient = 'melnychukviktor251@gmail.com';
 
 const files = new Set(['index.html', 'catalog.js', 'order.js', 'delivery.js', 'site.js', 'styles.css']);
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -123,7 +123,7 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
         }[customer.delivery];
         const lines = result.items.map(item => `${item.title} ${item.variant} × ${item.quantity} — ${(item.subtotalCents / 100).toFixed(2)} грн`);
         const body = {
-          from: 'Svitlo Lighting <onboarding@resend.dev>',
+          from: 'Svitlo Lighting <orders@orders.ucan.group>',
           to: [recipient],
           subject: publicOrders ? 'Нове замовлення Svitlo Lighting' : 'Тестове замовлення Svitlo Lighting',
           text: [
