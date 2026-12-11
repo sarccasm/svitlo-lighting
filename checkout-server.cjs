@@ -63,10 +63,12 @@ function validateOrder(payload, products) {
   return { test: true, currency: 'UAH', items, totalCents };
 }
 
-async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, publicOrderOrigin, sendFetch = fetch } = {}) {
+async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, publicOrderOrigin,
+  additionalPublicOrderOrigin, sendFetch = fetch } = {}) {
   if (orderMailUrl && (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(orderMailUrl) ||
       typeof orderMailSecret !== 'string' || orderMailSecret.length < 32)) throw new Error('Invalid order mail configuration');
   const publicOrders = Boolean(publicOrderOrigin);
+  const publicOrderOrigins = new Set([publicOrderOrigin, additionalPublicOrderOrigin].filter(Boolean));
   if (publicOrders && !mailKey && !orderMailUrl) throw new Error('Public orders require an email transport');
   const expectedAuth = !publicOrders && password && digest('Basic ' + Buffer.from(`test:${password}`).toString('base64'));
   let windowStart = 0;
@@ -90,7 +92,7 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
     if (url.pathname === '/api/test-order') {
       if (req.method !== 'POST') return send(405, { error: 'Потрібен POST.' });
       if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) return send(415, { error: 'Потрібен JSON.' });
-      if (publicOrders && req.headers.origin !== publicOrderOrigin) return send(403, { error: 'Відкрийте форму магазину.' });
+      if (publicOrders && !publicOrderOrigins.has(req.headers.origin)) return send(403, { error: 'Відкрийте форму магазину.' });
       try {
         const chunks = [];
         let size = 0;
@@ -197,6 +199,7 @@ if (require.main === module) {
     orderMailUrl: hosted ? process.env.ORDER_MAIL_URL : undefined,
     orderMailSecret: hosted ? process.env.ORDER_MAIL_SECRET : undefined,
     publicOrderOrigin: publicOrders ? new URL(process.env.RENDER_EXTERNAL_URL).origin : undefined,
+    additionalPublicOrderOrigin: publicOrders ? 'https://svitlo.ucan.group' : undefined,
   }).then(server => server.listen(hosted ? Number(process.env.PORT || 10000) : 4173, hosted ? '0.0.0.0' : '127.0.0.1', () => {
     console.log('Svitlo Lighting test checkout ready');
   })).catch(error => { console.error(error.message); process.exitCode = 1; });
