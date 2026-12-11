@@ -4,6 +4,8 @@ services:
     runtime: node
     branch: checkout-staging
     plan: free
+    domains:
+      - svitlo.ucan.group
     buildCommand: node --check checkout-server.cjs
     startCommand: node checkout-server.cjs
     healthCheckPath: /health
