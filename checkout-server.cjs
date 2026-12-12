@@ -91,6 +91,8 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
   let windowStart = 0;
   let recentRequests = 0;
   const clientRequests = new Map();
+  let verificationWindow = 0;
+  const verificationAttempts = new Map();
   if (!productCatalog) {
     const source = await fs.readFile(path.join(__dirname, 'catalog.js'), 'utf8');
     productCatalog = vm.runInNewContext(`${source}\n;catalog.products`, {}, { timeout: 1000 });
@@ -131,11 +133,22 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
         if (!/^[0-9a-f-]{36}$/i.test(payload.requestId ?? '')) return send(400, { error: 'Повторіть оформлення з форми.' });
         const customer = payload.details;
         if (publicOrders) {
+          const forwarded = hosted ? req.headers['x-forwarded-for']?.split(',').at(-1)?.trim() : undefined;
+          const client = clientAddress?.(req) ?? (forwarded && isIP(forwarded) ? forwarded : req.socket.remoteAddress);
           if (turnstileEnabled) {
             const token = payload.turnstileToken;
             if (typeof token !== 'string' || !token || token.length > 2048) {
               return send(403, { error: 'Пройдіть перевірку безпеки та повторіть.' });
             }
+            const now = Date.now();
+            if (now - verificationWindow >= 60000) { verificationWindow = now; verificationAttempts.clear(); }
+            const bucket = verificationAttempts.size >= 2048 && !verificationAttempts.has(client) ? 'overflow' : client;
+            const attempts = verificationAttempts.get(bucket) ?? 0;
+            if (attempts >= 12) {
+              res.setHeader('Retry-After', Math.ceil((verificationWindow + 60000 - now) / 1000));
+              return send(429, { error: 'Забагато спроб перевірки. Спробуйте за хвилину.' });
+            }
+            verificationAttempts.set(bucket, attempts + 1);
             let verification;
             try {
               const response = await sendFetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -155,8 +168,6 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
           const now = Date.now();
           if (now - windowStart >= 60000) { windowStart = now; recentRequests = 0; clientRequests.clear(); }
           // Use the address appended by the hosting ingress, not a caller-provided prefix.
-          const forwarded = hosted ? req.headers['x-forwarded-for']?.split(',').at(-1)?.trim() : undefined;
-          const client = clientAddress?.(req) ?? (forwarded && isIP(forwarded) ? forwarded : req.socket.remoteAddress);
           const count = clientRequests.get(client) ?? 0;
           if (count >= 3 || recentRequests >= 10) {
             res.setHeader('Retry-After', Math.ceil((windowStart + 60000 - now) / 1000));

@@ -9,7 +9,7 @@
   "assets": {
     "directory": ".cloudflare/static",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/api/*", "/health"]
+    "run_worker_first": ["/", "/index.html", "/api/*", "/health"]
   },
   "durable_objects": {
     "bindings": [{ "name": "CHECKOUT", "class_name": "Checkout" }]
