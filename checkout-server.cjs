@@ -66,8 +66,19 @@ function validateOrder(payload, products) {
   return { test: true, currency: 'UAH', items, totalCents };
 }
 
+function renderCheckoutPage(html, { publicOrders, turnstileSiteKey }) {
+  const page = html.replace('<body id="top">', publicOrders
+    ? '<body id="top" data-test-order-api data-public-orders>' : '<body id="top" data-test-order-api>');
+  if (!publicOrders || !turnstileSiteKey) return page;
+  if (!/^[\w-]{1,128}$/.test(turnstileSiteKey)) throw new Error('Invalid Turnstile site key');
+  return page
+    .replace('</head>', '  <script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>\n</head>')
+    .replace('<!-- checkout-verification -->', `<div class="cf-turnstile" data-sitekey="${turnstileSiteKey}" data-action="checkout" data-appearance="interaction-only" data-size="flexible"></div>`);
+}
+
 async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, publicOrderOrigin,
-  additionalPublicOrderOrigin, turnstileSiteKey, turnstileSecret, hosted = false, sendFetch = fetch } = {}) {
+  additionalPublicOrderOrigin, turnstileSiteKey, turnstileSecret, hosted = false, productCatalog,
+  clientAddress, sendFetch = fetch } = {}) {
   if (orderMailUrl && (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(orderMailUrl) ||
       typeof orderMailSecret !== 'string' || orderMailSecret.length < 32)) throw new Error('Invalid order mail configuration');
   const publicOrders = Boolean(publicOrderOrigin);
@@ -80,9 +91,11 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
   let windowStart = 0;
   let recentRequests = 0;
   const clientRequests = new Map();
-  const source = await fs.readFile(path.join(__dirname, 'catalog.js'), 'utf8');
-  const products = new Map(vm.runInNewContext(`${source}\n;catalog.products`, {}, { timeout: 1000 })
-    .map(product => [product.post, product]));
+  if (!productCatalog) {
+    const source = await fs.readFile(path.join(__dirname, 'catalog.js'), 'utf8');
+    productCatalog = vm.runInNewContext(`${source}\n;catalog.products`, {}, { timeout: 1000 });
+  }
+  const products = new Map(productCatalog.map(product => [product.post, product]));
   return http.createServer(async (req, res) => {
     const send = (status, value) => {
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -143,7 +156,7 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
           if (now - windowStart >= 60000) { windowStart = now; recentRequests = 0; clientRequests.clear(); }
           // Use the address appended by the hosting ingress, not a caller-provided prefix.
           const forwarded = hosted ? req.headers['x-forwarded-for']?.split(',').at(-1)?.trim() : undefined;
-          const client = forwarded && isIP(forwarded) ? forwarded : req.socket.remoteAddress;
+          const client = clientAddress?.(req) ?? (forwarded && isIP(forwarded) ? forwarded : req.socket.remoteAddress);
           const count = clientRequests.get(client) ?? 0;
           if (count >= 3 || recentRequests >= 10) {
             res.setHeader('Retry-After', Math.ceil((windowStart + 60000 - now) / 1000));
@@ -208,11 +221,7 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
     }
     try {
       let content = await fs.readFile(path.join(__dirname, name));
-      if (name === 'index.html') content = content.toString().replace('<body id="top">', publicOrders
-        ? '<body id="top" data-test-order-api data-public-orders>' : '<body id="top" data-test-order-api>');
-      if (name === 'index.html' && turnstileEnabled) content = content
-        .replace('</head>', '  <script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>\n</head>')
-        .replace('<!-- checkout-verification -->', `<div class="cf-turnstile" data-sitekey="${turnstileSiteKey}" data-action="checkout" data-appearance="interaction-only" data-size="flexible"></div>`);
+      if (name === 'index.html') content = renderCheckoutPage(content.toString(), { publicOrders, turnstileSiteKey });
       const headers = { 'Content-Type': types[path.extname(name)], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
       if (!publicOrders) headers['X-Robots-Tag'] = 'noindex, nofollow';
       res.writeHead(200, headers);
@@ -223,7 +232,7 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
   });
 }
 
-module.exports = { createServer };
+module.exports = { createServer, renderCheckoutPage };
 if (require.main === module) {
   const hosted = process.env.RENDER === 'true';
   const password = process.env.TEST_SITE_PASSWORD;

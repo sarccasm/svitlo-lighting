@@ -1,0 +1,18 @@
+{
+  "name": "svitlo-lighting",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "routes": [{ "pattern": "svitlo.ucan.group", "custom_domain": true }],
+  "build": { "command": "node prepare-cloudflare.cjs" },
+  "assets": {
+    "directory": ".cloudflare/static",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/api/*", "/health"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "CHECKOUT", "class_name": "Checkout" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Checkout"] }]
+}

@@ -25,3 +25,10 @@
 ## Фотографії
 
 Для обкладинок і прикладів в інтер’єрах використовуються зображення моделей з каталогу. Джерело кожної моделі вказано в її картці.
+## Cloudflare Workers
+
+`npx wrangler deploy --dry-run` prepares the public assets and validates the Worker bundle. The public directory is generated from the storefront files and assets, without server files or environment variables.
+
+Set `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` as Worker secrets and `TURNSTILE_SITE_KEY` as a Worker variable for `svitlo.ucan.group`. The Worker preview serves the catalog with `noindex`; checkout is enabled only on the store domain with all three values configured. The checkout Durable Object shares the same catalog validation and mail transport as Render and keeps both rate limits in one place.
+
+Deploy to a preview URL first, then attach `svitlo.ucan.group` as a Worker Custom Domain after checking the preview. Use the existing Render service as the rollback destination until the production storefront and protected checkout have been verified.
