@@ -38,6 +38,42 @@ const catalog = {
   products: [
     {
       "category": "chandelier",
+      "title": "Золота люстра з кришталевими квітами Ø 70 см",
+      "image": "products/ig-Dg0X74Zly-4.webp",
+      "alt": "Кругла золота люстра з кришталевими квітами над столом",
+      "description": "Золота металева основа та кришталь. Три температури світла: тепла, нейтральна й холодна. У колекції також є бра на 15 Вт розміром 38 × 24 см.",
+      "variants": [
+        { "label": "Люстра Ø 70 см", "price": 10800 },
+        { "label": "Бра", "price": 2200 }
+      ],
+      "post": "Dg0X74Zly-4",
+      "sourceType": "post"
+    },
+    {
+      "category": "chandelier",
+      "title": "Хвиляста кришталева люстра 120 см, 60 Вт",
+      "image": "products/ig-Dg0JZrQl3y6.webp",
+      "alt": "Золота хвиляста підвісна люстра з кришталевими квітами",
+      "description": "Золота металева основа та кришталь. Тепле, нейтральне й холодне світло перемикаються через настінний вимикач.",
+      "variants": [{ "label": "", "price": 8600 }],
+      "post": "Dg0JZrQl3y6",
+      "sourceType": "post"
+    },
+    {
+      "category": "chandelier",
+      "title": "Люстра з 15 скляними кулями Ø 60 см",
+      "image": "products/ig-Dgx4uh6F-TM.webp",
+      "alt": "Підвісна люстра з білими скляними кулями",
+      "description": "Металевий корпус, 15 скляних куль і патрони G9. За дописом магазину доступні чорний і бронзовий кольори корпусу.",
+      "variants": [
+        { "label": "Чорний корпус", "price": 6250 },
+        { "label": "Бронзовий корпус", "price": 6250 }
+      ],
+      "post": "Dgx4uh6F-TM",
+      "sourceType": "post"
+    },
+    {
+      "category": "chandelier",
       "title": "Колекція Lumiart Atelier JANE",
       "image": "products/ig-DemiR1hzGCS.webp",
       "alt": "Колекція Lumiart Atelier JANE",
