@@ -201,6 +201,13 @@ const order = (() => {
       const submit = form.querySelector('[type="submit"]');
       if (submit.disabled) return;
       const details = Object.fromEntries(new FormData(form));
+      const verificationWidget = form.querySelector('.cf-turnstile');
+      const turnstileToken = details['cf-turnstile-response'];
+      delete details['cf-turnstile-response'];
+      if (verificationWidget && !turnstileToken) {
+        checkoutStatus.textContent = 'Дочекайтеся перевірки безпеки або пройдіть її, якщо з’явився запит.';
+        return;
+      }
       delete details.items;
       delete details.showBank;
       const payload = { items: [...cart.values()], details };
@@ -215,7 +222,7 @@ const order = (() => {
         const response = await fetch('/api/test-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...payload, requestId: lastTestSubmission.id }),
+          body: JSON.stringify({ ...payload, requestId: lastTestSubmission.id, turnstileToken }),
         });
         const result = await response.json();
         if (publicOrders && response.ok && result.test === false && result.emailAccepted) {
@@ -239,6 +246,7 @@ const order = (() => {
         closeOrder.disabled = false;
         form.inert = false;
         submit.disabled = false;
+        if (verificationWidget) window.turnstile?.reset(verificationWidget);
       }
       return;
     }

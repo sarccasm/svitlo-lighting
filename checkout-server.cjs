@@ -2,6 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const vm = require('node:vm');
+const { isIP } = require('node:net');
 const { timingSafeEqual, createHash, createHmac } = require('node:crypto');
 const digest = value => createHash('sha256').update(value).digest();
 const recipient = 'melnychukviktor251@gmail.com';
@@ -66,15 +67,19 @@ function validateOrder(payload, products) {
 }
 
 async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, publicOrderOrigin,
-  additionalPublicOrderOrigin, sendFetch = fetch } = {}) {
+  additionalPublicOrderOrigin, turnstileSiteKey, turnstileSecret, hosted = false, sendFetch = fetch } = {}) {
   if (orderMailUrl && (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(orderMailUrl) ||
       typeof orderMailSecret !== 'string' || orderMailSecret.length < 32)) throw new Error('Invalid order mail configuration');
   const publicOrders = Boolean(publicOrderOrigin);
+  if (Boolean(turnstileSiteKey) !== Boolean(turnstileSecret) ||
+      (turnstileSiteKey && !/^[\w-]{1,128}$/.test(turnstileSiteKey))) throw new Error('Invalid Turnstile configuration');
+  const turnstileEnabled = publicOrders && Boolean(turnstileSecret);
   const publicOrderOrigins = new Set([publicOrderOrigin, additionalPublicOrderOrigin].filter(Boolean));
   if (publicOrders && !mailKey && !orderMailUrl) throw new Error('Public orders require an email transport');
   const expectedAuth = !publicOrders && password && digest('Basic ' + Buffer.from(`test:${password}`).toString('base64'));
   let windowStart = 0;
   let recentRequests = 0;
+  const clientRequests = new Map();
   const source = await fs.readFile(path.join(__dirname, 'catalog.js'), 'utf8');
   const products = new Map(vm.runInNewContext(`${source}\n;catalog.products`, {}, { timeout: 1000 })
     .map(product => [product.post, product]));
@@ -113,9 +118,39 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
         if (!/^[0-9a-f-]{36}$/i.test(payload.requestId ?? '')) return send(400, { error: 'Повторіть оформлення з форми.' });
         const customer = payload.details;
         if (publicOrders) {
+          if (turnstileEnabled) {
+            const token = payload.turnstileToken;
+            if (typeof token !== 'string' || !token || token.length > 2048) {
+              return send(403, { error: 'Пройдіть перевірку безпеки та повторіть.' });
+            }
+            let verification;
+            try {
+              const response = await sendFetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+                method: 'POST', body: new URLSearchParams({ secret: turnstileSecret, response: token }),
+                signal: AbortSignal.timeout(5000),
+              });
+              if (!response.ok) throw new Error('Turnstile unavailable');
+              verification = await response.json();
+            } catch {
+              return send(503, { error: 'Перевірка безпеки тимчасово недоступна. Спробуйте ще раз.' });
+            }
+            if (verification?.success !== true || verification.action !== 'checkout' ||
+                verification.hostname !== new URL(req.headers.origin).hostname) {
+              return send(403, { error: 'Перевірку безпеки не пройдено. Спробуйте ще раз.' });
+            }
+          }
           const now = Date.now();
-          if (now - windowStart >= 60000) { windowStart = now; recentRequests = 0; }
-          if (++recentRequests > 10) return send(429, { error: 'Забагато заявок. Спробуйте за хвилину.' });
+          if (now - windowStart >= 60000) { windowStart = now; recentRequests = 0; clientRequests.clear(); }
+          // Use the address appended by the hosting ingress, not a caller-provided prefix.
+          const forwarded = hosted ? req.headers['x-forwarded-for']?.split(',').at(-1)?.trim() : undefined;
+          const client = forwarded && isIP(forwarded) ? forwarded : req.socket.remoteAddress;
+          const count = clientRequests.get(client) ?? 0;
+          if (count >= 3 || recentRequests >= 10) {
+            res.setHeader('Retry-After', Math.ceil((windowStart + 60000 - now) / 1000));
+            return send(429, { error: 'Забагато заявок. Спробуйте за хвилину.' });
+          }
+          clientRequests.set(client, count + 1);
+          recentRequests++;
         }
         const delivery = {
           pickup: 'Самовивіз', branch: 'Нова пошта · у відділення', courier: 'Нова пошта · кур’єром',
@@ -175,6 +210,9 @@ async function createServer({ password, mailKey, orderMailUrl, orderMailSecret, 
       let content = await fs.readFile(path.join(__dirname, name));
       if (name === 'index.html') content = content.toString().replace('<body id="top">', publicOrders
         ? '<body id="top" data-test-order-api data-public-orders>' : '<body id="top" data-test-order-api>');
+      if (name === 'index.html' && turnstileEnabled) content = content
+        .replace('</head>', '  <script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>\n</head>')
+        .replace('<!-- checkout-verification -->', `<div class="cf-turnstile" data-sitekey="${turnstileSiteKey}" data-action="checkout" data-appearance="interaction-only" data-size="flexible"></div>`);
       const headers = { 'Content-Type': types[path.extname(name)], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
       if (!publicOrders) headers['X-Robots-Tag'] = 'noindex, nofollow';
       res.writeHead(200, headers);
@@ -196,7 +234,10 @@ if (require.main === module) {
     process.exit(1);
   }
   createServer({
+    hosted,
     password,
+    turnstileSiteKey: process.env.TURNSTILE_SITE_KEY,
+    turnstileSecret: process.env.TURNSTILE_SECRET_KEY,
     mailKey: hosted ? process.env.RESEND_API_KEY : undefined,
     orderMailUrl: hosted ? process.env.ORDER_MAIL_URL : undefined,
     orderMailSecret: hosted ? process.env.ORDER_MAIL_SECRET : undefined,
